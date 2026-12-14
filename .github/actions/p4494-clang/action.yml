@@ -28,14 +28,7 @@ runs:
         ref: ${{ steps.pin.outputs.revision }}
         path: .p4494-llvm
         persist-credentials: false
-        sparse-checkout-cone-mode: false
-        sparse-checkout: |
-          /cmake/
-          /third-party/
-          /llvm/
-          !/llvm/test/
-          /clang/
-          !/clang/test/
+        fetch-depth: 1
 
     - if: inputs.consumer != 'true' && steps.cache.outputs.cache-hit != 'true'
       shell: bash
