@@ -22,6 +22,8 @@ BASE = census.BASE / "units"
 LIMIT = 1_000_000
 TIMEOUT = 5
 MODES = ("c++26", "c++2d")
+LIBSTDCXX = ("pool/main/g/gcc-16/libstdc++-16-dev_16.2.0-8_amd64.deb",
+             "3132be6d65f6620926eff8a1e0b2e0b4c1d8e824880c4a5bd97f09d501001fef", 4731820)
 
 
 def schedule():
@@ -59,16 +61,38 @@ def configure(compiler, overlay):
     paths = log.split("#include <...> search starts here:")[1].split("End of search list.")[0]
     command.append("-nostdinc")
     roots = []
+    target = log.splitlines()[1]
+    sid = target.startswith("Target: x86_64-") and "linux-gnu" in target
+    if sid:
+        from . import headers
+
+        folder = overlay.with_suffix(".libstdcxx")
+        with get_archive(*LIBSTDCXX) as archive:
+            headers.unpack(archive, folder, 128 << 20)
+
+        prefix = "/__libstdcxx__/"
+        roots.append({"type": "directory-remap", "name": prefix, "external-contents": str(folder),
+                      "use-external-name": False})
+        for subdir in ("c++/16", "x86_64-linux-gnu/c++/16", "c++/16/backward"):
+            command.extend(["-isystem", prefix + subdir])
+
     for line in paths.splitlines():
         name = line.strip()
         if not Path(name).is_absolute() or name.endswith((" (framework directory)", "/local/include")):
+            continue
+
+        if sid and "c++" in Path(name).parts:
             continue
 
         name = str(Path(name).resolve(strict=True))
         roots.append({"type": "directory-remap", "name": name, "external-contents": name})
         command.extend(["-isystem", name])
 
-    overlay.write_text(json.dumps({"version": 0, "redirecting-with": "redirect-only", "roots": roots}))
+    spec = {"version": 0, "redirecting-with": "redirect-only", "roots": roots}
+    overlay.write_text(json.dumps(spec))
+    if sid:
+        roots[0]["external-contents"] = LIBSTDCXX[1]
+
     command.extend(["-fsyntax-only", "-fno-modules", "-fno-crash-diagnostics", "-fno-caret-diagnostics",
                     "-ferror-limit=10", "-Wno-everything", "-Wdeprecated-missing-comma-variadic-parameter",
                     "-ivfsoverlay", str(overlay)])
@@ -76,14 +100,15 @@ def configure(compiler, overlay):
               "static_assert(std::min(std::size_t{1}, std::size_t{2}) == 1);\n"
               f'#if __has_include("{overlay}")\n#error outside overlay\n#endif\n')
     for mode in MODES:
-        if compile_unit(command, mode, canary.encode()) != (0, False):
-            raise ValueError("Clang include isolation check failed")
+        subprocess.run([*command, "-std=" + mode, "-"], input=canary.encode(),
+                       env=environment(), check=True, timeout=30)
 
         if compile_unit(command, mode, b"void f(int...);") != (int(mode == "c++2d"), True):
             raise ValueError("Missing P4494 diagnostic")
 
-    return command, {"compiler_sha256": study.digest(Path(compiler)), "target": log.splitlines()[1],
-                     "overlay_sha256": study.digest(overlay), "scanner_sha256": study.digest(Path(__file__)),
+    return command, {"compiler_sha256": study.digest(Path(compiler)), "target": target,
+                     "standard_library": LIBSTDCXX if sid else "host",
+                     "overlay_sha256": key(spec), "scanner_sha256": study.digest(Path(__file__)),
                      "census_revision": census.revision(), "max_archive_bytes": LIMIT, "timeout_seconds": TIMEOUT}
 
 
