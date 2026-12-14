@@ -257,7 +257,10 @@ jobs:
           SHARD: ${{ matrix.shard }}
           COUNT: ${{ strategy.job-total }}
         run: |
+          sudo mount -t proc -o ro,nosuid,nodev,noexec proc "$P4494_SYSROOT/proc"
+          trap 'sudo umount "$P4494_SYSROOT/proc"' EXIT
           python -m p4494 study --shard "$SHARD" "$COUNT"
+
           cd out/p4494
           tar -cf "../../build-$SHARD.tar" builds/*/*.json patched/units/*/*.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
