@@ -57,19 +57,24 @@ def configure(compiler, overlay):
         raise ValueError("Unexpected Clang revision")
 
     paths = log.split("#include <...> search starts here:")[1].split("End of search list.")[0]
+    command.append("-nostdinc")
     roots = []
     for line in paths.splitlines():
         name = line.strip()
         if not Path(name).is_absolute() or name.endswith((" (framework directory)", "/local/include")):
             continue
 
+        name = str(Path(name).resolve(strict=True))
         roots.append({"type": "directory-remap", "name": name, "external-contents": name})
+        command.extend(["-isystem", name])
 
     overlay.write_text(json.dumps({"version": 0, "redirecting-with": "redirect-only", "roots": roots}))
     command.extend(["-fsyntax-only", "-fno-modules", "-fno-crash-diagnostics", "-fno-caret-diagnostics",
                     "-ferror-limit=10", "-Wno-everything", "-Wdeprecated-missing-comma-variadic-parameter",
                     "-ivfsoverlay", str(overlay)])
-    canary = f'#include <stddef.h>\n#if __has_include("{overlay}")\n#error outside overlay\n#endif\n'
+    canary = ("#include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n"
+              "static_assert(std::min(std::size_t{1}, std::size_t{2}) == 1);\n"
+              f'#if __has_include("{overlay}")\n#error outside overlay\n#endif\n')
     for mode in MODES:
         if compile_unit(command, mode, canary.encode()) != (0, False):
             raise ValueError("Clang include isolation check failed")
