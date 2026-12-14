@@ -61,8 +61,12 @@ def outcome(entry):
         "dependencies": dependencies, "dependencies_checked": dependencies is not None,
         "dependencies_unresolved": skipped == "dependencies_unresolved",
         "skipped": skipped, "system": old.get("system"), "baseline": baseline, "proposed": proposed,
+        "baseline_failure": entry.get("skip") or old.get("failure"),
+        "baseline_configure": old.get("configure"), "baseline_build": old.get("build"),
+        "baseline_mismatched_modes": old.get("mismatched_modes"), "earlier_baselines": entry.get("earlier_baselines", []),
         "baseline_test": old.get("test"), "proposed_test": new.get("test"),
         "baseline_units": len(old.get("units", [])), "proposed_units": len(new.get("units", [])),
+        "baseline_source_units": old.get("source_units"), "proposed_source_units": new.get("source_units"),
         "paired": paired, "proposed_only": proposed and not baseline,
         "baseline_failed_build": proposed and not baseline and old.get("build") not in (None, "timeout", 0),
         "loss_or_unknown": baseline and not paired, "lost_build": lost_build,
@@ -81,12 +85,12 @@ def outcome(entry):
     }
 
 
-def retry(job, compiler, plugin):
+def retry(job, compiler, plugin, system):
     previous = design.LIMITS
     try:
         design.LIMITS = {key: 3 * seconds for key, seconds in previous.items()}
 
-        return builds.run_one(job, compiler, plugin)
+        return builds.run_one(job, compiler, plugin, system)
     finally:
         design.LIMITS = previous
 
@@ -118,7 +122,7 @@ def repeat(directory, pairs, compiler, plugin, *, require_complete=False, spec=N
 
                 checks.append(outcome(entry))
             else:
-                pending[pool.submit(retry, job, compiler, plugin)] = path, identity
+                pending[pool.submit(retry, job, compiler, plugin, row["system"])] = path, identity
 
         for task in concurrent.futures.as_completed(pending):
             path, identity = pending[task]
@@ -147,6 +151,8 @@ def summarize(rows):
 
     return {
         "selected": len(rows), "skipped": sum(bool(r["skipped"]) for r in rows), **totals,
+        "baseline_by_system": collections.Counter(r["system"] for r in accepted),
+        "fallback_baselines": sum(bool(r["earlier_baselines"]) for r in accepted),
         "accepted_cpp_units": sum(r["baseline_units"] for r in accepted),
         "baseline_varargs": varargs, "omitted": omitted,
         "omitted_per_1000_varargs": ratio(1000 * omitted, varargs),
@@ -203,6 +209,10 @@ def analyze(manifest, sweep):
             reason = "configuration_or_driver_failure"
         elif old["build"]:
             reason = "baseline_build_failed"
+        elif not old.get("units") and not old.get("mismatched_modes"):
+            reason = "no_verified_cpp_units"
+        elif old.get("source_units") == 0 and not old.get("mismatched_modes"):
+            reason = "generated_units_only"
         else:
             reason = "unverified_cpp_mode"
 

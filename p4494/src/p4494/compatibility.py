@@ -105,6 +105,10 @@ def results(with_builds):
         sites = {r["id"]: int(r["preserved_sites"]) for r in csv.DictReader(stream)}
 
     measurements["project_sampling"] = {k: v for k, v in manifest.items() if k != "rows"}
+    for key in ("source_bytes_limit", "timeouts_seconds"):
+        measurements["project_sampling"]["original_" + key] = manifest[key]
+        measurements["project_sampling"][key] = run["builds"].get(key, manifest[key])
+
     measurements["project_builds"] = experiment
     measurements["confirmed_cpp"] = impact.confirmed(sample, projects, metadata, sites)
     measurements.update({key: run[key] for key in ("fork", "units", "migration")})

@@ -6,14 +6,14 @@ import shutil
 import subprocess
 import sys
 
-from . import audit, census, study
+from . import audit, census, study, units
 
 
 INVENTORY = study.ROOT / "builds" / "dependencies"
 
 
 def requirements(jobs):
-    selected = {job[:2] for job in jobs}
+    selected = {tuple(job[:2]) for job in jobs}
     requests = {}
     for component, (sha, _) in census.INDEXES.items():
         if not any(name.startswith(component + "/") for name, _ in selected):
@@ -38,6 +38,28 @@ def requirements(jobs):
     return requests
 
 
+def assigned(rows, shard):
+    subset = units.assigned(rows, shard)
+    if not shard or shard[1] == 1 or not os.environ.get("P4494_SYSROOT"):
+        return subset
+
+    index, count = shard
+    requests = requirements(rows)
+    selected = []
+    for position, row in enumerate(rows):
+        depends, _ = requests[tuple(row[:2])]
+        slot = position % count
+        if "libcurl4-gnutls-dev" in depends and slot % 2:
+            slot -= 1
+        elif "libcurl4-openssl-dev" in depends and slot % 2 == 0:
+            slot += 1 if slot + 1 < count else -1
+
+        if slot == index:
+            selected.append(row)
+
+    return selected
+
+
 def fits(plan, free):
     archives = sum(int(line.split()[-2]) for line in plan.splitlines() if line.startswith("'"))
     amount, marker, _ = plan.partition("After this operation, ")[2].partition(" of additional disk space")
@@ -54,17 +76,24 @@ def install(root, target, requests):
     clauses = list(dict.fromkeys(clause for depends, conflicts in requests
                                 for clause in (depends, "Conflicts: " + conflicts if conflicts else "") if clause))
     if not clauses:
-        return
+        return {}
 
     apt = [*target, "apt-get", "--no-install-recommends", "--no-remove", "-y",
            "-o", "APT::Keep-Downloaded-Packages=false", "-o", "Dpkg::Use-Pty=0", "satisfy", *clauses]
     plan = subprocess.run([*apt, "--print-uris"], capture_output=True, text=True)
     if not plan.returncode and fits(plan.stdout, shutil.disk_usage(root).free):
         subprocess.run(apt, check=True, stdout=sys.stderr)
-    elif len(requests) > 1:
+
+        return {}
+
+    if len(requests) > 1:
         half = len(requests) // 2
-        install(root, target, requests[:half])
-        install(root, target, requests[half:])
+
+        return install(root, target, requests[:half]) | install(root, target, requests[half:])
+
+    reason = (plan.stderr or plan.stdout).strip()[-2000:] if plan.returncode else "disk_space_check_failed"
+
+    return {requests[0]: reason}
 
 
 def resolve(jobs):
@@ -74,7 +103,8 @@ def resolve(jobs):
 
     requests = requirements(jobs)
     target = ["sudo", "-n", "chroot", root, "env", "LC_ALL=C", "DEBIAN_FRONTEND=noninteractive"]
-    install(root, target, list(requests.values()))
+    ordered = sorted(requests.values(), key=lambda pair: "libcurl4-" not in pair[0])
+    failures = install(root, target, ordered)
     subprocess.run([*target, "apt-get", "check"], check=True, stdout=sys.stderr)
 
     packages = subprocess.check_output([*target, "dpkg-query", "-W", "-f=${binary:Package}=${Version}\\n"], text=True)
@@ -89,6 +119,9 @@ def resolve(jobs):
         if check.returncode not in (0, 1):
             raise RuntimeError(check.stderr)
 
-        checks[key] = {"unmet": check.stderr.strip() if check.returncode else "", "installed_sha256": digest}
+        checks[key] = {"unmet": "", "installed_sha256": digest}
+        if check.returncode:
+            checks[key]["unmet"] = check.stderr.strip() or "dpkg-checkbuilddeps failed"
+            checks[key]["resolution"] = failures.get((depends, conflicts), "unmet_after_install")
 
     return checks

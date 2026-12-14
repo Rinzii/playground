@@ -8,9 +8,10 @@ from . import audit, census, study
 ROOT = study.ROOT / "builds"
 FRAME = study.ROOT / "population" / "frame.jsonl"
 SEED = "0e7b4a1ef7de547e1bef99ef166e24edf2193ce48be92e57"
-MAX_BYTES = 64_000_000
+MAX_BYTES = 160_000_000
 MODES = ("c++26", "c++2d")
-LIMITS = {"configure": 35, "build": 90, "test": 40, "patch": 10}
+CXX_FLAGS = ["-g0", "-O1", "-fno-lto"]
+LIMITS = {"configure": 120, "build": 300, "test": 40, "patch": 30}
 PLAN = {
     "snapshot": study.SNAPSHOT, "seed": SEED, "sample": 400, "small_cmake_supplement": 120,
     "frame_sha256": "11748a6dbba37c0e1b261bb557fcf6680a7b2207118f7e7938f37c96376826ba",
@@ -22,7 +23,7 @@ PLAN = {
     "decision": "one_sided_95pct_upper_below_one_percent", "threshold": 0.01,
     "sensitivity": "all_incomplete_pairs_affected",
     "supplements": "small_cmake_and_prior_positive_controls_excluded_from_inference",
-    "source_bytes_limit": MAX_BYTES, "timeouts_seconds": LIMITS, "modes": MODES,
+    "source_bytes_limit": 64_000_000, "timeouts_seconds": {"configure": 35, "build": 90, "test": 40, "patch": 10}, "modes": MODES,
     "audit": "simultaneous_95pct_exact_hypergeometric_18_groups_uncertain_as_positive",
     "subgroups": "descriptive_only",
 }

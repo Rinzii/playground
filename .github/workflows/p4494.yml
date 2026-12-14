@@ -6,6 +6,10 @@ on:
         description: Include paired C++26 and P4494 builds, tests and repairs
         type: boolean
         default: false
+      reuse_scan:
+        description: Reuse only the source scan from a successful main run by ID
+        type: string
+        default: ''
       reanalyze:
         description: Reanalyze a completed build run by ID while its one-day artifacts remain available
         type: string
@@ -30,6 +34,9 @@ env:
 jobs:
   scanner:
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
     steps:
       - &checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -39,6 +46,18 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.13.5'
+      - if: inputs.reuse_scan != '' || inputs.reanalyze != ''
+        name: Verify origin of the stored measurements
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ inputs.reuse_scan || inputs.reanalyze }}
+          CONFLICT: ${{ inputs.reanalyze != '' && (inputs.reuse_scan != '' || inputs.builds) }}
+        run: |
+          [[ "$CONFLICT" == false && "$PREVIOUS" != *[!0-9]* ]]
+
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .head_repository.full_name == $repo and .head_branch == "main" and
+            .path == ".github/workflows/p4494.yml" and .event == "workflow_dispatch" and .conclusion == "success"'
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         id: lexer
         with:
@@ -82,6 +101,9 @@ jobs:
     if: inputs.reanalyze == ''
     needs: scanner
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
     strategy: &workers
       fail-fast: false
       matrix:
@@ -89,21 +111,29 @@ jobs:
                 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
     steps:
       - *checkout
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      - if: inputs.reuse_scan != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: scan-${{ matrix.shard }}
+          path: p4494
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reuse_scan }}
+      - if: inputs.reuse_scan == ''
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         id: scan
         with:
           path: p4494/scan-${{ matrix.shard }}.tar
           key: sid-${{ strategy.job-total }}-${{ matrix.shard }}-${{ hashFiles('p4494/src/p4494/*.py', 'p4494/src/p4494/lexer.cpp', 'p4494/src/p4494/*.csv', '!p4494/src/p4494/effects.py', '!p4494/src/p4494/builds.py', '!p4494/src/p4494/deps.py') }}
-      - if: steps.scan.outputs.cache-hit != 'true'
+      - if: inputs.reuse_scan == '' && steps.scan.outputs.cache-hit != 'true'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.13.5'
-      - if: steps.scan.outputs.cache-hit != 'true'
+      - if: inputs.reuse_scan == '' && steps.scan.outputs.cache-hit != 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: lexer
           path: p4494/out
-      - if: steps.scan.outputs.cache-hit != 'true'
+      - if: inputs.reuse_scan == '' && steps.scan.outputs.cache-hit != 'true'
         name: Scan assigned Debian source versions
         env:
           SHARD: ${{ matrix.shard }}
@@ -141,7 +171,7 @@ jobs:
           github-token: ${{ inputs.reanalyze && github.token || '' }}
           run-id: ${{ inputs.reanalyze || github.run_id }}
       - name: Check all 44,231 versions and verify both samples
-        env: &lexer-env
+        env:
           P4494_LEXER: ${{ github.workspace }}/p4494/out/lexer/lexer.so
         run: |
           export LD_LIBRARY_PATH="$PWD/out/lexer${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -199,8 +229,14 @@ jobs:
             --aptopt='Acquire::Retries "3"' --aptopt='Acquire::Languages "none"' \
             --aptopt='Acquire::Check-Valid-Until "false"' \
             --include=ca-certificates,cmake,meson,ninja-build,build-essential,patch,autoconf,automake,libtool,pkg-config,libedit2,libtinfo6,zlib1g,libzstd1 \
+            --include=git,autoconf-archive,debhelper,fakeroot,python3-build,python3-setuptools,python-is-python3,xvfb,xauth,libomp-dev \
             sid "$root" "deb $snapshot sid main contrib non-free non-free-firmware"
 
+          sudo chroot "$root" sh -ec '
+            install -D -m 644 /usr/lib/llvm-*/lib/clang/*/include/omp.h /usr/local/include/p4494/omp.h
+            mkdir -p /usr/local/lib
+            ln -s /usr/lib/llvm-*/lib/libomp.so /usr/local/lib/libomp.so
+            test -f /usr/local/lib/libomp.so'
           printf '%s\n' '#!/bin/sh' 'exit 101' | sudo tee "$root/usr/sbin/policy-rc.d"
           sudo chmod 755 "$root/usr/sbin/policy-rc.d"
           printf 'https://deb.debian.org/debian/\tpriority:1 type:deb\n%s\tpriority:2\n' "$snapshot" | sudo tee "$root/etc/apt/mirrors"
@@ -291,22 +327,18 @@ jobs:
     steps:
       - *checkout
       - *python
-      - if: inputs.reanalyze != ''
-        name: Verify origin of the stored measurements
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PREVIOUS: ${{ inputs.reanalyze }}
-        run: |
-          [[ "$PREVIOUS" != *[!0-9]* ]]
-
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS" | jq -e --arg repo "$GITHUB_REPOSITORY" '
-            .head_repository.full_name == $repo and .head_branch == "main" and
-            .path == ".github/workflows/p4494.yml" and .event == "workflow_dispatch" and .conclusion == "success"'
       - *clang
       - *sample
       - *unpack
       - *lexer
       - *scans
+      - if: inputs.reanalyze != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: p4494-builds
+          path: p4494/previous
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reanalyze }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: evidence
@@ -321,7 +353,9 @@ jobs:
           github-token: ${{ inputs.reanalyze && github.token || '' }}
           run-id: ${{ inputs.reanalyze || github.run_id }}
       - name: Verify all checkpoints and rechecks
-        env: *lexer-env
+        env:
+          P4494_LEXER: ${{ github.workspace }}/p4494/out/lexer/lexer.so
+          P4494_REANALYZE: ${{ inputs.reanalyze && 'previous/builds.json' || '' }}
         run: |
           export LD_LIBRARY_PATH="$PWD/out/lexer${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
           for part in parts/*.tar; do tar -xf "$part" -C out/p4494; done

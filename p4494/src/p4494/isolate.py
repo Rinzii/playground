@@ -62,8 +62,20 @@ def setup(root, compiler, plugin):
 (deny process-exec (regex #"/(docker[^/]*|com[.]docker[^/]*|git|ssh|curl|osascript|open|podman)$"))"""
         return [executable, "-D", "ROOT=" + str(root), "-p", policy], env
 
-    command = [executable, "--unshare-all", "--die-with-parent", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp"]
     system = Path(os.environ.get("P4494_SYSROOT", "/")).resolve(strict=True)
+    user = "builder" if os.getuid() else "root"
+    env.update(CC="/usr/bin/gcc", LANG="C.UTF-8", LC_ALL="C.UTF-8", SHELL="/bin/sh", USER=user, LOGNAME=user,
+               DEB_BUILD_OPTIONS="parallel=2", XDG_RUNTIME_DIR="/run/user/" + str(os.getuid()),
+               PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin")
+    if not all((system / "usr/bin" / tool).is_file() for tool in ("xvfb-run", "Xvfb", "xauth")):
+        env["QT_QPA_PLATFORM"] = "offscreen"
+
+    if (system / "usr/local/include/p4494/omp.h").is_file():
+        env.update(CPLUS_INCLUDE_PATH="/usr/local/include/p4494", LIBRARY_PATH="/usr/local/lib")
+
+    command = [executable, "--unshare-all", "--die-with-parent", "--dev", "/dev", "--proc", "/proc",
+               "--tmpfs", "/tmp", "--tmpfs", "/var/tmp", "--tmpfs", "/run", "--symlink", "/run", "/var/run",
+               "--perms", "0700", "--dir", env["XDG_RUNTIME_DIR"]]
     config = ("etc/alternatives", "etc/ld.so.cache") if system == Path("/") else ("etc", "var/lib")
     for name in ("usr", "bin", "sbin", "lib", "lib64", *config):
         path = system / name
@@ -89,9 +101,30 @@ def limits():
 
 def execute(sandbox, cwd, command, timeout, content=b""):
     prefix, env = sandbox
-    if sys.platform != "darwin":
-        prefix = [*prefix, "--chdir", os.path.abspath(cwd), "--"]
+    if sys.platform == "darwin":
+        return run(prefix, env, cwd, command, timeout, content)
 
+    system = Path(os.environ.get("P4494_SYSROOT", "/")).resolve(strict=True)
+    with tempfile.TemporaryDirectory() as folder:
+        prefix = list(prefix)
+        for name, number, tail in (("passwd", os.getuid(), f"{os.getgid()}::{env['HOME']}:/bin/sh"),
+                                   ("group", os.getgid(), "")):
+            path = Path(folder) / name
+            records = (system / "etc" / name).read_bytes().splitlines() if system != Path("/") else []
+            account = f"{env['USER']}:x:{number}:{tail}".encode()
+            kept = [line for line in records if line.split(b":", 3)[2:3] != [str(number).encode()]
+                    and not line.startswith(env["USER"].encode() + b":")]
+            path.write_bytes(b"\n".join([account, *kept]) + b"\n")
+            prefix.extend(["--ro-bind", str(path), "/etc/" + name])
+
+        prefix.extend(["--chdir", os.path.abspath(cwd), "--"])
+        if "QT_QPA_PLATFORM" not in env and command[0] != "patch":
+            prefix.extend(["/usr/bin/xvfb-run", "-a"])
+
+        return run(prefix, env, cwd, command, timeout, content)
+
+
+def run(prefix, env, cwd, command, timeout, content):
     with tempfile.TemporaryFile() as log:
         proc = subprocess.Popen([*prefix, *command], cwd=cwd, env=env, start_new_session=True,
                                 stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT, preexec_fn=limits)
@@ -126,10 +159,20 @@ test "$PWD" = "$TMPDIR/src"
 test ! -e "$TMPDIR/../outside"
 test ! -e /var/run/docker.sock
 test ! -x /usr/bin/docker
+test "$CC" = /usr/bin/gcc
+test "$(id -un)" = "$USER"
+test "$(id -gn)" = "$USER"
+test -n "${DISPLAY:-${QT_QPA_PLATFORM:-}}"
+test -w /var/tmp
+test -w "$XDG_RUNTIME_DIR"
+test "$(stat -c %a "$XDG_RUNTIME_DIR")" = 700
 for tool in "$CC" cmake ctest meson ninja make autoreconf patch pkg-config
 do
     "$tool" --version </dev/null
 done
+if test -n "${CPLUS_INCLUDE_PATH:-}"; then
+    echo '#include <omp.h>' | "$2" -fopenmp -x c++ - -shared -fPIC -o probe.so
+fi
 "$2" -std=c++26 "-fplugin=$3" -x c++ - -o probe
 ./probe
 """
