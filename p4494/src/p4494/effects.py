@@ -48,7 +48,9 @@ def outcome(entry):
     tests = tested(old)
     loss = baseline and not proposed
     lost_build = loss and new.get("build") not in (None, "timeout", 0)
-    diagnostic = lost_build and new.get("diagnostic", False) and bool(missing)
+    diagnostic = lost_build and new.get("diagnostic", False)
+    failure = new.get("failure") if loss else None
+    header = diagnostic and bool(failure and failure.startswith("/usr/include/") and ": error: " in failure)
     dependencies = entry.get("dependencies")
     skipped = entry.get("skip")
     if skipped and skipped != "dependencies_unresolved":
@@ -64,7 +66,8 @@ def outcome(entry):
         "paired": paired, "proposed_only": proposed and not baseline,
         "baseline_failed_build": proposed and not baseline and old.get("build") not in (None, "timeout", 0),
         "loss_or_unknown": baseline and not paired, "lost_build": lost_build,
-        "diagnostic": diagnostic, "confirmed_by_repair": diagnostic and preserved,
+        "diagnostic": diagnostic, "first_error_in_system_header": header, "proposed_failure": failure,
+        "confirmed_by_repair": diagnostic and bool(missing) and preserved,
         "varargs": forms["comma"] + forms["omitted"], "omitted": forms["omitted"],
         "ellipsis_only": forms["only"], "unknown_form": forms["unknown"],
         "macro": sum(d["macro"] for d in sites.values()), "macro_omitted": sum(d["macro"] for d in missing),
@@ -138,7 +141,7 @@ def summarize(rows):
     totals = {key: sum(r[key] for r in rows) for key in (
         "dependencies_checked", "dependencies_unresolved",
         "baseline", "proposed", "paired", "proposed_only", "baseline_failed_build", "loss_or_unknown", "lost_build", "diagnostic",
-        "confirmed_by_repair", "signature_changes", "rebuilt", "preserved", "baseline_tests_passed",
+        "first_error_in_system_header", "confirmed_by_repair", "signature_changes", "rebuilt", "preserved", "baseline_tests_passed",
         "both_tests_passed", "repair_tests_passed",
     )}
 

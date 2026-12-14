@@ -6,6 +6,10 @@ on:
         description: Include paired C++26 and P4494 builds, tests and repairs
         type: boolean
         default: false
+      reanalyze:
+        description: Reanalyze a completed build run by ID while its one-day artifacts remain available
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -75,6 +79,7 @@ jobs:
           if-no-files-found: error
 
   scan:
+    if: inputs.reanalyze == ''
     needs: scanner
     runs-on: ubuntu-24.04
     strategy: &workers
@@ -88,7 +93,7 @@ jobs:
         id: scan
         with:
           path: p4494/scan-${{ matrix.shard }}.tar
-          key: sid-${{ strategy.job-total }}-${{ matrix.shard }}-${{ hashFiles('p4494/src/p4494/*.py', 'p4494/src/p4494/lexer.cpp', 'p4494/src/p4494/*.csv') }}
+          key: sid-${{ strategy.job-total }}-${{ matrix.shard }}-${{ hashFiles('p4494/src/p4494/*.py', 'p4494/src/p4494/lexer.cpp', 'p4494/src/p4494/*.csv', '!p4494/src/p4494/effects.py', '!p4494/src/p4494/builds.py', '!p4494/src/p4494/deps.py') }}
       - if: steps.scan.outputs.cache-hit != 'true'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -133,6 +138,8 @@ jobs:
           pattern: scan-*
           path: p4494/parts
           merge-multiple: true
+          github-token: ${{ inputs.reanalyze && github.token || '' }}
+          run-id: ${{ inputs.reanalyze || github.run_id }}
       - name: Check all 44,231 versions and verify both samples
         env: &lexer-env
           P4494_LEXER: ${{ github.workspace }}/p4494/out/lexer/lexer.so
@@ -167,7 +174,7 @@ jobs:
           if-no-files-found: error
 
   compiler:
-    if: inputs.builds
+    if: inputs.builds || inputs.reanalyze != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -176,7 +183,7 @@ jobs:
       - uses: ./.github/actions/p4494-clang
 
   dependencies:
-    if: inputs.builds
+    if: inputs.builds && inputs.reanalyze == ''
     runs-on: ubuntu-24.04
     steps:
       - *checkout
@@ -226,6 +233,8 @@ jobs:
         with:
           name: sample
           path: p4494
+          github-token: ${{ inputs.reanalyze && github.token || '' }}
+          run-id: ${{ inputs.reanalyze || github.run_id }}
       - &unpack
         run: |
           mkdir -p out/p4494
@@ -271,11 +280,28 @@ jobs:
           if-no-files-found: error
 
   compare:
-    needs: build
+    needs: [scanner, compiler, build]
+    if: >-
+      !cancelled() && needs.scanner.result == 'success' && needs.compiler.result == 'success' &&
+      (needs.build.result == 'success' || inputs.reanalyze != '')
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
     steps:
       - *checkout
       - *python
+      - if: inputs.reanalyze != ''
+        name: Verify origin of the stored measurements
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ inputs.reanalyze }}
+        run: |
+          [[ "$PREVIOUS" != *[!0-9]* ]]
+
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .head_repository.full_name == $repo and .head_branch == "main" and
+            .path == ".github/workflows/p4494.yml" and .event == "workflow_dispatch" and .conclusion == "success"'
       - *clang
       - *sample
       - *unpack
@@ -285,11 +311,15 @@ jobs:
         with:
           name: evidence
           path: p4494/parts
+          github-token: ${{ inputs.reanalyze && github.token || '' }}
+          run-id: ${{ inputs.reanalyze || github.run_id }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: build-*
           path: p4494/parts
           merge-multiple: true
+          github-token: ${{ inputs.reanalyze && github.token || '' }}
+          run-id: ${{ inputs.reanalyze || github.run_id }}
       - name: Verify all checkpoints and rechecks
         env: *lexer-env
         run: |
