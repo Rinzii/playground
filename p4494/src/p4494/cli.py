@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-from . import audit, builds, census, compatibility, fork, influence, isolate, observe, parallel, report, study, units
+from . import audit, builds, census, compatibility, confirm, fork, influence, isolate, observe, parallel, report, study, targets, units
 
 
 def run(step, shard=None, merge=False):
@@ -16,6 +16,13 @@ def run(step, shard=None, merge=False):
         return report.report()
 
     compiler = os.environ.get("P4494_CLANG")
+
+    if step == "targets":
+        return targets.create()["coverage"]
+
+    if step == "confirm":
+        return confirm.run(compiler, shard, merge)
+
     if step in ("all", "study", "fork", "units") and not compiler:
         raise ValueError("Set P4494_CLANG to the P4494R0 clang++ executable.")
 
@@ -78,25 +85,29 @@ def run(step, shard=None, merge=False):
 
         compatibility.collect(compiler, measurements, require_complete=merge)
 
-        return compatibility.results(True)
+        measurements = compatibility.results(True)
+        if step == "all":
+            measurements["direct_confirmation"] = confirm.run(compiler)
+
+        return measurements
 
     return measurements
 
 
 def main():
     parser = argparse.ArgumentParser(description="P4494R0, Debian sid, JSON output")
-    parser.add_argument("step", choices=["report", "all", "study", "scan", "source", "audit", "search", "fork", "units"],
+    parser.add_argument("step", choices=["report", "all", "study", "scan", "source", "audit", "search", "fork", "units", "targets", "confirm"],
                         default="report", nargs="?", help="scan downloads sid. source audits the scan without package builds. "
                         "all and study include builds with P4494_CLANG. search uses DCS_API_KEY.")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--shard", type=int, nargs=2, metavar=("INDEX", "COUNT"), help="Zero-based scan or study partition")
-    mode.add_argument("--merge", action="store_true", help="Require complete study checkpoints")
+    mode.add_argument("--shard", type=int, nargs=2, metavar=("INDEX", "COUNT"), help="Zero-based partition")
+    mode.add_argument("--merge", action="store_true", help="Require complete study or confirmation checkpoints")
     args = parser.parse_args()
-    if args.shard and (args.step not in ("scan", "study") or not 0 <= args.shard[0] < args.shard[1] <= 256):
-        parser.error("Use scan or study with 0 <= INDEX < COUNT <= 256")
+    if args.shard and (args.step not in ("scan", "study", "confirm") or not 0 <= args.shard[0] < args.shard[1] <= 256):
+        parser.error("Use scan, study or confirm with 0 <= INDEX < COUNT <= 256")
 
-    if args.merge and args.step != "study":
-        parser.error("Use --merge with study")
+    if args.merge and args.step not in ("study", "confirm"):
+        parser.error("Use --merge with study or confirm")
 
     try:
         with contextlib.redirect_stdout(sys.stderr):

@@ -2,6 +2,10 @@ name: P4494R0 on Debian sid
 on:
   workflow_dispatch:
     inputs:
+      confirm:
+        description: Check every direct ellipsis candidate in both Clang modes
+        type: boolean
+        default: true
       builds:
         description: Include paired C++26 and P4494 builds, tests and repairs
         type: boolean
@@ -182,6 +186,15 @@ jobs:
           name: p4494-source
           path: p4494/results.json
           if-no-files-found: error
+      - if: inputs.confirm
+        run: python -m p4494 targets
+      - if: inputs.confirm
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: targets
+          path: p4494/out/p4494/confirm/targets.json
+          retention-days: 1
+          if-no-files-found: error
       - if: inputs.builds
         run: |
           cd out/p4494
@@ -204,13 +217,25 @@ jobs:
           if-no-files-found: error
 
   compiler:
-    if: inputs.builds || inputs.reanalyze != ''
+    if: inputs.confirm || inputs.builds || inputs.reanalyze != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
       - *checkout
       - *python
       - uses: ./.github/actions/p4494-clang
+      - if: inputs.confirm && inputs.reanalyze == ''
+        name: Build the shared site classifier
+        run: |
+          mkdir -p out/p4494
+          cp "$(python -c 'import os; from p4494 import observe; print(observe.build(os.environ["P4494_CLANG"], "classify"))')" out/classify.so
+      - if: inputs.confirm && inputs.reanalyze == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: classifier
+          path: p4494/out/classify.so
+          retention-days: 1
+          if-no-files-found: error
 
   dependencies:
     if: inputs.builds && inputs.reanalyze == ''
@@ -313,6 +338,75 @@ jobs:
           name: build-${{ matrix.shard }}
           path: p4494/build-${{ matrix.shard }}.tar
           retention-days: 1
+          if-no-files-found: error
+
+  confirm:
+    if: inputs.confirm && inputs.reanalyze == ''
+    needs: [source, compiler]
+    runs-on: ubuntu-24.04
+    strategy: *workers
+    steps:
+      - *checkout
+      - *python
+      - *clang
+      - *lexer
+      - &classifier
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: classifier
+          path: p4494/out
+      - &targets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: targets
+          path: p4494/out/p4494/confirm
+      - name: Check every assigned site
+        env:
+          SHARD: ${{ matrix.shard }}
+          COUNT: ${{ strategy.job-total }}
+          P4494_LEXER: ${{ github.workspace }}/p4494/out/lexer/lexer.so
+          P4494_CLASSIFIER: ${{ github.workspace }}/p4494/out/classify.so
+        run: |
+          export LD_LIBRARY_PATH="$PWD/out/lexer${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          python -m p4494 confirm --shard "$SHARD" "$COUNT"
+          cd out/p4494/confirm
+          tar -cf "../../../sites-$SHARD.tar" ./*/*.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sites-${{ matrix.shard }}
+          path: p4494/sites-${{ matrix.shard }}.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  reconcile:
+    needs: confirm
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+      - *python
+      - *clang
+      - *lexer
+      - *classifier
+      - *targets
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: sites-*
+          path: p4494/parts
+          merge-multiple: true
+      - name: Reconcile all sites against the pinned census
+        env:
+          P4494_LEXER: ${{ github.workspace }}/p4494/out/lexer/lexer.so
+          P4494_CLASSIFIER: ${{ github.workspace }}/p4494/out/classify.so
+        run: |
+          export LD_LIBRARY_PATH="$PWD/out/lexer${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          for part in parts/sites-*.tar; do tar -xf "$part" -C out/p4494/confirm; done
+          python -m p4494 confirm --merge
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: p4494-confirm
+          path: |
+            p4494/out/p4494/confirm/*/summary.json
+            p4494/out/p4494/confirm/*/sites.jsonl
           if-no-files-found: error
 
   compare:

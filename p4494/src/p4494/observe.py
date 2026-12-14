@@ -9,15 +9,15 @@ from pathlib import Path
 from . import study
 
 
-def build(compiler):
-    if override := os.environ.get("P4494_PLUGIN"):
+def build(compiler, name="observe"):
+    if name == "observe" and (override := os.environ.get("P4494_PLUGIN")):
         return Path(override).expanduser().resolve(strict=True)
 
     driver = Path(shutil.which(compiler) or compiler).resolve(strict=True)
     config = driver.with_name("llvm-config")
-    source = Path(__file__).with_name("observe.cpp")
+    source = Path(__file__).with_name(name + ".cpp")
     directory = study.ROOT / "observer"
-    target = directory / f"observe-{study.digest(driver)[:16]}-{study.digest(source)[:16]}.so"
+    target = directory / f"{name}-{study.digest(driver)[:16]}-{study.digest(source)[:16]}.so"
     if target.is_file():
         return target
 
