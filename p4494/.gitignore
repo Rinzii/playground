@@ -1,0 +1,16 @@
+/.venv/
+/dist/
+/out/
+/parts/
+/*.tar
+/reports/
+/report.*
+__pycache__/
+*.pyc
+*.json
+*.jsonl
+*.csv
+!src/p4494/audit.csv
+!src/p4494/controls.csv
+!src/p4494/extension.csv
+!src/p4494/varargs.csv

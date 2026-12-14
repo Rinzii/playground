@@ -1,0 +1,13 @@
+[project]
+name = "p4494"
+version = "0.1.0"
+description = "Debian sid measurements for P4494R0"
+readme = { file = "README", content-type = "text/plain" }
+requires-python = ">=3.13"
+
+[project.scripts]
+p4494 = "p4494.cli:main"
+
+[build-system]
+requires = ["uv_build==0.11.30"]
+build-backend = "uv_build"

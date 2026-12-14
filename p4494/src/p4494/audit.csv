@@ -1,0 +1,2262 @@
+id,scope,tier,status,basis
+0004671f685c2c9b0c5339e3,cpp,direct,excluded,Format and print declare unnamed Args forwarding packs
+00048661e89ad0fe96ccbab7,cpp,direct,excluded,Pass manager calls expand ExtraArgs and matcher arguments
+0005cffca5965a30f77d82a1,cpp,direct,excluded,Lambda invocation expands calls over fun_pack
+0009f65150c9ca50f2d5943c,cpp,direct,excluded,Logical fold compares input against each STOP character
+000a052d2039f4beacd96a09,cpp,direct,excluded,Hash slot construction and callable checks expand argument packs
+000b2017a1cb7a3815f10445,cpp,direct,excluded,SYCL graph declarations and node creation expand ArgsT
+000c70070b940f7a0bf3e48f,cpp,direct,excluded,Member pointer specializations expand Args
+000cc94879f652b0ffcca154,cpp,direct,excluded,Bind forwards bound arguments and tuple index packs
+00133a8204685e70213caf91,cpp,direct,excluded,Substitute expands the args pack
+0015e552357ad97daf33c600,cpp,direct,excluded,Constructor expression expands declval calls
+0017e83d9b20cd088a3bc556,cpp,direct,excluded,Placement construction forwards Args
+001a003c2c774fdef9fbd940,cpp,direct,excluded,Event declares TArgs pack and transport helpers forward it
+001b6d74d61ce7e870c58538,cpp,direct,excluded,Device allocation expands sizes and sums a pack
+001c7044eb3242da120f6a90,cpp,direct,excluded,Result types and callable signatures expand declared argument packs
+001e71f5813c3ec77310c178,cpp,direct,excluded,Base construction expands x and foo calls
+0020ab36ea438ea9789f1404,cpp,direct,excluded,Logging call expands args
+002ebc03d814bd9be185f755,cpp,direct,excluded,Diagnostic call forwards args
+002eced6b0b9e33c3188f7a4,cpp,direct,excluded,Recursive reset_labels expands more
+002fbf8bcd106270d6685e05,cpp,direct,excluded,List construction expands arg
+00318b7756098b7ba51de4aa,cpp,direct,excluded,Ligature dispatch forwards ds
+003444f4c89709b6bafbc483,cpp,direct,excluded,Generic lambda forwards args
+0035aa1a17dce879546ae7ef,cpp,direct,excluded,Alignment specifier expands T
+00366698c27c58338dff9adb,cpp,direct,excluded,Concurrent table operations forward Args
+0039f0713911b3e1b01e5113,cpp,direct,excluded,Object creation calls f with expanded xs
+003c68f4a7eb965dfb599524,cpp,direct,excluded,Peer connection construction forwards Args
+003d39880ecca9146ccd213a,cpp,direct,excluded,Metadata calls forward Ts
+00475ea6f45bb984fb6ec150,cpp,direct,excluded,Remark construction forwards Args
+0047611e82b9d3002257e875,cpp,direct,excluded,Dependent member expressions expand in sink
+0047826e94fa8cc40bd3eff1,cpp,direct,excluded,Lambda forwards cast expressions
+004a6b46ae1bb38a2145837c,cpp,direct,excluded,Logger declarations and calls expand Args
+004ba9fb83a7022f887f60ed,cpp,direct,excluded,Audio and video connection helpers forward Args
+004f90338ea2f26f4d254639,cpp,direct,excluded,Operations macros use GNU named variadic arguments
+004fd238e724db62fc2ca89a,cpp,direct,excluded,Capturing lambda expands p1 in a call
+005048032132b9d4db99eae9,cpp,direct,excluded,Tuple signature specializations and calls expand Args
+00514d6371022ece74fb5c88,cpp,direct,observed,Explicit object parameter uses singular Selves before varargs
+0052684a4ffef2e0c817dee2,cpp,direct,excluded,Decorator calls and id types expand Ts
+005330b630532007a9acec22,cpp,direct,excluded,Callable constraints expand Args
+005367a3ea95fcb1d75e5dbb,cpp,direct,excluded,Invoke result specializations expand Args
+005c0305259bdfd4308c1491,cpp,direct,excluded,Initialization expands foo over U
+0060dd2bcaf066040d88e3f8,cpp,direct,excluded,Object construction expands declval calls
+006361fc15f890a2510e7abb,cpp,direct,excluded,URI assembly recursively forwards xs
+00693ce6a3bb37e1f58d0629,cpp,direct,excluded,Font utilities forward Ts and expand helper arguments
+006944328ec702b1e747c540,cpp,direct,excluded,Iterator initialization forwards Args
+006bca6e764758f77718f55d,cpp,direct,excluded,Optional value construction forwards Args
+006c40bc873d38c23f871282,cpp,direct,excluded,Phoenix result types and invocations expand A
+006c9c1c1107c3708600087d,cpp,direct,excluded,Positioning dispatch forwards ds
+007225041901208e2354a4dd,cpp,direct,excluded,Constructor templates and deduction guides expand type packs
+00728a34886a1b31a8f44c4e,cpp,direct,excluded,Calls expand converted arguments
+00747ba6b31b29937097c75f,cpp,direct,excluded,Placement construction expands forwarded arguments
+007639f17654e6a4740881d0,cpp,direct,excluded,Recursive call expands tail
+007693bd0564c6a5048d35c1,cpp,direct,excluded,Variant visitor and result checks expand type packs
+007a00a9f4aa2bb75de2498c,cpp,direct,excluded,Dynamics base constructors receive expanded arguments
+007a6b575ca2e7861954a6f5,cpp,direct,excluded,Mapped input deduction guide takes Ts forwarding pack
+007f27e63f8cfed2e5e04585,cpp,direct,excluded,Volume executable construction expands args
+007f6ca05650a818d243a483,cpp,direct,excluded,Map insertion forwards Args
+0088e75a0bcc6cbba3d14fd2,cpp,direct,excluded,Base constructor expands y
+008b8ffc4543eb76a022dc2f,cpp,direct,excluded,Member invocation checks expand declval calls
+008f0edb3c287f1b6016a703,cpp,direct,excluded,Layout dispatch forwards ds
+008f2355f0bc9fc300827075,cpp,direct,excluded,Instance placement construction forwards P
+0096a376d154353cebcde1e1,cpp,direct,excluded,Variant visitor expands arguments and sums results
+009bc9bc56b1bb5c1eb181cf,cpp,direct,excluded,Recursive minimum expands args
+009c000df02f6a3697fbd404,cpp,direct,excluded,Unary addition fold over xs
+009c36715ce75b0dc4cf9e9e,cpp,direct,excluded,Array helper expands converted xs values
+00a0010a33335aacd96d9004,cpp,direct,excluded,Stream stage factory forwards Ts
+00a2eb1b4305fe11af976997,cpp,direct,excluded,Protected value constructor forwards Args
+00a4e2009e37e11f38c55755,cpp,direct,observed,Boost Proto when expands positive N into a fixed list of A types before varargs
+00a5888902b8d5f82cf68254,cpp,direct,excluded,Asio call traits expand PN and Properties
+00a626f2ce7401d1b4094091,cpp,direct,excluded,Exception specification tests expand U in member signatures
+00a707451ce1545120a3cc84,cpp,direct,excluded,Function parameter pack declared by Ts
+00a72e5768a6ec842a896d6e,cpp,direct,excluded,Key derivation calls expand ParamTs
+00a8b8057adc9c0aee8b1015,cpp,direct,excluded,Formatting calls expand args
+00a96bf301a2d6fcd0973894,cpp,direct,excluded,Heap allocation expands cast arguments
+00acb003283b247583793363,cpp,direct,excluded,Member signatures expand Args2 and ProviderArg
+00ad01d22e203c497d95cde3,cpp,direct,excluded,Formatting forwards args and declares Args forwarding pack
+00afb9af39569b6685af7981,cpp,direct,excluded,Sink and test calls expand type packs
+00b3fbeaa07830fc35ba8afa,cpp,direct,excluded,Optimization remark construction expands Args values
+00b62a8366ef95d893202f43,cpp,direct,excluded,Match detection expands declval over States
+00bd27f2b9c4afd64ac86dd3,cpp,direct,excluded,Emplace constraints expand declval calls
+00bd919b2afcd951a3a2c6db,cpp,direct,excluded,Operation builder expands args
+00bf7d7884846d92425193e4,cpp,direct,excluded,Placement construction forwards Args
+00c21a6ae396851559199af7,cpp,direct,excluded,Lambda parameter packs use unnamed auto and auto references
+00c245304fdeeedc5a64d7c0,cpp,direct,excluded,Span construction expands idxs
+00c34b4621e6d2892bc3ea70,cpp,direct,excluded,Constraint expressions fold disjunctions
+00c67c876a084cfc451f7d60,cpp,direct,excluded,Member pointer types expand Args
+00c7bf15b5ad878000a92b05,cpp,direct,excluded,Constrained ColSpec pack expands in getTable
+00c7e6ff814ac90c78b379d9,cpp,direct,excluded,Subview calls expand slices and converted pairs
+00c96f2782bc416dd3c60ade,cpp,direct,excluded,Variable functor declares T forwarding pack
+00ca7708eb430820f5fea9ff,cpp,direct,excluded,Closure construction and partial invocation expand Types
+00cacc9b7256720edc3cdfa0,cpp,direct,excluded,Construct takes an unnamed auto forwarding pack
+00ccf2b00c5e855b3540d21c,cpp,direct,excluded,Tuple helpers expand indexed get expressions
+00cd9f00918d4e5fb9593f98,cpp,direct,excluded,Check call expands Types construction
+00d0bec5a4c3d94fc024fde1,cpp,direct,excluded,Sparse matrix dispatch expands ts
+00d48248b810a3ddbe902fdf,cpp,direct,excluded,Predicate and indexing calls expand trailing values
+00d659e493a4f1e815577ea3,cpp,direct,excluded,Constrained packs supply Ts in both overloads
+00da7fef5052e710f6ab2e62,cpp,direct,excluded,Binding invokes func with forwarded Args
+00df356f769c243287f6ccc2,cpp,direct,excluded,Callback and handlers expand packs and generic lambda takes unnamed auto pack
+00e05152f0efea2b1666dbc2,cpp,direct,excluded,Format call expands args
+00e111cf000f7cc4d6c25d12,cpp,direct,excluded,Counting helpers sum expanded values
+00e2e6a96eaf2f11956caae7,cpp,direct,excluded,Base constructor expands TArgs
+00e3d144b301866432be05d9,cpp,direct,excluded,Exception specification expands pairs of integer packs
+00ea023184074f9daafa9f45,cpp,direct,excluded,Binary reader forwards Args
+00ea4b3b2e0547da5a761f7b,cpp,direct,excluded,Database helper forwards ARGS
+00eaca0188176864acb4957a,cpp,direct,excluded,Nested lambdas expand args in bar
+00ef6d318c6cd9c13aff71c1,cpp,direct,observed,ArgTypes reference pack followed by a second ellipsis and fixed reference types before varargs
+00f4282f964ed862f33e2c10,cpp,direct,excluded,Arithmetic fold and expected syntax tree text
+00f4c563868630d8d0f8f600,cpp,direct,excluded,Construction check expands declval expressions
+00f5ef37e6369adca1326dc6,cpp,direct,excluded,Deduction guide expands T
+00f7df1114bab51d3d8b2806,cpp,direct,excluded,Optional placement construction forwards Args
+00f89ec64bf123ebfee8796c,cpp,direct,excluded,Object pool allocation forwards P
+00fda13db391847c9df7deae,cpp,direct,excluded,Device callbacks forward Args
+00ff20bd9af03dc6766fce7a,cpp,direct,excluded,Tuple creation expands generic lambda arguments
+01017f2214fead04a5737570,cpp,direct,excluded,Result dispatch forwards callables and arguments
+01020caff99b3910f7f98437,cpp,direct,excluded,Shared value construction forwards Args
+0102b0dac7b93f093568f418,cpp,direct,excluded,Recursive bar call expands t
+01037e79decc69d2420ea708,cpp,direct,excluded,Schedule node transformations forward Args
+0105f101f56d62fe616e419b,cpp,direct,excluded,Layout calls forward Ts
+01084b6d90cda544fd965f6f,cpp,direct,excluded,Concept checks expand function arguments
+010f14260c1a3a0de83e442a,cpp,direct,excluded,Layout computation expands tensor static layouts
+011175344b898f23dffb2533,cpp,direct,excluded,Constructor storage expands Args and indexed lookups
+0111777487ddbfd1e93c6618,cpp,direct,excluded,Window callbacks expand indexed window expressions
+011372fe18a45640ff1622eb,cpp,direct,excluded,Function signatures and bind declarations expand Args
+01157ccf2e60d452ae0ab316,cpp,direct,excluded,Stub call forwards Args
+01158301e604711278fd910f,cpp,direct,excluded,Locale formatter forwards args and declares Args pack
+0116e2586d4260c091505073,cpp,direct,excluded,Array initializer expands x
+011806eb1adf6f9ac3bcc40b,cpp,direct,excluded,Font table dispatch forwards ds
+01190c5d414391e56761d621,cpp,direct,excluded,Tuple signature specializations and handlers expand Args
+011ca7f85fc2942573b6573d,cpp,direct,excluded,Formatting calls expand args
+011f6702b19e572085f90da0,cpp,direct,excluded,Lookup dispatch forwards ds
+011f6dad045cfafde410e1e6,cpp,direct,excluded,Font layout dispatch forwards ds
+011f9f15ff949c65e4707a91,cpp,direct,excluded,Placement new expands args
+011ff1f0651c7d9c4d1acc7e,cpp,direct,excluded,Tuple helpers expand values and tail elements
+012718added050908f51f187,cpp,direct,excluded,Child factory calls expand args
+0129665c67d51d5c0e73df3e,cpp,direct,excluded,Pack indexing expands selected arguments
+0129f47c0606a17149d353ed,cpp,direct,excluded,Dependent call and function types expand N and Q
+012bffb3a41f84794cc6cb0c,cpp,direct,excluded,Call operator expands F
+012e2775f073035ff53a6d6f,cpp,direct,excluded,Function declarations use two template packs Tn and Tm
+012e3b2ed359126859fd1b9f,cpp,direct,excluded,Serialization helpers forward Ts
+012ec84f959405daecf5c52e,cpp,direct,excluded,Slice functions expand index packs and fold constraints
+01325ae2c207844f7a158e5a,cpp,direct,excluded,Alignment specifier expands T
+013607407b26f6f44d378a4e,cpp,direct,excluded,Promise resolution expands result
+0137115f5577504c5ca01a06,cpp,direct,excluded,Lambda init captures expand z
+0138f4e9941ca51e7b536536,cpp,direct,excluded,Function and reference templates expand T and Args
+013a1bca23bd0308b3e5aa8f,cpp,direct,excluded,Floating point traits fold conjunction and disjunction
+013f9259ebc626822354c86a,cpp,direct,excluded,Tuple construction expands indexed get calls
+013fb8b7ea253c2543919bcf,cpp,direct,excluded,Generator lambda takes unnamed auto pack
+014144527c4744d172bad147,cpp,direct,excluded,Conditional parser calls expand states
+0142fc52405f18a68cdcb492,cpp,direct,excluded,Air lowering forwards argument packs
+0143a1def394fdc51e268bac,cpp,direct,excluded,Coroutine expressions call f with expanded args
+0147b4cf690b29594994e4ff,cpp,direct,excluded,Sparse matrix checks expand p
+0148076e3a7e8cedbab64c0f,cpp,direct,excluded,Coordinate matrix checks and buffer calls expand p
+01488673c522508dd6fba1f8,cpp,direct,excluded,Cartesian product expands indexed access and forwarded arguments
+01497b4b81d19737ba13646c,cpp,direct,excluded,Vector construction forwards ArgTypes
+014ce978411e80c61c0efb5d,cpp,direct,excluded,Output access expands spatial indices
+014d03753120587d6ed9b368,cpp,direct,excluded,Helper call expands rest
+014d81dbad219252b7771d0a,cpp,direct,excluded,Shuffle builtin expands integer arguments
+014eda22779a797ca4541501,cpp,direct,excluded,Function and member pointer templates expand Args
+0150325de235509d571e2658,cpp,direct,excluded,Overloaded constructor takes Ts from the base pack
+015773d191c704ce27e79041,cpp,direct,excluded,Named tuple construction expands field values
+015e94273e5ea608d5b1bb69,cpp,direct,excluded,Dependent call and function types expand N and Q
+015eeea2798f19d3b7990397,cpp,direct,excluded,Tuple creation expands generic lambda arguments
+015f2f265f0708650807dcaa,cpp,direct,excluded,Block ID expressions expand over IDs
+0164df2eef3b8ae3430fc2c2,cpp,direct,observed,Boost function pointer overloads put varargs immediately after ordinary T0 through T24 parameters
+01695728eea7fd9bc98c56d9,cpp,direct,excluded,Tree operations expand the data pack
+016ac9fd3d329e1e8c125996,cpp,direct,excluded,Result traits and calls expand Args
+016b1bca47939b41f896213e,cpp,direct,excluded,Lockstep calls expand forwarded operands
+0170380886f7375aec2faaf7,cpp,direct,excluded,Macro wraps a call expanding args
+0170f33ce2fccfcd0df51858,cpp,direct,excluded,Callback adapter forwards Args
+01710b388836d9a3bc294f38,cpp,direct,excluded,Delegate signatures expand Params and forward calls
+01728d598efc0588923c281a,cpp,direct,excluded,Buffer prefix construction forwards Args
+0174a7a8afc5344159766823,cpp,direct,excluded,Substitution dispatch forwards ds
+01773f9c44880ffdd8cc59cc,cpp,direct,excluded,Function type aliases expand Ts
+01784e1f335f93e60b76fe47,cpp,direct,excluded,Construct takes an unnamed auto forwarding pack
+017b4004c21891d1f00fc5e3,cpp,direct,excluded,Function parameter list expands Args
+017cfcd9941d3459099cf410,cpp,direct,excluded,Callable requirement expands declval expressions
+017d828b57d148dce80d4392,cpp,direct,excluded,Cursor factory declares Ts forwarding pack
+017e3f2f0bdea738bb68dfee,cpp,direct,excluded,Bind result function expands ArgTypes
+017eeba4c5e8bec1d2ed5876,cpp,direct,excluded,Forwarding constructor and initialization expand type packs
+017f3dbc15c9cda483e13fbd,cpp,direct,excluded,Noexcept function specialization expands A
+017f4091f4755da64a94b8e2,cpp,direct,excluded,Sink and indexed calls expand arguments
+0185ac24d9652bcde05a072f,cpp,direct,excluded,Function call expands z
+0189c2626d437225359e9de4,cpp,direct,excluded,Callable wrapper and function pointer signatures expand Args
+018bc5e2376cb581c3b94a9f,cpp,direct,excluded,Window construction forwards Ts
+018d2fc84f67537e3aa6795d,cpp,direct,excluded,Integral concept checks fold conjunctions
+018f8699239b4436f4839337,cpp,direct,excluded,Lambda capture and call expand arguments
+019189ac814f95455cdb8cc4,cpp,direct,excluded,Preload functions declare Shapes packs and expand helper calls
+01932c4eea11dab21ab112df,cpp,direct,excluded,Value and control base constructors forward Args
+019355f5964e44576e8e7ed5,cpp,direct,excluded,Lambda expands xs in return type and call
+0193b5acdcec1ecb31d1bba3,cpp,direct,excluded,Visualization helper declares Args forwarding pack
+0194669a53e05cc4da94cd83,cpp,direct,excluded,Call operator and return expression expand argument packs
+0194eea22123998a286129f8,cpp,direct,excluded,Substitution dispatch forwards ds
+0199d143f2438ea5ea6bd455,cpp,direct,excluded,Pixel format checks fold disjunctions
+0199e4becaaad0c69e98cbe5,cpp,direct,excluded,Logger declarations and calls expand Args
+019b0a4a9caaa39f55f96441,cpp,direct,excluded,Matcher call expands moved arguments
+019bbb4eca868c8d06b1e00d,cpp,direct,excluded,Font subset calls forward Ts
+019d1eb951f2dee8aee67ebc,cpp,direct,excluded,Function parameter expands the template pack T
+019d388f9224fe74e959272b,cpp,direct,excluded,Emplace constraints expand declval calls
+019d5bd0995fc5390955679c,cpp,direct,excluded,Layout expression expands declval over indices
+01a27c3944770ca376cd2a81,cpp,direct,excluded,Cancellation signatures and handlers expand Args
+01a395655a910bf0078d3412,cpp,direct,excluded,Dispatcher calls expand args
+01a414d9e3851939d2885ac5,cpp,direct,excluded,Worker lambda takes unnamed auto forwarding pack
+01a872afeb2bdd688158ba02,cpp,direct,excluded,Discard input forwards parser states
+01acd658cf6e8518b465c543,cpp,direct,excluded,Constrained template parameter pack supplies T
+01ae12f04fbb808121586603,cpp,direct,excluded,Cancellation handler casts each Args element
+01b2e87836435a82574864eb,cpp,direct,excluded,Constructor macros expand FitXs in constraints and initialization
+01b41972567d80c9ef4bba1e,cpp,direct,excluded,GNU variadic preprocessor parameters named ARGS
+01b4773286cf84dae2a59bc5,cpp,direct,excluded,Dependent members expand in sink
+01b514c80fadf32c5625f87d,cpp,direct,excluded,Invoke result trait expands Args
+01b6abd8adacc758b17eeca2,cpp,direct,excluded,Awaitable signature and calls expand argument packs
+01b6ddfe948cb135a532fb01,cpp,direct,excluded,List constructor folds comparisons and deduction guide expands U
+01b97d400a0633dfa159df1d,cpp,direct,excluded,Random number generator forwards Args
+01bb8d0c3470d1326de597c3,cpp,direct,excluded,Font lookup dispatch forwards ds
+01bbc45a6c4087e1815203e8,cpp,direct,excluded,Formatting call expands Vals
+01bd98279b150ec74f9c8da4,cpp,direct,excluded,Completion signatures and tuple calls expand packs
+01bf7653f57d087e73301172,cpp,direct,excluded,Callback pointer types and calls expand Args
+01c075e79ff7001f29edd68f,cpp,direct,excluded,Allocation and deallocation operators declare Args forwarding packs
+01c0939353d213ea4168b91f,cpp,direct,excluded,Constructor expands bx types and initializer values
+01c2bae0f99cc9cad95a5714,cpp,direct,excluded,Capturing lambda expands p1 in a call
+01c388b70d9aec7665d9f1bf,cpp,direct,excluded,Generic lambda expands additions inside sink
+01c4cf631ce531af96953c7c,cpp,direct,excluded,Allocator construction expands forwarded Args
+01c9823dca2baa229ca3fbfd,cpp,direct,excluded,Assume attributes fold comparisons
+01cbdde534891ea2fabab0b9,cpp,direct,excluded,Pass manager calls expand ExtraArgs and matcher arguments
+01cf9ac6eb57e5689ef553f8,cpp,direct,excluded,Sink takes Ts and receives expanded member expressions
+01d0d4b2da7e8b344cae2cc7,cpp,direct,excluded,Input deduction guide declares Ts forwarding pack
+01d1929aac6c904ef7457c20,cpp,direct,excluded,Triviality constraints fold conjunctions
+01d2212cdb361daa5e8f79bb,cpp,direct,excluded,Awaitable checks fold constraints and dummy takes Args pack
+01d32e98d9f5b737018ed79a,cpp,direct,excluded,Function trait specialization expands Args
+01d464892f1da6f1b9d211c2,cpp,direct,excluded,Call operator declares Args forwarding pack
+01d67e0c9bf60955b5b7f271,cpp,direct,excluded,Histogram calls expand sample arguments and deduction guide expands Axes
+01da28924d7e299e20985e3a,cpp,direct,observed,Static call takes singular Args reference immediately before varargs
+01db7f7d893567ee595c889a,cpp,direct,excluded,Debug helper forwards ArgsT
+01dbea548bc57ae039aed28b,cpp,direct,excluded,Constructibility builtins and constraint folds expand packs
+01dbffc396fd6d3bc4ab534b,cpp,direct,excluded,Function pointer type expands Idx and apply test takes Types
+01dc73b773b8ccaf3b69e051,cpp,direct,excluded,Object pool placement construction forwards ArgsT
+01e04fd6e2c2b7ef700ad319,cpp,direct,excluded,Font serialization forwards ds
+01e221f162e5250882b8ae5d,cpp,direct,excluded,All 252 sites in verified tuple header use packs and constraint folds
+01e4561d7292f39085e7179c,cpp,direct,excluded,Lens member pointers expand Ts and generators forward packs
+01e60baf6b4019030f7aac90,cpp,direct,excluded,Lambda calls f with expanded ts
+01e666cd8a046f0e2c63064e,cpp,direct,excluded,Formatting calls expand converted arguments
+01e6dece92733d50549c850b,cpp,direct,excluded,Function overloads expand Args and wrapped Args
+01e89f4fb6bccf0570d215ef,cpp,direct,excluded,Parser formatting expands args
+01e8cac9938e593a915ec6ac,cpp,direct,excluded,Tuple and actor requests expand xs
+01e8dda1945ce4a7e10fe849,cpp,direct,excluded,Flat map insertion forwards Args
+01e929cc3f41cb47830dff19,cpp,direct,excluded,Click handler lambda takes unnamed const auto reference pack
+01e9372597cd5425fd228a6c,cpp,direct,observed,Named parameter TVars of singular type Ts directly precedes varargs
+01e9ae962b426986137639d5,cpp,direct,excluded,Lazy invocation expands indexed storage
+01eb78c116ee18e11930f987,cpp,direct,excluded,Deque construction forwards Args
+01ec75b026c591b80e76f691,cpp,direct,excluded,Optimizer calls forward callbacks
+01ede78ebde2c7e81ef58ec9,cpp,direct,excluded,Construction forwards Args
+01ef8813df857383f5528cf5,cpp,direct,excluded,Lambda parameter packs use unnamed auto and auto references
+01efaeee95ebca2ae0ede28e,cpp,direct,excluded,Function traits expand ArgTypes and fold buffer sizes
+01f0a3f8b429925eedfe2084,cpp,direct,excluded,Constructor expands U and folds constraints
+01f82f3ea1293fd8b026e98f,cpp,direct,excluded,Guarded value initialization forwards Args
+01f96d852f32e6f0bd0b6f7a,cpp,direct,excluded,Construction check expands Args1
+01fcab1ad4591be5fb42be87,cpp,direct,excluded,Dynamic extent count uses an addition fold
+01fcddb47ff4073f33de557b,cpp,direct,excluded,Stack placement construction forwards Targs
+020061780dd5def9a6f66b8e,cpp,direct,excluded,Member call expands forwarded Args
+020224c649fb39a9b5d10114,cpp,direct,excluded,Invalid fold expression test cases
+0202a57a94704b55d26c369c,cpp,direct,excluded,Macro generates unary and binary folds over ts
+020313acc0441f2b064dd396,cpp,direct,excluded,Constructor and deduction guide expand Ts
+020738aac19ddf477130c174,cpp,direct,excluded,Call operator and return expressions expand argument packs
+020874e2c990efc5795d4514,cpp,direct,excluded,Invocability test declares Args forwarding pack
+0208f18884e17a85c7b204ff,cpp,direct,excluded,Exception construction and tie helpers expand packs
+020c2f028a161a0fd7f62717,cpp,direct,excluded,Parser initialization expands forwarded Ts
+020db4b888344f50cdda6d4a,cpp,direct,excluded,Member function pointers and calls expand A
+020e715f4e2f63ad57cc81a8,cpp,direct,excluded,Invocation forwards Args
+0213289c806f892c38b5e90d,cpp,direct,excluded,Request creation forwards Ts
+02134554965d0d680ce9f7f7,cpp,direct,observed,GCC tests int and char before varargs and doubled ellipses following packs
+021519cf65cd4c5318ce8996,cpp,direct,excluded,Function trait signatures expand Args
+02167721daf27f8e88f70934,cpp,direct,excluded,Argument parser expands forwarding calls and folds character checks
+0219c26c03483940857d7b04,cpp,direct,excluded,Allocator construction forwards Args
+021a555ed732e03b880219b7,cpp,direct,excluded,Formatting call expands args
+021de812d2cd486b4ee6ff5b,cpp,direct,excluded,Alignment specifier expands products of alignments
+0220060be7439445e1f04826,cpp,direct,excluded,Recursive calls expand ts and indexed values
+022390188c7fad6c4a81c778,cpp,direct,excluded,Mark positioning dispatch forwards ds
+0227850fac2648fa6d69d1d2,cpp,direct,excluded,Formatting helper expands args
+0227b042d4669a7d3dd7c08f,cpp,direct,excluded,Auto variable initialization expands t
+022923d5f9f1a2f52099a035,cpp,direct,excluded,Buffer sizing and printing pass expanded args to snprintf
+022bc1002eebfd6b9d1d1691,cpp,direct,excluded,Shared object allocation forwards Args
+022e6c84460f168b107d81bf,cpp,direct,excluded,Construction expands forwarded and cast arguments
+022fc44202d85140fa048e5d,cpp,direct,excluded,Opaque function takes Ts pack
+0231bccffa2481e3e12cc58c,cpp,direct,excluded,Logger declarations and calls expand Args
+0233a4e7947bfa977736fc12,cpp,direct,excluded,Promise resolution expands result
+0234f7cd0002ac2c47612d78,cpp,direct,excluded,Function overload takes Args pack
+0235f8d9e2e718fbfa27ddfd,cpp,direct,excluded,Eat takes T pack
+0239849bd308c3fc4feb2a30,cpp,direct,excluded,Block calls expand arguments and address expressions
+0239c03711ed9b002bab0c13,cpp,direct,excluded,Vector wrappers expand Args and use variadic preprocessor parameters
+023aa9a9a86d83fe7bbfc87b,cpp,direct,excluded,Noexcept function pointer types expand A
+0241c324ad7ad1318a6485f9,cpp,direct,excluded,Function parameter pack Tp and dependent call expansion
+0245d0aa977263b33269591d,cpp,direct,excluded,Tuple creation expands apply_one calls
+024d4ac457f6f2b3fed78280,cpp,direct,excluded,Noexcept function type expands B
+0251c12b22dc7a75cbe7bb27,cpp,direct,excluded,Position lookup dispatch forwards ds
+0251e64397a92815c50fb7cc,cpp,direct,excluded,Invocation requirement expands declval calls
+0253ce8048af3a198fe756ee,cpp,direct,excluded,VM signatures expand Args and macro uses named variadic arguments
+0256f29658edb132a0e9dca5,cpp,direct,excluded,Function typedef expands ArgTypes
+0256f8c94e56829d1b96f6d4,cpp,direct,excluded,Status construction casts and expands Args
+0258aebaa1d7571b3a05e03d,cpp,direct,excluded,Binding operations expand args
+0258ce5869af7f987be39512,cpp,direct,excluded,Size and data declare unnamed auto packs
+025afaeea5fbe0fa0e713b55,cpp,direct,excluded,Paint helper forwards Args
+025bc7e08c271fee63584a8d,cpp,direct,excluded,Function and member pointer traits expand ArgTypes
+025db2f81a9c4041fe6ded04,cpp,direct,excluded,JSON conversion checks and insertion calls expand packs
+025fe4dd2bc6c35f6c62cf1e,cpp,direct,excluded,View construction expands sizes
+0262afe534e78148f4ade8cc,cpp,direct,excluded,Function model specialization expands Args
+0262e163c84f67e87d19214b,cpp,direct,excluded,Printing recursion expands trailing arguments
+0264c936a92a55b01f637072,cpp,direct,excluded,Map insertion forwards Args
+0266f9eab24a5da6495becb6,cpp,direct,excluded,Function overloads expand Args
+026730e66be12609f47fcc5e,cpp,direct,excluded,Recursive variable counting forwards remaining arguments
+0279d00a1a477ede4729e63f,cpp,direct,excluded,Exception messages expand forwarded ARGS
+0279e9864c2cfd8abeb666a6,cpp,direct,excluded,Allocation and printer calls expand packs
+028108157d089209ebfa2092,cpp,direct,excluded,Apply invokes function with indexed tuple elements
+02835dc75c9e9e77ca8f9606,cpp,direct,excluded,Object pool placement construction forwards ArgsT
+0284c32fc8d3ebe80295caca,cpp,direct,excluded,JSON object creation forwards Args
+02858b52c496a689e4cc02ac,cpp,direct,excluded,Function reference and class specialization expand Args
+0286177ca9629c7a0f01a076,cpp,direct,excluded,Invalid alignment expansion outside a parameter list
+028bbeac4e7408c70dacd9ee,cpp,direct,excluded,Construction check expands Args1
+028e5a8ef71589e78a854853,cpp,direct,excluded,Error construction forwards Ts
+0291a3eb2e96a54474ce7328,cpp,direct,excluded,Reduction calls forward Args
+029294f3d2e84d5387bae9ba,cpp,direct,excluded,Scope guard initialization expands cast arguments
+0292a8b26369d10ca4cc5fd1,cpp,direct,excluded,String construction and mutation forward Args
+0292c7c8548fb763de64c77e,cpp,direct,excluded,Tuple creation and concatenation expand argument packs
+02939cdb5dd4ffa9f400e5e1,cpp,direct,excluded,Array checks fold conjunctions
+0295fc7bf45f51022027db2d,cpp,direct,excluded,Substitution dispatch forwards ds
+0296bc50a3f2c047549050aa,cpp,direct,excluded,Constraint folds and calls expand template arguments
+0297542382abe5ad01349f9d,cpp,direct,excluded,Interleaving operations forward input packs
+029937bfb5c4d0e8d47fe145,cpp,direct,excluded,Extent construction expands indexed values
+029a1e6a381a74451007e7e4,cpp,direct,excluded,Call operator expands F
+029aa2df31385ab5c98f29a4,cpp,direct,excluded,Constraint disjunction folds over X
+029eea885387f09a7a5c6b7f,cpp,direct,excluded,Variable array insertion forwards Args
+029fdd685bf9dae0f8f721b2,cpp,direct,excluded,List construction expands tail values
+02a0f6c441128b107fa3d4bc,cpp,direct,excluded,Debug macros use named variadic preprocessor arguments
+02a16589998e908bc73b15d7,cpp,direct,excluded,Unary addition fold over xs
+02a32fe6f9cbada5d258afbb,cpp,direct,excluded,Ignore helper expands Ts references
+02a408449aebde60d61d771a,cpp,direct,excluded,Lambda forwards cast expressions
+02a4d36cf666bf92ce64b320,cpp,direct,excluded,Checker folds consume_front results
+02a614dd00b49a23f6c0e172,cpp,direct,excluded,Assume attributes fold comparisons
+02a62be0df45b14eee79e22d,cpp,direct,excluded,Conversion builder declares extraArgsT pack and expands call arguments
+02a94fe7e47240e399f9dee0,cpp,direct,excluded,ATTR_USE is an attribute without a parameter and catches use bare ellipses
+02a989ec89c5f6e5f7c05b9e,cpp,direct,excluded,Fold adaptor expands state and forwarded operands
+02b24afe92e146a910f42844,cpp,direct,excluded,RPC dispatch and tuple construction expand args
+02b30ecd3792485396f5f63b,cpp,direct,excluded,Generic lambda expands args in check
+02b4a1020b4398ffeb1f4a2a,cpp,direct,observed,fxFatal places varargs directly after the named pointer va_alist
+02b7bd0dd7d2ea8931ca2317,cpp,direct,excluded,Emplace forwards Args
+02b88b7786f4bc245e90b62b,cpp,direct,excluded,Vector construction forwards Args
+02bb09f86bdb2dd22db2ae6a,cpp,direct,excluded,Stack operation forwards Args
+02bbc3ebdaf4fd0f74b58361,cpp,direct,excluded,Infix adaptor expands id types and forwarded operands
+02c537b77b4bcda2f2419ebd,cpp,direct,excluded,Invocation helpers expand forwarded arguments
+02c94d3f3e6db0992f9569e2,cpp,direct,excluded,Callback calls and member traits expand packs or use explicit comma
+02cd3cf0dec17d98dae4f459,cpp,direct,excluded,Cancellation handler casts each Args element
+02cf3e28396d4bf01efda6c0,cpp,direct,excluded,Binding helpers expand Args in pointer signatures and calls
+02d0507ca53f317213e8515b,cpp,direct,excluded,Member function pointer and trailing parameters expand Args
+02d0a74294862fa318157207,cpp,direct,excluded,Expansion statement passes structured binding pack e
+02d0dab2b5fe9283c1b327ea,cpp,direct,excluded,Indirect calls expand arguments
+02d80a341eaf822d8ea98672,cpp,direct,observed,Roaring64Map bitmapOf places varargs immediately after the size parameter n
+02d84e0b4ed6cb0e90aecb1e,cpp,direct,excluded,Composed calls expand forwarded objects and functions
+02db947833166fb327c07a15,cpp,direct,excluded,Member pointer takes Args pack and lambda captures expanded storage
+02de579ae36b8288cbe6110d,cpp,direct,excluded,Indirect calls expand arguments
+02e083577a6398538026a09e,cpp,direct,excluded,Constructor declares Args forwarding pack
+02e2499f56ee67b7c51dd794,cpp,direct,excluded,Validation error declaration and formatting calls expand Arguments
+02e2a4db92bfc58c444deefd,cpp,direct,excluded,Wave track diagnostics use named variadic preprocessor arguments
+02e34b2389813157364e3af7,cpp,direct,observed,Constructor puts varargs immediately after a member pointer with singular ae and af
+02e37dff321826975e55f392,cpp,direct,observed,Generic lambda puts varargs immediately after named auto parameter x
+02e48d46521079f7d87cdefa,cpp,direct,excluded,Ref qualified function traits expand Args
+02e990e47925590d0d9793e8,cpp,direct,excluded,Parser construction forwards P
+02ed02470ce69d17b4c99e49,cpp,direct,excluded,Friend constraint folds conjunctions
+02ef51073175b340bc98e29a,cpp,direct,excluded,Conditional adaptor constructor declares Ts forwarding pack
+02f12a4cb11c2f94ce56a7dd,cpp,direct,excluded,Replacement call forwards Args
+02f1803624063b83c2c5235d,cpp,direct,excluded,Sequence comparisons use a conjunction fold
+02f1c6b984199ab2941d586f,cpp,direct,excluded,String input forwarding and deduction guide expand Ts
+02f486dbdc53dd7fd1293197,cpp,direct,excluded,Class constructor and deduction guide expand Ts and Up
+02f57f3f958b4b1a769d924f,cpp,direct,excluded,Function overload takes Args pack
+02f6bfcbe499612b8890fa1f,cpp,direct,excluded,Diagnostic formatting call forwards Ts
+02f79245e5391f80e0575c27,cpp,direct,excluded,Pointer list operations forward Us
+02fa903cec35825f31d36d16,cpp,direct,excluded,Construction forwards Args
+02fbe6b5ebfcf333d6edf6af,cpp,direct,excluded,Function specialization expands T and S together
+02fbe787e5265f870b8c3772,cpp,direct,excluded,Vector operations forward Args
+0301013462da1795f64021af,cpp,direct,excluded,Strong type constructor forwards U
+0306a72746da5339d69c0014,cpp,direct,excluded,Format argument creation expands args
+030a1a0556c9082ef3c88a8c,cpp,direct,excluded,Conversion operator uses a function pointer with Args pack
+030ae490371aa00c4393e128,cpp,direct,excluded,Deduction tests expand Args and paired type packs
+030afd7158e97557aec8e407,cpp,direct,excluded,Prefetch client calls forward Args
+030b3078c5f540ee4bf6cf8f,cpp,direct,excluded,Strip debug macro uses named variadic preprocessor arguments
+030ddf753609515f18576fe3,cpp,direct,excluded,Construction constraint expands declval over Args
+030ea0a8818ae0f9dc6c8b9f,cpp,direct,excluded,Skip predicate folds disjunctions
+030f1353c4e9a23718f0fa2e,cpp,direct,excluded,Font utilities forward Ts and expand helper arguments
+030fae30c5abe0eccad86f62,cpp,direct,excluded,Popover creation expands args
+00002d1eca647babc809a507,cpp,other_token,excluded,Template parameter packs
+00007f9f8e70b0e1e5aa2fab,cpp,other_token,excluded,Template parameter packs
+000113111905788e1d77819b,cpp,other_token,excluded,Variadic macro parameters and comments
+000164e281780dbc64defa5d,cpp,other_token,excluded,Catch-all handlers
+0001c83b6f4a8a151bccb585,cpp,other_token,excluded,Catch-all handlers
+0001e7c8cd25e27836091e08,cpp,other_token,excluded,Comma-separated C varargs
+00028ae41186bd2d67f23caf,cpp,other_token,excluded,Comma-separated C varargs
+0004c16535c64b14001ffd79,cpp,other_token,excluded,Comma-separated varargs and comments
+000516cb7d72a870cec29153,cpp,other_token,excluded,Comma-separated C varargs
+00052364ada4436c56e67861,cpp,other_token,excluded,Template packs and sizeof pack expansions
+0005be7501ad360a6674ae3a,cpp,other_token,excluded,Variadic macro parameters
+0005bf473dcee57ea90b6cfe,cpp,other_token,excluded,Catch-all handlers
+0006d3ea37e5017502824849,cpp,other_token,excluded,Template parameter packs
+000702d3433fe25efc819601,cpp,other_token,excluded,Catch-all handler and a comment
+0007228df5301450835a95f8,cpp,other_token,excluded,Comma-separated varargs and comments
+00074c51f45b6f10c4164964,cpp,other_token,excluded,Catch-all handlers
+0007637a65cf367d7edaf069,cpp,other_token,excluded,Pack expansions and folds
+00078cfff11ec95f6a664f0f,cpp,other_token,excluded,Template and function parameter packs
+000793b8294acab59480ded8,cpp,other_token,excluded,Template parameter packs
+0007d8ab8a8b1f35ba55d248,cpp,other_token,excluded,Template parameter packs
+000803bbdfb9929c12e421cb,cpp,other_token,excluded,Catch-all handlers
+000894b0e9775ff1eabe4955,cpp,other_token,excluded,Comma-separated varargs and comments
+0008de41d7602c6218d0ba55,cpp,other_token,excluded,Comma-separated C varargs
+00094319d1d5de369a35a205,cpp,other_token,excluded,Variadic macro parameters and string literals
+0009ff3812641db2ad2e3a03,cpp,other_token,excluded,Catch-all handlers
+000a2cbfb3bffd21e658468b,cpp,other_token,excluded,Catch-all handlers
+000a7ac1552b9d2049d2e9a2,cpp,other_token,excluded,Comma-separated varargs and string literals
+000b71b240cda4ab74f12150,cpp,other_token,excluded,Variadic macro parameters and comments
+000b8bdeccbb17d5dceafaee,cpp,other_token,excluded,Catch-all handlers
+000bd6fe4fdb597a5bfb2d28,cpp,other_token,excluded,Catch-all handlers
+000c8caee60b2ab7d58f76c7,cpp,other_token,excluded,Comma-separated varargs and comments
+000cd177d3db588caafacb08,cpp,other_token,excluded,Template parameter packs
+000dd7e93864c39759fe94df,cpp,other_token,excluded,Catch-all handlers and comments
+000e35a1faddca77830beb35,cpp,other_token,excluded,Ellipsis-only parameter list
+000e36549ac821781b91faa1,cpp,other_token,excluded,Template packs and sizeof pack expansions
+000e5fb3500e8e6c4a5e6caa,cpp,other_token,excluded,Function parameter pack and variadic macros
+000f0bcf6adf2114044d202a,cpp,other_token,excluded,Catch-all handlers
+000fd3fad1ebb2b05a4ef6b9,cpp,other_token,excluded,CUDA kernel parameter packs and argument expansions
+001002488c4c809ebb6c3b7a,cpp,other_token,excluded,Type packs and argument expansions with a comment
+00100844d6d3c2ad5592f659,cpp,other_token,excluded,Catch-all handlers
+001026156edbaf6e7f031524,cpp,other_token,excluded,Pack expansions and folds
+0010ce18b27124f3fc6e21c1,cpp,other_token,excluded,Comma-separated varargs and catch-all handlers
+0010d9851b7352d279537c63,cpp,other_token,excluded,Catch-all handlers
+0011337879d603c7664d86f5,cpp,other_token,excluded,Catch-all handler and message strings
+00125f1f51b5d5c73dce87a0,cpp,other_token,excluded,Ellipsis-only parameter list
+0012db5a28e94cdc46dec68b,cpp,other_token,excluded,Variadic macro parameters
+001321b455eacdc173fbe838,cpp,other_token,excluded,Catch-all handlers
+0013af32c96d4a6c7a25594e,cpp,other_token,excluded,Catch-all handlers
+0014761845f1e7022221c615,cpp,other_token,excluded,Catch-all handlers
+001657445c89a67a42425ede,cpp,other_token,excluded,Comma-separated C varargs
+00166eb08b5211870fefc5f9,cpp,other_token,excluded,Template parameter packs
+0016704a36d7e4114609a37e,cpp,other_token,excluded,Catch-all handlers
+0016d26c4b76413cade5d37f,cpp,other_token,excluded,Ellipsis-only and template packs
+0017851d79a269967539d36f,cpp,other_token,excluded,Ellipsis-only parameter list
+0017899e9f4f973175eb5498,cpp,other_token,excluded,Ellipsis-only parameter list
+0019d91b27f8cc663318ec8f,cpp,other_token,excluded,Catch-all handlers
+001a09e158220bbbee6d6c1b,cpp,other_token,excluded,Catch-all handlers
+001a30e1b70e192f1caa87d6,cpp,other_token,excluded,Catch-all handlers
+001ae29697ff2755f8b4b3ef,cpp,other_token,excluded,Catch-all handlers
+001b280184aa1f5f553fbdb6,cpp,other_token,excluded,Catch-all handlers
+001b321d94554254238cc362,cpp,other_token,excluded,Ellipsis-only parameter list
+001d418a1fc8769347f8b7d8,cpp,other_token,excluded,Comma-separated varargs and string literals
+001e171c0adca3f2d8492a48,cpp,other_token,excluded,Catch-all handlers
+001e48e044e252a71b8438f6,cpp,other_token,excluded,Catch-all handlers
+001e55b17d886bbcf1e5ff97,cpp,other_token,excluded,Ellipsis-only and template packs
+001ed253f80d6fb0d1797466,cpp,other_token,excluded,Template packs and sizeof pack expansions
+001f514f3c6c654359cfadda,cpp,other_token,excluded,Variadic macro parameters and comments
+001ffd62f216613eeff05497,cpp,other_token,excluded,Catch-all handlers
+00204eea319a86d9fd63c781,cpp,other_token,excluded,Ellipsis-only parameter list
+00214c271a4ec96fe3caa674,cpp,other_token,excluded,Template parameter packs
+0021c6c337eb7c4fd2bb12a4,cpp,other_token,excluded,Template parameter packs
+002484956d60b93caadcdfee,cpp,other_token,excluded,Ellipsis-only parameter list
+00249e4bc7a2f59d31996309,cpp,other_token,excluded,Catch-all handlers
+00252df085e4389b98d2117c,cpp,other_token,excluded,Variadic macro parameters
+0025ef1aef2f4ea98057ee07,cpp,other_token,excluded,Ellipsis-only parameter list
+0025fd620ce279ac86ab35ec,cpp,other_token,excluded,Template parameter packs
+00266103ca11f8357bfc84b9,cpp,other_token,excluded,Variadic macro parameters
+002727d4d93c9cbb3e2b535f,cpp,other_token,excluded,Comma-separated C varargs
+00275093d7f3833f204664e7,cpp,other_token,excluded,Catch-all handlers
+00275bf773e53029176eefe4,cpp,other_token,excluded,Catch-all handlers
+0027c2f02cc4f60888f5e377,cpp,other_token,excluded,Comma-separated varargs and comments
+0028e04009f86361ae085880,cpp,other_token,excluded,Variadic macro parameters and comma-separated varargs
+0029b042f854d9483f59dcca,cpp,other_token,excluded,Catch-all handlers
+0029d4359376599ee79bf257,cpp,other_token,excluded,Ellipsis-only parameter list
+0029d64c249b73843ffec360,cpp,other_token,excluded,Catch-all handlers
+002ba86e3ca8fd2ba29c4eab,cpp,other_token,excluded,Catch-all handlers
+002bc312ecbe514a0ebedcd3,cpp,other_token,excluded,Comma-separated varargs and comments
+002c26a9a2a7f392febfecec,cpp,other_token,excluded,Catch-all handlers
+002d5bedf5ee193e387c3678,cpp,other_token,excluded,Catch-all handlers
+002d8674959c5376e5603e70,cpp,other_token,excluded,Template parameter packs
+002da3b57fd954f4a7f15d0b,cpp,other_token,excluded,Variadic macro parameters
+002dc4d330b8211f8a69a3f0,cpp,other_token,excluded,Catch-all handlers
+002eb70f3e34db864cdeb0df,cpp,other_token,excluded,Variadic macro parameters
+002ecb48cf5b2e07677c0a6c,cpp,other_token,excluded,Comma-separated C varargs
+002ed6a1e1cde1f16b01d7af,cpp,other_token,excluded,Variadic macro parameters and comments
+003061f7f053c6f35143c70b,cpp,other_token,excluded,Template parameter packs
+0030a04996da68e859a6500f,cpp,other_token,excluded,Comma-separated varargs and catch-all handlers
+00328228fc0fb53d1b3486a7,cpp,other_token,excluded,Catch-all handlers
+0032c20bc4e56ae11e5b785a,cpp,other_token,excluded,Tuple synopsis placeholders in template and function lists
+00332a046230a3ced28c5028,cpp,other_token,excluded,Ellipsis-only parameter list
+003386ca84564b38df201ca1,cpp,other_token,excluded,Comma-separated C varargs
+0034072c49ca89ebbb29a3e3,cpp,other_token,excluded,Template parameter packs
+0034372e799cfc603bd742fa,cpp,other_token,excluded,Comma-separated C varargs
+00343fa6c8e0792a12b8eab4,cpp,other_token,excluded,Comma-separated C varargs
+003474beaad6c300fd691d56,cpp,other_token,excluded,BOOST_PP_ASSERT_D macro argument placeholder
+00352be5557a0f05abcb3979,cpp,other_token,excluded,Comma-separated C varargs
+0035726640cc7b4b21dda6f9,cpp,other_token,excluded,Comma-separated varargs and catch-all handlers
+0035b5fe1cf5c720c55f8bc1,cpp,other_token,excluded,Template parameter packs
+0035c17703fe5bba834a1594,cpp,other_token,excluded,Template parameter packs
+00389b4b58d9b94ca4f529c2,cpp,other_token,excluded,Comma-separated C varargs
+0038a6bf65659ef96674158d,cpp,other_token,excluded,Template parameter packs
+0038e40e774c8edad8673caf,cpp,other_token,excluded,Documentation snippet placeholders
+00399715a33d6d6ca88b3e6d,cpp,other_token,excluded,Catch-all handlers
+003a21da9516c7aab2ac98ce,cpp,other_token,excluded,Catch-all handlers
+003b25d6cdf3ece318ce95ac,cpp,other_token,excluded,Named function pack with sizeof and calls plus comments
+003b62b038af263068d52b33,cpp,other_token,excluded,Catch-all handlers
+003c066db83f562f6139569f,cpp,other_token,excluded,Catch-all handlers
+003c5bb0cf0bab3225963b0b,cpp,other_token,excluded,Catch-all handlers
+003c87038ebd49f6fbf8599b,cpp,other_token,excluded,Comma-separated varargs and comments
+003ca369c63ea8b9f1839654,cpp,other_token,excluded,Variadic macro parameters
+003cada83844a4b45e0c6598,cpp,other_token,excluded,Catch-all handler and comment
+003cddba030faf0c4baef295,cpp,other_token,excluded,Comma-separated C varargs
+003d4c03ff987d2b3a389666,cpp,other_token,excluded,Catch-all handlers
+003d63f7232222f9d14a0572,cpp,other_token,excluded,Comma-separated C varargs
+003d8201d8fec1cfe27524d5,cpp,other_token,excluded,Catch-all handlers
+003da544bd01da958e2ef1f1,cpp,other_token,excluded,Documentation snippet placeholders
+003dff55dd268625b9a6482e,cpp,other_token,excluded,Comma-separated C varargs
+003edcea67dd819d53044b80,cpp,other_token,excluded,Pack expansions and folds
+003ee89471abc2cb13ebee61,cpp,other_token,excluded,Ellipsis-only parameter list
+003f2b4c60f90ed894c174fc,cpp,other_token,excluded,Variadic macro parameters and comments
+003fafa834b541136788b2b5,cpp,other_token,excluded,Catch-all handlers
+003fbfbe356051297b995230,cpp,other_token,excluded,Catch-all handlers
+0040ec2feb6c6f0eadd4330e,cpp,other_token,excluded,Catch-all handlers
+004174cc64197f9187eb2bcc,cpp,other_token,excluded,Comma-separated varargs plus byte string and comment
+004246383782dc4b0bf94288,cpp,other_token,excluded,Catch-all handlers
+0042aefe1d7ad4ae7300199e,cpp,other_token,excluded,Comma-separated C varargs
+0042d2bcf782b5a45fdf2595,cpp,other_token,excluded,Catch-all handlers
+0043d3617d22f1508dc957cc,cpp,other_token,excluded,Comma-separated C varargs
+004411c9597107ab02a6d7ed,cpp,other_token,excluded,Catch-all handlers
+00450ad8c678ae55c6ca2041,cpp,other_token,excluded,Catch-all handlers
+00458a42809687e2ed50ad56,cpp,other_token,excluded,Variadic macro parameters and string literals
+0045b917106c7e1b270e0fbb,cpp,other_token,excluded,Generic lambda parameter pack and sizeof pack expansion
+0046bf5a071a9fc0ec41ee18,cpp,other_token,excluded,Template parameter packs
+0046ff749d7b02b9c9f43edc,cpp,other_token,excluded,Catch-all handlers
+0047165f2f11cd74b35dd400,cpp,other_token,excluded,Ellipsis-only parameter list
+0047703dd93601f2330e77b4,cpp,other_token,excluded,Template packs with sizeof and comments
+0047aabf4a65b74055b206cc,cpp,other_token,excluded,Template parameter packs
+0047d94c06ed6347a8be8208,cpp,other_token,excluded,Comma-separated C varargs
+0048270d20671072b6d977f9,cpp,other_token,excluded,Ellipsis-only constructor and argument pack expansions
+0048c13d541a9f23bf4aea16,cpp,other_token,excluded,Comma-separated C varargs
+00497fa7d62a66d7e58fc6c1,cpp,other_token,excluded,Catch-all handlers
+004a35af6406c2449d977019,cpp,other_token,excluded,Catch-all handlers and a comment
+004a8946b998d56bc3d298c4,cpp,other_token,excluded,Template parameter packs
+004b443a0aac2578276dc988,cpp,other_token,excluded,Pack expansions and folds
+004b5f3d1ce4d810ce43d63b,cpp,other_token,excluded,Comma-separated C varargs
+004baad01b83f0c0deb1e7d0,cpp,other_token,excluded,Comma-separated varargs and comments
+004c2c8bc69512f4f6913ca6,cpp,other_token,excluded,Catch-all handlers
+004c489706a307157a167a84,cpp,other_token,excluded,Ellipsis-only parameter list
+004c6c2005e9b7abb08e9081,cpp,other_token,excluded,Template parameter packs
+004d27a15005e0c3d92cb256,cpp,other_token,excluded,Template parameter packs
+004d6384acb232be4d8f3bcb,cpp,other_token,excluded,Catch-all handlers
+004e9c97ac27f7e080565a85,cpp,other_token,excluded,Ellipsis-only parameter list
+004ec19803973f77594baa8c,cpp,other_token,excluded,Template and function parameter packs
+004ee6d1a154a70d987375e0,cpp,other_token,excluded,Catch-all handlers
+004f97492976afaa307904cf,cpp,other_token,excluded,Template parameter packs
+004fe05f9b36d521a72c7b21,cpp,other_token,excluded,Comma-separated C varargs
+0050732e4cd5785d311863f4,cpp,other_token,excluded,Ellipsis-only parameter list
+0050d4018e116f74cc91c499,cpp,other_token,excluded,Comma-separated C varargs
+0051659e4c7e8f60b11021f7,cpp,other_token,excluded,Ellipsis-only parameter list
+0051b1b96289b771d0e3bcdc,cpp,other_token,excluded,Catch-all handlers
+0051f00ee70f0d5abd43ada4,cpp,other_token,excluded,Comma-separated C varargs
+005265c71dd79a197e09a5fa,cpp,other_token,excluded,Type packs with sizeof pack expansions and comments
+00533eecdf2ba1f465b4be22,cpp,other_token,excluded,Template parameter packs
+005341ab63cc55fbf1b6b1e6,cpp,other_token,excluded,Comma-separated C varargs
+0053ee863242395cb1d6a2e9,cpp,other_token,excluded,Catch-all handlers
+00549e5c4424bb9b4479e170,cpp,other_token,excluded,Template parameter packs
+0054b00f2d596fb9c136f0e8,cpp,other_token,excluded,Comma-separated C varargs
+0056b6ea5af0be802bf1a09d,cpp,other_token,excluded,Catch-all handlers
+005817a4764fbf4a092ae606,cpp,other_token,excluded,FEMSigs and DataSigs template packs across all 144 sites
+0058443e5aa8c6707571779d,cpp,other_token,excluded,Catch-all handlers with comments and progress strings
+005858c843a91810c364b168,cpp,other_token,excluded,Template packs and mangling comments
+0058c7179e7638598c8bbafc,cpp,other_token,excluded,Template and function parameter packs
+00595365d2183e3e34a3714b,cpp,other_token,excluded,Catch-all handlers
+00595edbf29a7bcafca09d12,cpp,other_token,excluded,Variadic macro parameters and comments
+005a46be979f68aca3d47451,cpp,other_token,excluded,Catch-all handlers
+005ad753019e9c28598ad04e,cpp,other_token,excluded,Catch-all handlers
+005bb0625f781fa3bcbf6d3d,cpp,other_token,excluded,Named auto pack in lambda
+005c582cab19f2d6abb78451,cpp,other_token,excluded,Template and function parameter packs
+005c987c0f5b12bbab134f7f,cpp,other_token,excluded,Comma-separated varargs and string literals
+005ca16ad2628e28652d91a8,cpp,other_token,excluded,Template pack expansions in bases and using declaration
+005eaad156ad5651f10760e6,cpp,other_token,excluded,Catch-all handlers
+005f639a84b2f99ab3a4ddeb,cpp,other_token,excluded,Template parameter packs
+00609bb99c173490e3182641,cpp,other_token,excluded,Catch-all handlers and debug string
+0060c09dba845a771e52223f,cpp,other_token,excluded,Catch-all handlers
+0060dc3069e1cc42944d6dcb,cpp,other_token,excluded,Catch-all handlers
+00610091ea50e0d144c23044,cpp,other_token,excluded,Catch-all handlers
+006183091977471f149428c3,cpp,other_token,excluded,Catch-all handlers
+00620ee6fca0b6a5d3dc88a4,cpp,other_token,excluded,Doxygen template placeholders
+0062e7b4e67e03d8af002139,cpp,other_token,excluded,Comma-separated C varargs
+00637692cdd3699d3ab50138,cpp,other_token,excluded,Template and function parameter packs
+00638e260e48457065e3b7dc,cpp,other_token,excluded,Catch-all handlers
+0063dbac18b8829f83326e07,cpp,other_token,excluded,Comma-separated C varargs
+0063dc6bccee3daa397ecfcf,cpp,other_token,excluded,Comma-separated C varargs
+0063dde621268c3992113cd4,cpp,other_token,excluded,Catch-all handlers
+0064da23a484a2f2a5197710,cpp,other_token,excluded,Catch-all handlers
+00667f4b975328c56c007cf8,cpp,other_token,excluded,Catch-all handlers
+006738a8e884a8c1da38be6e,cpp,other_token,excluded,Catch-all handlers
+00675d8b4e36334b390cc1d0,cpp,other_token,excluded,Catch-all handler with comment and output string
+00679768d9ed75d145e947bf,cpp,other_token,excluded,Template parameter packs
+0067f26316175f08e61fe799,cpp,other_token,excluded,Catch-all handlers
+0067f8dfad03b30e31e6a021,cpp,other_token,excluded,Variadic macro parameters
+006945380e879d05e9c8e1b4,cpp,other_token,excluded,Template packs and sizeof pack expansions
+00698b8a094ffdcb5e989073,cpp,other_token,excluded,Comma-separated C varargs
+0069af6bac96b2bd4a16e34f,cpp,other_token,excluded,Comma-separated varargs and comments
+0069d6e335a932bb3ef62be6,cpp,other_token,excluded,Comma-separated varargs with comments and strings
+0069d6ec101ba67f599d451c,cpp,other_token,excluded,Catch-all handler and comments
+0069d8512c0eaf1f9156dd59,cpp,other_token,excluded,Pack expansions and folds
+006a2196d180b7379e649254,cpp,other_token,excluded,Template parameter packs
+006abb8f3b543733c43a879c,cpp,other_token,excluded,Catch-all handlers
+006b01fe7126df6f2f552eb2,cpp,other_token,excluded,Catch-all handlers
+006c2f2eef7b34af6b43e3f7,cpp,other_token,excluded,Catch-all handlers
+006c96e7d49c2d29b0c30d02,cpp,other_token,excluded,Catch-all handlers
+006cbb0ecb3a68d73b77fb3a,cpp,other_token,excluded,Variadic macros and comma-separated varargs with comments
+006d00241bb5d7a8e5bd3f00,cpp,other_token,excluded,Catch-all handlers
+006d5d0d58a6aebeb9e81329,cpp,other_token,excluded,Comma-separated C varargs
+006e67cf6c6f57019080562a,cpp,other_token,excluded,Variadic macro parameters
+006f2275c937c1b3a8a3cdda,cpp,other_token,excluded,Comma-separated C varargs
+006fc6f873d8907b74ebdc00,cpp,other_token,excluded,Variadic macro parameters with comments and output strings
+00707e4224ce5d5381c51d3c,cpp,other_token,excluded,Comma-separated C varargs
+00711a5d4d9ec57ce68f11c9,cpp,other_token,excluded,Catch-all handler and comment
+00721da81de5947c90457b77,cpp,other_token,excluded,Catch-all handlers
+007260dfcfa7186eeff316aa,cpp,other_token,excluded,Catch-all handler and comments
+007362a59c1a6cbb2c9371b3,cpp,other_token,excluded,Comma-separated varargs and comments
+007372a8bd4ab70af64c6ef9,cpp,other_token,excluded,Catch-all handlers
+0073fbb1436005490bd1bb7e,cpp,other_token,excluded,Template parameter packs
+007579107066c29a0c829fdb,cpp,other_token,excluded,Ellipsis-only parameter list
+00759d2eb07e00d149662980,cpp,other_token,excluded,Template parameter packs
+0075a96ab1e92516ba61d5f8,cpp,other_token,excluded,Template parameter packs
+007620776ed501d454248e85,cpp,other_token,excluded,Pack expansions and folds
+0076c4d9d2c335675f27273d,cpp,other_token,excluded,Comma-separated C varargs
+0077189e6e2ab9e8fb3fd4e6,cpp,other_token,excluded,Comma-separated C varargs
+00771faf6648e2ac96a19ccb,cpp,other_token,excluded,Catch-all handlers
+0077b584a7d3d1f049aab372,cpp,other_token,excluded,Catch-all handlers
+007850c59f2f7f3854645477,cpp,other_token,excluded,Catch-all handlers and a comment
+007853b6ff9b7476aff576b3,cpp,other_token,excluded,Comma-separated C varargs
+0079341b39398dd3b548af69,cpp,other_token,excluded,Ellipsis-only parameter list
+00796de89567b9b4caafb837,cpp,other_token,excluded,Catch-all handlers
+007a673b344924b23d19dd67,cpp,other_token,excluded,Comma-separated log declaration with comments and strings
+007a79e102a19a98ab572c44,cpp,other_token,excluded,Template packs and sizeof pack expansions
+007b341a90f3c5d61a2e440f,cpp,other_token,excluded,Catch-all handler and comments
+007c05430799fff96ebfe4d7,cpp,other_token,excluded,Comma-separated C varargs
+007cda5b2730a5ee7bdadaae,cpp,other_token,excluded,Catch-all handlers
+007d7da2c8f2ce63ea324f89,cpp,other_token,excluded,Catch-all handlers
+007ed2048a2487bbd3e7b41e,cpp,other_token,excluded,Catch-all handlers
+007f1463e0ac234e6974d15d,cpp,other_token,excluded,Comma-separated C varargs
+007f6772632f97c7e2f6512c,cpp,other_token,excluded,Catch-all handlers
+00801cca7b37a0dad18ffe28,cpp,other_token,excluded,Comma-separated C varargs
+0080a1c5c6d567e9fd9b727a,cpp,other_token,excluded,Catch-all handlers
+008202a7e533b7e38e7de6a0,cpp,other_token,excluded,Catch-all handlers and variadic macro with comments and strings
+0082057256a4228202da728e,cpp,other_token,excluded,Ellipsis-only parameter list
+0082693d1b9673859e4da539,cpp,other_token,excluded,Catch-all handlers
+00836dc8e35df9af18825bef,cpp,other_token,excluded,Template and function parameter packs
+008417ce0fd7bd7424575f19,cpp,other_token,excluded,Catch-all handlers
+00854ede621e3fca908d74ca,cpp,other_token,excluded,Comma-separated C varargs
+0086d08b62c7fdbb0d8b8be2,cpp,other_token,excluded,Template packs and sizeof pack expansions
+0087d13e9613bd9e91994e33,cpp,other_token,excluded,Catch-all handlers
+0087f3e64192c3c3fa02a336,cpp,other_token,excluded,Template parameter packs
+0088a453faca8947778f12b7,cpp,other_token,excluded,Catch-all handlers
+008947ca2dd5dbc8c719f507,cpp,other_token,excluded,Catch-all handlers
+008950af603f2dfcdbf575fb,cpp,other_token,excluded,Catch-all handlers
+008a3eff1c32fe2d0765141e,cpp,other_token,excluded,Template parameter packs
+008ba1eb8b711b221c8146ce,cpp,other_token,excluded,Comma-separated C varargs
+008c20ae413f70fdc85d23af,cpp,other_token,excluded,Template parameter packs
+008c35d0f704ed64f21ab9f2,cpp,other_token,excluded,Template parameter packs
+008c9416b730dabd17fcd80b,cpp,other_token,excluded,Comma-separated varargs and comments
+008ccf2fe31bd691ab05f3df,cpp,other_token,excluded,Comma-separated varargs in function and pointer types
+008d09138c5f27464c51d18c,cpp,other_token,excluded,Vector parameter pack and documentation
+008d57cf6ea0bd4e7ca5b504,cpp,other_token,excluded,Catch-all handlers
+008e3e6ae8d5bb829a1ef7b6,cpp,other_token,excluded,Template packs and documentation
+008e9089fc27693973f714e3,cpp,other_token,excluded,Catch-all handlers
+008f348ab054a724e7da2091,cpp,other_token,excluded,Variadic macro parameters
+008f392c53cb6f77a66991a2,cpp,other_token,excluded,Catch-all handlers
+008f468fe5301600d4b259f8,cpp,other_token,excluded,Catch-all handler and comment
+008ff10ed3acdee61c9262be,cpp,other_token,excluded,Template parameter packs
+00905775390a6968a1304686,cpp,other_token,excluded,Variadic macro parameters
+0090a800d7598c7c88688064,cpp,other_token,excluded,Ellipsis-only parameter list
+00917a036f89f290df754e20,cpp,other_token,excluded,Catch-all handlers
+0091f52ab0b4e6e117fa00cf,cpp,other_token,excluded,Variadic macro parameters
+00924989a5ebf7b9541ea935,cpp,other_token,excluded,Catch-all handlers
+00935e612d762d3248dc327c,cpp,other_token,excluded,Comma-separated C varargs
+0093b5d6da25856eeb130a5a,cpp,other_token,excluded,Template parameter packs
+0093ff1eb584387a2f7c15cc,cpp,other_token,excluded,Catch-all handlers
+0096cef6153703809f0fe3c8,cpp,other_token,excluded,Variadic macro parameters
+009747c2369357abeff7ffb1,cpp,other_token,excluded,Template parameter packs
+0097d0941bd79df242d9c246,cpp,other_token,excluded,Comma-separated C varargs
+00983528c04320591532da3f,cpp,other_token,excluded,Template parameter packs
+0099b4a28ecaa751ea71c99e,cpp,other_token,excluded,Catch-all handlers
+0099f3014b9cc0b08f76e8a0,cpp,other_token,excluded,Variadic macro parameters
+009afb3d44e8f136bbf909ca,cpp,other_token,excluded,Catch-all handlers
+009b921883012e962fe85a08,cpp,other_token,excluded,Comma-separated varargs and comments
+009b986bb275ae0c67713561,cpp,other_token,excluded,Comma-separated C varargs
+009c10df8b5d1cf5ab8dbe9e,cpp,other_token,excluded,Variadic macro parameters
+009cce3c1cd4d422f469520b,cpp,other_token,excluded,Catch-all handlers
+009d016695267c736c0b9186,cpp,other_token,excluded,Pack expansions and folds
+009d32bb26326455f277258a,cpp,other_token,excluded,Ellipsis-only parameter list
+009d6bc705bfdd799563a963,cpp,other_token,excluded,Catch-all handlers
+009e4af0975856f8f25d8b54,cpp,other_token,excluded,Template parameter packs
+009eb2549b536ced8b9816bc,cpp,other_token,excluded,Catch-all handler and usage string
+009ee323dc12257840df9095,cpp,other_token,excluded,Ellipsis-only parameter list
+009f37ccc42f8ebfbe4f5152,cpp,other_token,excluded,Template packs and sizeof pack expansions
+00a0034bda935f4efeb97792,cpp,other_token,excluded,Catch-all handlers
+00a0241286b17868cdce84a9,cpp,other_token,excluded,Ellipsis-only parameter list
+00a055f805e827e93ad55886,cpp,other_token,excluded,Comma-separated C varargs
+00a0dce1f483cef2a4bed596,cpp,other_token,excluded,Comma-separated C varargs
+00a11022f4aafd4b06014faa,cpp,other_token,excluded,Catch-all handlers
+00a14557aa91181b418dc926,cpp,other_token,excluded,Catch-all handlers
+00a1a113a3a8e655eb127a3c,cpp,other_token,excluded,Template parameter packs
+00a1c178973efbbe42173a5d,cpp,other_token,excluded,Catch-all handlers
+00a1d69c04720e3cec42d41c,cpp,other_token,excluded,Comma-separated varargs with comments and strings
+00a1eb37af09f88d05b66237,cpp,other_token,excluded,Comma-separated C varargs
+00a4417b1865254471f3f1d6,cpp,other_token,excluded,Template and function parameter packs
+00a51d2d7271da8bf745168a,cpp,other_token,excluded,Template parameter packs
+00a6147cdb60477b28b91223,cpp,other_token,excluded,Catch-all handlers and comment
+00a6ba46aad7a615dd6d1eea,cpp,other_token,excluded,Comma-separated C varargs
+00a6f1061949ce0d571961bf,cpp,other_token,excluded,Template parameter packs
+00a81ca122f4450fd00dbcc8,cpp,other_token,excluded,Catch-all handlers
+00a8202e266a362e04defec9,cpp,other_token,excluded,Ellipsis-only parameter list
+00a920d63f3d35fb3e1ab88e,cpp,other_token,excluded,Catch-all handlers
+00a99f06ad02557f680bf340,cpp,other_token,excluded,Template parameter packs
+00a9a5f2b8a67a099f50c5eb,cpp,other_token,excluded,Catch-all handlers with comments and debug strings
+00a9a648bc3ee2eef0f33e6c,cpp,other_token,excluded,Comma-separated C varargs
+00a9eeb842f648f8b752f988,cpp,other_token,excluded,Catch-all handler and comments
+00a9ff4187207faa90a12eef,cpp,other_token,excluded,Catch-all handlers
+00aa1f6d592985ca2d382cb1,cpp,other_token,excluded,Catch-all handlers
+00aa1ffbb88b98045bc02a35,cpp,other_token,excluded,Comma-separated C varargs
+00aa37e881b6d2e44e379c7c,cpp,other_token,excluded,Catch-all handlers
+00aa495fc6f86aeda5432d78,cpp,other_token,excluded,Variadic macro parameters
+00aae2a413d3204b26424186,cpp,other_token,excluded,Comma-separated C varargs
+00aae51b549b2e73a72cbeca,cpp,other_token,excluded,Ellipsis-only parameter list
+00ab076f1f19383c8e9eb449,cpp,other_token,excluded,Comma-separated C varargs
+00ab0f1bcdc088feb993eeb5,cpp,other_token,excluded,Variadic macro parameters
+00ab6192e0d811ddf63b5ded,cpp,other_token,excluded,Structured binding pack tests and expected diagnostics
+00ac94c573fe9d46a7e86795,cpp,other_token,excluded,Catch-all handlers
+00ad9411c42174c49ba526e3,cpp,other_token,excluded,Catch-all handlers
+00ad97a9223d02a3b30ff34a,cpp,other_token,excluded,Template parameter packs
+00ae037f4736bd2b8782bf90,cpp,other_token,excluded,Variadic macro parameters and comments
+00af13ff9d7f81a251b08343,cpp,other_token,excluded,Template parameter packs
+00af360e0aa7a779fd535778,cpp,other_token,excluded,Template parameter packs
+00af96d47614637b6783829a,cpp,other_token,excluded,Ellipsis-only parameter list
+00b020f6a3846b6b4d484424,cpp,other_token,excluded,Template parameter packs
+00b0321e8a00196dda93faf3,cpp,other_token,excluded,Variadic macro parameters
+00b0b21e67e36aabb33c532c,cpp,other_token,excluded,Catch-all handlers
+00b14fad1b46c0caaa88b2df,cpp,other_token,excluded,Comma-separated varargs and string literals
+00b188232659ee977c369a4a,cpp,other_token,excluded,Template parameter packs
+00b382f5732ad493c09723ba,cpp,other_token,excluded,Ellipsis-only parameter list
+00b569161cf3d26591ae89bc,cpp,other_token,excluded,Named parameter pack and expected diagnostic
+00b5b01c84ea97591ceb0dd0,cpp,other_token,excluded,Template parameter packs and comments about folds
+00b6244a2bb4646875e53564,cpp,other_token,excluded,Comma-separated C varargs
+00b6cc21b1310ed4cb0fb4bb,cpp,other_token,excluded,Catch-all handlers and comments
+00b7c81681b58029f56d45df,cpp,other_token,excluded,Variadic macro parameters
+00b83b442ed0a81603371467,cpp,other_token,excluded,Template pack and documentation
+00b8fb9e364acb9792a5e9f8,cpp,other_token,excluded,Catch-all handlers
+00b93fa43b96972ee16ccc87,cpp,other_token,excluded,Ellipsis-only and catch-all handlers
+00b95a8ad6331a5d2a14b1e3,cpp,other_token,excluded,Template parameter packs
+00ba6b972c7711317064c360,cpp,other_token,excluded,Catch-all handlers and comments
+00baed290c7d2a075620787e,cpp,other_token,excluded,Catch-all handlers
+00bb1e315c93b3fdfc9a8db0,cpp,other_token,excluded,Template parameter packs
+00bb5f619b18e244c7c460f5,cpp,other_token,excluded,Catch-all handlers
+00bb98e3266ee93c4a28c10c,cpp,other_token,excluded,Catch-all handlers
+00bb9e23a282e4b2c9c8176d,cpp,other_token,excluded,Ellipsis-only parameter list
+00bbf67be8aee137f93a176d,cpp,other_token,excluded,Catch-all handlers
+00bc1699e23e0b4fd9e2e63d,cpp,other_token,excluded,Catch-all handlers
+00bc8d357f85db5488993fb4,cpp,other_token,excluded,Named auto parameter packs and sizeof pack expansions
+00bcbad76b03f4705350afd9,cpp,other_token,excluded,Catch-all handlers
+00bcf13ec41db9c56f720bf2,cpp,other_token,excluded,Comma-separated C varargs
+00bde43498f383dec9c4469d,cpp,other_token,excluded,Comma-separated C varargs
+00be1327020dbf93b12555c7,cpp,other_token,excluded,Catch-all handlers
+00be1a7833b56910f0fd704f,cpp,other_token,excluded,Comma-separated C varargs
+00be5e1674c3d8e39d84e112,cpp,other_token,excluded,Comma-separated C varargs
+00be7df208e5446d266f700b,cpp,other_token,excluded,Comma-separated C varargs
+00bf09e4e41552df787b4988,cpp,other_token,excluded,Template parameter packs
+00bf0c745e9d3f6541b71d2e,cpp,other_token,excluded,Catch-all handlers
+00bfb0503f3903dbb1e9ed4f,cpp,other_token,excluded,Catch-all handlers
+00bfe630ad5dd2d351b52aa7,cpp,other_token,excluded,Catch-all handlers
+00c00905e22f5c20d1b5f31a,cpp,other_token,excluded,Variadic macro parameters
+00c0554c6fbbcc4cc7f0671d,cpp,other_token,excluded,Catch-all handlers
+00c0c8df98ab3fc21c8f4af8,cpp,other_token,excluded,Comma-separated C varargs
+00c123fb431cbbda251f199c,cpp,other_token,excluded,Catch-all handlers
+00c12631a5710642aeac1658,cpp,other_token,excluded,Catch-all handlers
+00c129be16a5e7701dad763e,cpp,other_token,excluded,Template parameter packs
+00c1f40b284080e9287b6a09,cpp,other_token,excluded,Catch-all handlers
+00c2bcc72f754fd6d7820ce6,cpp,other_token,excluded,Catch-all handlers with comma-separated varargs and output strings
+00c2db22170987a85ba7dce8,cpp,other_token,excluded,Variadic macro parameters
+00c41f8f087f6e441987cc7d,cpp,other_token,excluded,Template parameter packs
+00c422d449f8f81a5073381d,cpp,other_token,excluded,Template parameter packs
+00c4ffd7e10487f138421db5,cpp,other_token,excluded,Ellipsis-only parameter list
+00c513e24c86d9d7299dcb50,cpp,other_token,excluded,Variadic macro parameters
+00c54eea51d2871511af4362,cpp,other_token,excluded,Template and function parameter packs
+00c557f67761a4573cc60a8b,cpp,other_token,excluded,Comma-separated C varargs
+00c5c9f901dc3be407673427,cpp,other_token,excluded,Template and function parameter packs
+00c693d737e1147acc5b4089,cpp,other_token,excluded,Ellipsis-only parameter list
+00c6a2f3c5431d740a5d37ff,cpp,other_token,excluded,Ellipsis-only parameter list
+00c70fb312736e2f09133f43,cpp,other_token,excluded,Comma-separated C varargs
+00c75e2f9083b1822d04c7f7,cpp,other_token,excluded,Catch-all handlers
+00c8b6c0f56fb3d3afa29362,cpp,other_token,excluded,Ellipsis-only overload and type packs and variadic macros
+00c9cbabafd79a0212f9fe1c,cpp,other_token,excluded,Catch-all handlers
+00ca21569ff5021dfb9489a2,cpp,other_token,excluded,Comma-separated C varargs
+00caa6f135e25bedff0eeb71,cpp,other_token,excluded,Variadic macro parameters
+00cacd1eb835dbfa164331cd,cpp,other_token,excluded,Comma-separated C varargs
+00cb4e96b799d0f4bc4dfaec,cpp,other_token,excluded,Comma-separated C varargs
+00cbc17690d0ae00f276e64d,cpp,other_token,excluded,Catch-all handler with comments and menu strings
+00cc32bca1289083e06ffbac,cpp,other_token,excluded,Template parameter packs
+00cdbd316e25252e720a81bf,cpp,other_token,excluded,Catch-all handlers
+00cf2dabc9d763501ca2dd48,cpp,other_token,excluded,Comma-separated C varargs
+00cf4181eb9f3d37b8130219,cpp,other_token,excluded,Comma-separated C varargs
+00d1fbcc7c13555491830cfe,cpp,other_token,excluded,Catch-all handlers
+00d21623dc5abce1da549ecc,cpp,other_token,excluded,Catch-all handlers
+00d2b811ce2d0d6522515757,cpp,other_token,excluded,Variadic macro parameters
+00d2ef5877bbb123835525af,cpp,other_token,excluded,Catch-all handlers
+00d333c659113a1bbc60caf5,cpp,other_token,excluded,Ellipsis-only parameter list
+00d368ab67e963af8da588c6,cpp,other_token,excluded,Ellipsis-only parameter list
+00d3c14982aca4f84899f3c2,cpp,other_token,excluded,Named parameter pack with comma-separated varargs and sizeof pack
+00d41dedfac8f392125d4aa7,cpp,other_token,excluded,Template parameter packs
+00d4f6269fceb3db8afc4df4,cpp,other_token,excluded,Variadic macros with comment and output string
+00d5dc1f6597d81ea7405859,cpp,other_token,excluded,Template parameter packs
+00d6b80718008839b460726d,cpp,other_token,excluded,Ellipsis-only parameter list
+00d70e553fb0aa4a3f7e949e,cpp,other_token,excluded,Catch-all handlers
+00d74a63bc1f26bccc97c20a,cpp,other_token,excluded,Template parameter packs
+00d8d1c9d5c01a90bfe66218,cpp,other_token,excluded,Comma-separated varargs and catch-all handlers
+00d93475e343b9155cf94128,cpp,other_token,excluded,Catch-all handlers
+00da4c276ac27e5ec523fe17,cpp,other_token,excluded,Comma-separated C varargs
+00da9ece5cc3e8c44e827c74,cpp,other_token,excluded,Catch-all handlers
+00db31e3c6750101bacfcbef,cpp,other_token,excluded,Template parameter packs
+00dbfd509e47143e81477fe1,cpp,other_token,excluded,Comma-separated C varargs
+00dcd23de7e2490e6818595b,cpp,other_token,excluded,Ellipsis-only parameter list
+00dd3bcfc557a9583c45dcb3,cpp,other_token,excluded,Catch-all handlers and comments
+00dd7f147d153cd1cb827738,cpp,other_token,excluded,Comma-separated C varargs
+00ddaedf9eb7ca5d92202445,cpp,other_token,excluded,Type packs in templates with documentation
+00ddcadadceee5f1e7663454,cpp,other_token,excluded,Template parameter packs
+00de3039e5e914d33ac110a3,cpp,other_token,excluded,Comma-separated varargs and comments
+00dee54925a702a939cb66d0,cpp,other_token,excluded,Variadic macro parameters
+00df1c498a0c8034606cfb2a,cpp,other_token,excluded,Variadic macro parameters
+00dfb8f1045e392fe8aa6902,cpp,other_token,excluded,Template parameter packs
+00dfdb0cebd246c827fb8ac3,cpp,other_token,excluded,Template parameter packs
+00e03d427d8e08cb6809e196,cpp,other_token,excluded,Template parameter packs
+00e06b236c6b125b542ec1af,cpp,other_token,excluded,Non-type packs with static assertion strings and comments
+00e09ee45d757252939eea20,cpp,other_token,excluded,Comma-separated C varargs
+00e0d5369043c00c485a9eae,cpp,other_token,excluded,Comma-separated C varargs
+00e14637652815907cfdd5d5,cpp,other_token,excluded,Ellipsis-only parameter list
+00e27d97ff5c86b80a61682b,cpp,other_token,excluded,Template parameter packs
+00e2ac732c273d88ba9f9d05,cpp,other_token,excluded,Catch-all handlers
+00e33fec25832f5b3d9290c7,cpp,other_token,excluded,Variadic macro parameters
+00e4021d5b4335e9dbb23be1,cpp,other_token,excluded,Comma-separated C varargs
+00e4dc9983f8db3d211219ea,cpp,other_token,excluded,Template parameter packs
+00e50f5f7ceae320264de31d,cpp,other_token,excluded,Comma-separated C varargs
+00e6088e2c777c1d51888249,cpp,other_token,excluded,Catch-all handlers
+00e6407bb9e077e2f4d2373a,cpp,other_token,excluded,Catch-all handler and comments
+00e6e23dd8351779a503e7f5,cpp,other_token,excluded,Comma-separated C varargs
+00e6e6b27a9e077cc8fde86e,cpp,other_token,excluded,Comma-separated varargs and string literals
+00e6fb7133073315195c5bf6,cpp,other_token,excluded,Template and function parameter packs
+00e734d93a37d5153e22c9a2,cpp,other_token,excluded,Variadic macro parameters
+00e7f6056fcc6f40d0324ccf,cpp,other_token,excluded,Template parameter packs
+00e845ef48ff86a109e9afcf,cpp,other_token,excluded,Named auto parameter packs
+00e87cf19e9562b46fc07626,cpp,other_token,excluded,Catch-all handlers
+00e8f310928ae06a763928ae,cpp,other_token,excluded,Comma-separated C varargs
+00e9a8df34e029bc3ed15376,cpp,other_token,excluded,Template pack and comments
+00e9a93c4194aa0f9e94a911,cpp,other_token,excluded,Template parameter packs
+00ea6425dc9e2cc390d586ee,cpp,other_token,excluded,Template parameter packs
+00ea84a9a72c7b4fdb7107a6,cpp,other_token,excluded,Variadic macro parameters and comments
+00eb75509bbfa2b06674e3a3,cpp,other_token,excluded,Catch-all handlers
+00eb8c8845362c54eada1e76,cpp,other_token,excluded,Function parameter pack with sizeof and list expansions
+00eb94dbf0e61ecf8390eca8,cpp,other_token,excluded,Catch-all handlers
+00eb9ccf7d26e40cba57d65d,cpp,other_token,excluded,Comma-separated C varargs
+00eba57234b73a45afab80e1,cpp,other_token,excluded,Catch-all handlers
+00eba7af39fb2bc34ef29424,cpp,other_token,excluded,Catch-all handlers
+00ecc530e0f21c2d6182e353,cpp,other_token,excluded,Variadic macro parameters
+00ecdde7d3d49a3213d1426a,cpp,other_token,excluded,Template parameter packs
+00ece117ccc5e0015bfb84b9,cpp,other_token,excluded,Template and function parameter packs
+00ed1868ba4fbe7be3be0f42,cpp,other_token,excluded,Template and function parameter packs
+00edce1cfe36da19fb076cd7,cpp,other_token,excluded,Template parameter packs
+00ee82b0bf621ef52c4b4383,cpp,other_token,excluded,DOXYGEN branch with a template pack before const reference
+00efd4490c624e77d4a5e903,cpp,other_token,excluded,Ellipsis-only parameter list
+00f04be518c9b089fad5fd19,cpp,other_token,excluded,Pack expansions and folds
+00f06ee823a7fdd00afa449c,cpp,other_token,excluded,Template parameter packs
+00f0b4adcc0f1acb698d65ff,cpp,other_token,excluded,Comma-separated varargs and comments
+00f1191cd1ca1c1873b15413,cpp,other_token,excluded,Catch-all handlers
+00f13677f5afb019fce6a137,cpp,other_token,excluded,Catch-all handlers
+00f2a8bb625022627d4c1c00,cpp,other_token,excluded,Comma-separated varargs and catch-all handlers
+00f4181e0bbef9300d3fcbcc,cpp,other_token,excluded,Variadic macro parameters
+00f473f1e611b17ee4573225,cpp,other_token,excluded,Template parameter packs
+00f475d4bebb694158e6b502,cpp,other_token,excluded,Comma-separated varargs and catch-all handlers
+00f4b0d8768e624115833444,cpp,other_token,excluded,Catch-all handlers
+00f4b8ed372971392ea782f8,cpp,other_token,excluded,Variadic macro signatures for Boost elements 64 through 127
+00f5f66260d68b168b9df6ac,cpp,other_token,excluded,Template and function parameter packs
+00f60829434a840e17e21ac6,cpp,other_token,excluded,Template parameter packs
+00f61965278588fe68133adf,cpp,other_token,excluded,Template character packs and variadic macro
+00f6a568e4687f8979d24b8e,cpp,other_token,excluded,Variadic macro parameters
+00f6b73c262ddfdce1bcb13e,cpp,other_token,excluded,Ellipsis-only overload and comments
+00f71189895b6fe379824289,cpp,other_token,excluded,Comma-separated varargs and comments
+00f7ea02bf8b42a851d2473e,cpp,other_token,excluded,Template parameter packs
+00f97892374216e23427f5dc,cpp,other_token,excluded,Variadic macro parameters
+00f9d76aecabca9b6191decd,cpp,other_token,excluded,Ellipsis-only constructor and comments
+00fa74093bd60a28ed48989d,cpp,other_token,excluded,Ellipsis-only and comma-separated varargs
+00fa9732fa054b43d5969033,cpp,other_token,excluded,Doxygen placeholders and code examples
+00fa9da52886395bb57c5c64,cpp,other_token,excluded,Catch-all handlers
+00fad6246988d6b82b7d7259,cpp,other_token,excluded,Catch-all handlers
+00faecdf3d0fb166822ef817,cpp,other_token,excluded,Comma-separated C varargs
+00faf96fc801115885696108,cpp,other_token,excluded,Catch-all handlers
+00fb03b032a7668f48eda18f,cpp,other_token,excluded,Template parameter packs
+00fd90fa84b0b8e3f6298fd5,cpp,other_token,excluded,Variadic macro with comments and string literals
+00fe0e932793849b84f10ee0,cpp,other_token,excluded,Catch-all handlers
+00ff186175658bc3fc40c6e6,cpp,other_token,excluded,Catch-all handlers
+00003503f1b550ebf5ec653a,cpp,text,excluded,Comment text
+00009cf58639f9b53e51df80,cpp,text,excluded,Comment text
+0000b210e495cdbecc452de5,cpp,text,excluded,String literal
+0000fd3eb23ee194ebccd54b,cpp,text,excluded,String literal
+0001fa474d3bfb2a9d1f9c17,cpp,text,excluded,Comments and strings
+0002768ffe41ac493965e44e,cpp,text,excluded,Comment text
+00028ed0ac24c791d5c6530e,cpp,text,excluded,Comments and strings
+0002b3153f39c8c905d9a730,cpp,text,excluded,Comments and strings
+000316ee3550b081dee894bb,cpp,text,excluded,String literal
+0003f5b78d30706a6085d80f,cpp,text,excluded,Non-code ellipses in prose or literal examples
+00045c36081e5394a20a6f42,cpp,text,excluded,Comment text
+0004807ea915e1815b9a8c62,cpp,text,excluded,Comment text
+0004a679d8798184421fdc49,cpp,text,excluded,Comment text
+0004fdd3cfcc69d8a24526ba,cpp,text,excluded,String literal
+00052f64457cc29b7f09e126,cpp,text,excluded,Comment text
+00057892a87804f0c978f1db,cpp,text,excluded,Comment text
+0005aa0cda306ba4904fa17a,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0005d043f3079e9a9b75452f,cpp,text,excluded,Comments and strings
+0005f765d2865024e83d4a3d,cpp,text,excluded,Comment text
+00071b269564a00450e2ef89,cpp,text,excluded,Comment text
+0007775a518c7a277dc21c6d,cpp,text,excluded,Comment text
+0007afad442f8dc178d1874a,cpp,text,excluded,Comments and strings
+000843f7b91e2e21b54892dd,cpp,text,excluded,String literal
+0008541f133047f2742c012d,cpp,text,excluded,Comment text
+0008957cc13b082f5fa81c83,cpp,text,excluded,Comment text
+0008a2c00fb33e2af1543cce,cpp,text,excluded,Comment text
+000914a7ff40bb5a6d71d184,cpp,text,excluded,Comment text
+00095e228b8dad640b1c27de,cpp,text,excluded,Non-code ellipses in prose or literal examples
+00096906b6b2dfdc7acba18c,cpp,text,excluded,Comment text
+00096e9dc30c0e0bcf730469,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0009a57f26353023fd636cd4,cpp,text,excluded,Comment text
+0009b07cba2245cb9b4d4840,cpp,text,excluded,Comment text
+0009c3a4c23e4b31f4d3204b,cpp,text,excluded,Non-code ellipses in prose or literal examples
+000a074270a0422dc7a2ce3b,cpp,text,excluded,Comment text
+000a445647a0ce671687ff44,cpp,text,excluded,String literal
+000a7a201572ff144b0875f9,cpp,text,excluded,Comment text
+000ae3fea1f1c89170db1bf2,cpp,text,excluded,Comment text
+000b28d270c2b0bff0903521,cpp,text,excluded,Comments and strings
+000b546d468900f23d18588f,cpp,text,excluded,Comment text
+000bbf22e56ef1ee795ac948,cpp,text,excluded,String literal
+000c6f69f7d05e3b98210092,cpp,text,excluded,Comment text
+000d255a98e2fc1692bb78e1,cpp,text,excluded,Comment text
+000d6d8d774e382274bbe22b,cpp,text,excluded,Comment text
+000e10f1f785be651a2b38d4,cpp,text,excluded,Comment text
+000e33c613185baf928749f1,cpp,text,excluded,Comments and strings
+000eb62a6062381a1cc12235,cpp,text,excluded,Comment text
+000eca6f83307863dc009d77,cpp,text,excluded,Comment text
+000ef15fc3290aefc7ef8680,cpp,text,excluded,Comment text
+000f21e4f4d4f0592a7b7294,cpp,text,excluded,Comment text
+000f2451847d7d86b3efdeb3,cpp,text,excluded,Comment text
+000f3f9e12a2f92b6515a0e2,cpp,text,excluded,Non-code ellipses in prose or literal examples
+000fa5fe1d6b7657856c474f,cpp,text,excluded,Non-code ellipses in prose or literal examples
+00104bf8790a696c4d09798d,cpp,text,excluded,Comment text
+00105584b6ce6dba1ce8c826,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0010762304ce242e79dd5c1e,cpp,text,excluded,Comment text
+0010ffed49909f840bf50d71,cpp,text,excluded,Comment text
+00110c07a5f5b3e59e26dc8a,cpp,text,excluded,String literal
+0011212b4957169c3a9101af,cpp,text,excluded,String literal
+001134cbcd9fde30bb94632f,cpp,text,excluded,Comment text
+0011ad2d73c641c08feed228,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0011bb81a6c509fc615e4d64,cpp,text,excluded,String literal
+0011f0974229f0d43c8a15c9,cpp,text,excluded,Comment text
+001200a16cb0840950e92d88,cpp,text,excluded,Comment text
+00126b487fcb21a21d33e208,cpp,text,excluded,Comment text
+00132594ce8be71c7de7c958,cpp,text,excluded,Comment text
+001342660593d12cd5cf9b99,cpp,text,excluded,Comment text
+001360ff17dee70974b95020,cpp,text,excluded,Comment text
+00139690f04e23c380004b5e,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0013c0d2a7aa4812d1b95cfa,cpp,text,excluded,Comment text
+00147c1ef9f55de07d7be8a1,cpp,text,excluded,Comment text
+00149d6ad700f713cdc6bcce,cpp,text,excluded,Comment text
+0014a0a4ce7b81b36e32e1e8,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0014a82b152714534c840b1c,cpp,text,excluded,String literal
+00159240a3a09d1bf76d6c76,cpp,text,excluded,String literal
+0015bc300f00bc199fd169b3,cpp,text,excluded,Comment text
+0016cebf782f18346a3f7f95,cpp,text,excluded,Non-code ellipses in prose or literal examples
+00170a31e3a3c0abd124a925,cpp,text,excluded,Comment text
+001760460b6f93dc07e2f04f,cpp,text,excluded,Comment text
+001796d82f8d1a0818787656,cpp,text,excluded,Non-code ellipses in prose or literal examples
+001827b5d28d2a5fd2e26302,cpp,text,excluded,Comment text
+00187816fc406b0b85bec10c,cpp,text,excluded,Non-code ellipses in prose or literal examples
+001878630d2715d6e414b046,cpp,text,excluded,Comment text
+001948f28b00f0980aa2a3c9,cpp,text,excluded,Comment text
+001954fb87b3a1e433f507b1,cpp,text,excluded,Comment text
+0019af3da21f4dcacf089cba,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0019c6871ca381510cf23213,cpp,text,excluded,String literal
+001a35493a30dc5941ac2029,cpp,text,excluded,Comment text
+001a3a90e139b74e94b57117,cpp,text,excluded,Comment text
+001a3c06c9a9b5d2d1458b5b,cpp,text,excluded,Comment text
+001c18c81d3310beee1d366d,cpp,text,excluded,Comment text
+001c64f73efefb43bd671703,cpp,text,excluded,Non-code ellipses in prose or literal examples
+001c7542dfd1f30ae3d3e0e2,cpp,text,excluded,Comments and strings
+001cbe5b012a8a323aa417e9,cpp,text,excluded,Comment text
+001cf5c97903ecc56c9bcba8,cpp,text,excluded,Comment text
+001d10612c60d8d2168f86b8,cpp,text,excluded,Comment text
+001d158d50ccdc6d0537e797,cpp,text,excluded,Comment text
+001d7a3666d40939a502d5c2,cpp,text,excluded,String literal
+001d7d0d6723b36f3d9edf7b,cpp,text,excluded,Comment text
+001dee7bc936becab8c67149,cpp,text,excluded,Comment text
+001e1133074fae2633621d74,cpp,text,excluded,Comment text
+001e464da4897c5a35bba49e,cpp,text,excluded,String literal
+001eefa17b1f400cc8f38413,cpp,text,excluded,Comment text
+001f14cf464d856d7975ad10,cpp,text,excluded,Comment text
+001f4dfb62078f384923a0c3,cpp,text,excluded,Comment text
+001f5134ae281ed22200d303,cpp,text,excluded,Comment text
+001f8ea3b679ea45bafd5aac,cpp,text,excluded,Comments and strings
+001fd6b1f90bdff384f3884e,cpp,text,excluded,String literal
+001fe5225ad6f77f6dcd9a7a,cpp,text,excluded,Comment text
+001ff870d856c69feaf7de69,cpp,text,excluded,String literal
+00200ba929006dc9c150161d,cpp,text,excluded,Comment text
+0020633f99dfa21909e52d61,cpp,text,excluded,Comment text
+0020b55a81f1392560d70726,cpp,text,excluded,Comment text
+0020bb6bf2d286c86263342c,cpp,text,excluded,Comment text
+0020c2ee4d96365673f7d658,cpp,text,excluded,Comment text
+0020c666a17ccbeb2adeffa8,cpp,text,excluded,Comment text
+002104e977adf2a28fec58d5,cpp,text,excluded,String literal
+00212bb58be206594e810cf5,cpp,text,excluded,Comment text
+00213efab65a44dd616abe47,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0021639002570b9486fa8fec,cpp,text,excluded,Comment text
+00216e149c92074e41992ee8,cpp,text,excluded,Comment text
+0021764f83d6ba27a854627c,cpp,text,excluded,Comments and strings
+0021e69a7996a4ca5f5954c6,cpp,text,excluded,Comment text
+002258b6c2d208b755b91117,cpp,text,excluded,Comment text
+002263b0e826e8452d7ed925,cpp,text,excluded,Comment text
+0022c434d5de019853bce47e,cpp,text,excluded,String literal
+0022e7688bfa15e6e000b1b3,cpp,text,excluded,Comment text
+0023523a00c4a339c343199b,cpp,text,excluded,Comments and strings
+00235570e6e6827972787e90,cpp,text,excluded,String literal
+0023a6333f734983495d1a8f,cpp,text,excluded,Comment text
+0023fab998a88535615c2be1,cpp,text,excluded,Comment text
+00240f12a92e06a3a2aa9973,cpp,text,excluded,Comment text
+00242579ead545b56cfb5602,cpp,text,excluded,String literal
+00242b66b89028123a2f0a3f,cpp,text,excluded,Comment text
+00245614d2de0a622c9f01d6,cpp,text,excluded,Comments and strings
+0025cb60fbcb3fb62c983230,cpp,text,excluded,Non-code ellipses in prose or literal examples
+00260c5050d6b2e4ec2a5226,cpp,text,excluded,String literal
+0026662406f5a096d7b04326,cpp,text,excluded,Comment text
+002693aecdb9e4ec45a24f5f,cpp,text,excluded,Comment text
+0026987190eb7d76505e8776,cpp,text,excluded,Comment text
+002723e43ad21c7448c0b8ca,cpp,text,excluded,Comment text
+00274ffb3f4013665500cc86,cpp,text,excluded,Comment text
+002781cf6c8f8e1fdd725d7d,cpp,text,excluded,String literal
+00278950c86c60b106bcdc4f,cpp,text,excluded,String literal
+0027b8d33e29688937088895,cpp,text,excluded,String literal
+0027c78c51df72dc9c339b34,cpp,text,excluded,Comment text
+002863dbf9c2fc7052fcbbf0,cpp,text,excluded,Comment text
+00292c16e09f2513b29e538d,cpp,text,excluded,Comment text
+0029f4a91bd79d1c5bf6b713,cpp,text,excluded,Non-code ellipses in prose or literal examples
+002a71efc7863b6ff262d484,cpp,text,excluded,Comment text
+002afa488d5bebff8737dbad,cpp,text,excluded,String literal
+002b4da342b2b9b05d767021,cpp,text,excluded,Non-code ellipses in prose or literal examples
+002b683ab8d77354a92a5437,cpp,text,excluded,String literal
+002baf15e7e4ec1ec0611496,cpp,text,excluded,Comment text
+002bb02de5c278911bc127e5,cpp,text,excluded,Comment text
+002bd9cff2fc287d81891aa4,cpp,text,excluded,Comment text
+002c030c9475eb9a7c2c9949,cpp,text,excluded,String literal
+002c213201f5f85318e179a6,cpp,text,excluded,String literal
+002c461d136a91e6e113a429,cpp,text,excluded,Comment text
+002cbdf78df579a6b51e4fcc,cpp,text,excluded,String literal
+002ccec5b5d16f2d06fdb8a5,cpp,text,excluded,Comment text
+002cf76fcf8eb9bcd98abed5,cpp,text,excluded,Comment text
+002d2a1ef92a8aa83031c99a,cpp,text,excluded,Comment text
+002dae1a8b03731a635db27f,cpp,text,excluded,Comment text
+002dd5a5d2f38214f784f3e2,cpp,text,excluded,Comments and strings
+002dd9752ef7129e8a593b8a,cpp,text,excluded,Non-code ellipses in prose or literal examples
+002e3e0afeb0464e8322dabe,cpp,text,excluded,Comment text
+002e8046dbc37f04f7f953f2,cpp,text,excluded,Comment text
+002e8af397a94d6ce3a3e27b,cpp,text,excluded,Comment text
+002ed63aa930802639654836,cpp,text,excluded,Comment text
+002f2e4cda8ff62ed1125592,cpp,text,excluded,Comment text
+002fb78eb7ae9118db58c6a4,cpp,text,excluded,Comment text
+002ff17d58f7d8caf89959a2,cpp,text,excluded,Comment text
+002ff3de27640b4e5e4095d6,cpp,text,excluded,String literal
+003141377722080717f36d18,cpp,text,excluded,String literal
+00314958ffabdc4429b0948e,cpp,text,excluded,Comment text
+00317b2ecf54519e2cf40ac7,cpp,text,excluded,Comment text
+0031b18146ee86da6e2d7549,cpp,text,excluded,Comment text
+00324e2048314eb9d23677d9,cpp,text,excluded,Comment text
+00326dda9c4f0f6e5417abcf,cpp,text,excluded,Comment text
+003295a2dc8b90d6d1b097c2,cpp,text,excluded,Comment text
+0032c8644969aa7428a291dd,cpp,text,excluded,Comments and strings
+0032f54c9c66a19c59daaae6,cpp,text,excluded,Comments and strings
+0033cb70727fe616ba3602c1,cpp,text,excluded,Comment text
+0034ae3e40bd380eb7be907e,cpp,text,excluded,Comment text
+00351df61429bf2543cb7d9b,cpp,text,excluded,Comment text
+00352cc4bd8ef843a1a803a6,cpp,text,excluded,Comment text
+0035bd14f42fec455c949637,cpp,text,excluded,Comment text
+0035bdf14c19ffae8f198555,cpp,text,excluded,Comment text
+0035c39d0ae62d09177790fe,cpp,text,excluded,Comment text
+00364287e9ea4e1b86eff27a,cpp,text,excluded,String literal
+003701a56e4e72c0ff7754c9,cpp,text,excluded,String literal
+00372b783cf0862d63f56666,cpp,text,excluded,Comments and strings
+0037d8d29342c0382ff01e64,cpp,text,excluded,Comment text
+0038b8241fa32f4c729e2aa3,cpp,text,excluded,Comment text
+00391b1378ce014ea0be7a1c,cpp,text,excluded,Comment text
+003970021d20f3800eff0e72,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0039d21f916bfa0c08675807,cpp,text,excluded,Comment text
+0039d8006fd236d3715a3800,cpp,text,excluded,Comment text
+003a11c6c18ee169798c3e7e,cpp,text,excluded,Comment text
+003a47edef0fba72438977a4,cpp,text,excluded,Comment text
+003a49dabec32c31d2dd3ecb,cpp,text,excluded,Comment text
+003ae8c82c6e4f33241932a7,cpp,text,excluded,Non-code ellipses in prose or literal examples
+003b2e73c45c31e7c5d2cabd,cpp,text,excluded,String literal
+003bb735c9e99853a20a09f7,cpp,text,excluded,Comment text
+003c064bc13be3da0c7a50bf,cpp,text,excluded,Comment text
+003cbf967022ec077f6eb5bb,cpp,text,excluded,Comment text
+003d1c02926e7368611cb09c,cpp,text,excluded,Comment text
+003dc5b3691755c5979affe9,cpp,text,excluded,Comment text
+003df7e594c7658a18eaa382,cpp,text,excluded,String literal
+003e2262e6f0fae9071ceba9,cpp,text,excluded,String literal
+003e6779e1ed0f3cd90c6778,cpp,text,excluded,Comment text
+003e7fa6528d15d7c5b90ca4,cpp,text,excluded,Comment text
+003ec8c0c28311bb3d1b7ea1,cpp,text,excluded,Comment text
+0040291db9d67508fa09d556,cpp,text,excluded,Comment text
+0040402cb3c60f2257bc6112,cpp,text,excluded,String literal
+0040415221c3e916d811e61e,cpp,text,excluded,Comment text
+0040a7611dfd3bd5b79f5027,cpp,text,excluded,String literal
+0040a9d97ec0d7dd97e6d6a2,cpp,text,excluded,Comments and strings
+0040f099639c2cb25f34e87f,cpp,text,excluded,Non-code ellipses in prose or literal examples
+004107e3068b9455c94f673f,cpp,text,excluded,Comment text
+00411a2b1f8303f18a03772e,cpp,text,excluded,Comment text
+00412dc105e5e93bafafe114,cpp,text,excluded,Comment text
+00415af5cd9a335eecd8ec04,cpp,text,excluded,String literal
+00418abbb6628c522c248d3c,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0041a6888039fd24a6df0893,cpp,text,excluded,String literal
+0041d96d35023a5c54d6fd48,cpp,text,excluded,String literal
+00421c28a0d1f1afced7a2bc,cpp,text,excluded,Comment text
+004250e54c145068638f3511,cpp,text,excluded,Comment text
+00435c997b5de6080e0dcf7e,cpp,text,excluded,String literal
+0043fc2ec61bbbc23aa2724d,cpp,text,excluded,Comment text
+004404f2510fe7e7ad94714a,cpp,text,excluded,Comment text
+00441bb3bcc7274d5217dc66,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0044999d53b527c1df02d5d9,cpp,text,excluded,Non-code ellipses in prose or literal examples
+004509ce8b73fe829d52c4c1,cpp,text,excluded,String literal
+00450a6289e05d6cfa47ed81,cpp,text,excluded,Comment text
+0045cebd33c097e451526b67,cpp,text,excluded,String literal
+0046b0d28ad004fbe554d891,cpp,text,excluded,Comment text
+00473d248e79bb65a4cd0e6c,cpp,text,excluded,Comment text
+00475bcaa0747b8e99a885d7,cpp,text,excluded,Comment text
+00475f3112be18c815a0f319,cpp,text,excluded,Comment text
+0047707b6cebd485d8fd1409,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0047a6d920e62f1eb070e762,cpp,text,excluded,Comment text
+004834723d311726739d6a86,cpp,text,excluded,String literal
+00484f4dba179bd50484b3e0,cpp,text,excluded,Comment text
+0048bebed5150ec1bfa2e1c4,cpp,text,excluded,Comment text
+0049915709c0b9709dd81a37,cpp,text,excluded,Non-code ellipses in prose or literal examples
+004a86f403908f87aa073a53,cpp,text,excluded,Comment text
+004b26a38c29988da73dde5f,cpp,text,excluded,String literal
+004b5c66e66e1f338e749af6,cpp,text,excluded,Comment text
+004b6f45a10796ae347e5a03,cpp,text,excluded,Comment text
+004b809edb070a255c25a6d3,cpp,text,excluded,Comment text
+004cbb349a0597f048f95da6,cpp,text,excluded,Comment text
+004cd84e5350801fec56d810,cpp,text,excluded,Comment text
+004d097877739cde153b6eb2,cpp,text,excluded,Comment text
+004d373486d3063392df34f3,cpp,text,excluded,String literal
+004d42dc1f1f89fb68ed3e7c,cpp,text,excluded,Non-code ellipses in prose or literal examples
+004d44ef7bb1599d00318d63,cpp,text,excluded,Comment text
+004e473a1cfdacc5c23a16a8,cpp,text,excluded,String literal
+004ec60c6dfdd0f737a2efef,cpp,text,excluded,String literal
+004ecc12a9db1d8cae9160ac,cpp,text,excluded,Comment text
+004f2a42edfd31ada6f23781,cpp,text,excluded,Comment text
+004f8c5c50d35214d2d08ba2,cpp,text,excluded,Comment text
+004fb371038198283b76b54e,cpp,text,excluded,Comment text
+00507f5fbf89b0476f195ad8,cpp,text,excluded,Comment text
+0050a82866329cb7028c1e65,cpp,text,excluded,Comment text
+0050c1cf9ff5f2c953127513,cpp,text,excluded,Comment text
+005133183924cb1673c73435,cpp,text,excluded,Comments and strings
+00515cc0ffc778056334d775,cpp,text,excluded,Comment text
+00517205ee9161ef642b9e9a,cpp,text,excluded,Comment text
+0051b7bf81956904bd5c1972,cpp,text,excluded,Comment text
+0052167c39c7810797c6acf1,cpp,text,excluded,String literal
+005249cbda011ade20ebd5ff,cpp,text,excluded,String literal
+0052565919d86733a6c192b8,cpp,text,excluded,String literal
+0052a601e983b57fbab2765a,cpp,text,excluded,String literal
+0052c9b39939449306d58e52,cpp,text,excluded,Comment text
+0053d8a3aa183ef4d4198f9a,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0053e86cec6b886091012c1f,cpp,text,excluded,Comment text
+00548e1c8e64773203828590,cpp,text,excluded,Comment text
+005491c7843f21f632642d42,cpp,text,excluded,Comment text
+0054cdde39509169f2e93981,cpp,text,excluded,String literal
+0054ddfd59334ecd4daa1369,cpp,text,excluded,Comment text
+0054f18c3d4421c2c2494911,cpp,text,excluded,Comment text
+0055e446f11330cbf245013d,cpp,text,excluded,Comment text
+005676dd716bde0eca209797,cpp,text,excluded,Comment text
+0056a0fc8b0fbbdfb0b5428d,cpp,text,excluded,Comment text
+005712a02ac127c2fe83be52,cpp,text,excluded,Non-code ellipses in prose or literal examples
+00575b84af9b91a734bddf9c,cpp,text,excluded,Comment text
+005775c22bdbd4bc6f86ee42,cpp,text,excluded,Comment text
+0057ab714de7ffc7c5bd2e49,cpp,text,excluded,String literal
+0057c339e4b03c6f4e22fb33,cpp,text,excluded,String literal
+0057f3535196783b7edcec52,cpp,text,excluded,Comment text
+0057ff46827862a027764153,cpp,text,excluded,Comment text
+00586bdc1df9be7d2016454d,cpp,text,excluded,Comment text
+0058e57463aef1dab9853fa8,cpp,text,excluded,Comment text
+005915d173a20ef9ab7d27da,cpp,text,excluded,Comment text
+00594463a15b1858f3853968,cpp,text,excluded,Comment text
+00594495759e3e57e666e652,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0059518b4b6687fc41394737,cpp,text,excluded,Comment text
+0059ee5f4f6fef86e02cc6c7,cpp,text,excluded,Non-code ellipses in prose or literal examples
+005ab432bf02e792ded8b0b6,cpp,text,excluded,Comment text
+005ac27a207de64459bd076d,cpp,text,excluded,Comment text
+005ace2669aad20f1039ab0e,cpp,text,excluded,String literal
+005ad4d3c8f8d299a59fd35a,cpp,text,excluded,String literal
+005b5d2d548cc1a6aea8ba15,cpp,text,excluded,Comments and strings
+005ce95fd555b69cbfda8f52,cpp,text,excluded,Comment text
+005d1b36c9aa8d3e3082cc3b,cpp,text,excluded,Comment text
+005d471b91a888cf77dbf038,cpp,text,excluded,Comment text
+005d71a5f45c1904469a844d,cpp,text,excluded,Comment text
+005dacf6293664c99df3abff,cpp,text,excluded,Non-code ellipses in prose or literal examples
+005f15ba235b5d2b1c70e863,cpp,text,excluded,Comment text
+005f1d2ea92a80e538d7986b,cpp,text,excluded,Comment text
+005f40ce3c5003d653344501,cpp,text,excluded,String literal
+005f8d03e40094e1bfc5bdc7,cpp,text,excluded,Comment text
+005fef32ab74023f66b169da,cpp,text,excluded,Non-code ellipses in prose or literal examples
+006030c52c475b4616c62478,cpp,text,excluded,Comment text
+0060e611207f494165ce6fdb,cpp,text,excluded,Comment text
+0060ec2ee1b153be3aa6bafe,cpp,text,excluded,Non-code ellipses in prose or literal examples
+00611142b2c7259999137986,cpp,text,excluded,Comments and strings
+00612875ecac6fb106d8577e,cpp,text,excluded,Comment text
+0061a4c337ab4f1e501124e0,cpp,text,excluded,String literal
+0061b24ae4bf1fbdcd61c3a7,cpp,text,excluded,Comment text
+0061c9644e3ca47cfe79af86,cpp,text,excluded,Comment text
+006263bf733ddcb563503b5c,cpp,text,excluded,Comment text
+00626905fd4834cbffc79812,cpp,text,excluded,Comment text
+0062e7e928d22541dd50e20e,cpp,text,excluded,String literal
+0062f7c7971ca961d0a9449d,cpp,text,excluded,String literal
+00632b1e51a6394470309fb1,cpp,text,excluded,Comments and strings
+006347899d5c941e7ce00311,cpp,text,excluded,String literal
+0063c1f1aea0fe51d305b34e,cpp,text,excluded,String literal
+0063d2f3c0836d73d6a1e2f4,cpp,text,excluded,String literal
+0063fbffdbe4462143de49fe,cpp,text,excluded,Comment text
+00643415a1337ad0286ae08d,cpp,text,excluded,Comment text
+00646288f7f13bc7777cf5cb,cpp,text,excluded,String literal
+0064916953506af605295e7b,cpp,text,excluded,Comment text
+0064c6c445ba0cb64474468d,cpp,text,excluded,Comment text
+0065152e9fdc3025674b501f,cpp,text,excluded,String literal
+00651b5569e702fd44b388f3,cpp,text,excluded,Non-code ellipses in prose or literal examples
+00658a4acc61d4618792cb60,cpp,text,excluded,Comment text
+0065f46d4f6e3765967516eb,cpp,text,excluded,String literal
+006639c0fcf8446e2e247320,cpp,text,excluded,String literal
+0066789b4d53ba2f580552b8,cpp,text,excluded,Comment text
+0066d262aa63987056f09e45,cpp,text,excluded,Comment text
+0066db7b6073e24de5cae76e,cpp,text,excluded,Comment text
+0066f1381bbc79455e79983a,cpp,text,excluded,Comment text
+0067574f18d2eb6661372e3b,cpp,text,excluded,String literal
+0067bea8ad6f25c2fe21c586,cpp,text,excluded,Comment text
+0067fc496b6ca0ac62ad1db0,cpp,text,excluded,Comment text
+00683a1b62b00e9daa648c6e,cpp,text,excluded,Comment text
+006847ae22137600e891c77f,cpp,text,excluded,Comment text
+00687c40c265ef408c7fcfd2,cpp,text,excluded,String literal
+00689eb4147962712e2bdd0a,cpp,text,excluded,Comment text
+00689f508ca0b7fc4a368605,cpp,text,excluded,Comment text
+00689fff2395744d3b171124,cpp,text,excluded,Comment text
+0068c1dc3945be48ef0e77ef,cpp,text,excluded,String literal
+0068f496efd03c0eb87c1e9d,cpp,text,excluded,String literal
+006904d5bb8ebabfec69e2ef,cpp,text,excluded,String literal
+0069444d49b5c129f4d364d2,cpp,text,excluded,Comment text
+0069bc09cf437b9f9b624ef6,cpp,text,excluded,Comment text
+006a5e9f0d397795a1405340,cpp,text,excluded,String literal
+006a622508fe5b42edda476b,cpp,text,excluded,Comment text
+006aaef3813cc160585dafb5,cpp,text,excluded,Comment text
+006ab041ba8effcfe3a396e7,cpp,text,excluded,Comments and strings
+006afb50adc54870b33eebee,cpp,text,excluded,Comment text
+006b262cb2f43485bcd28c7c,cpp,text,excluded,Comments and strings
+006b64f38a8399bbf4479534,cpp,text,excluded,Comments and strings
+006b98cfbec9fcc4d61ef15d,cpp,text,excluded,Comment text
+006bdc6e445f72736297a9d3,cpp,text,excluded,Comment text
+006cb7a63b81adbefe7e85c3,cpp,text,excluded,Comment text
+006cc506a563872f25656a70,cpp,text,excluded,Comments and strings
+006ce4d91d3fac91e758b2ed,cpp,text,excluded,String literal
+006d510c4a9f1d1f3e8f819a,cpp,text,excluded,Non-code ellipses in prose or literal examples
+006e05852989bfb6bd40a918,cpp,text,excluded,Comment text
+006e9941adcbeda19f6b9456,cpp,text,excluded,Comment text
+006ed30b2d82fb5e59432064,cpp,text,excluded,Comments and strings
+006ede4ac9858ef51f4932a9,cpp,text,excluded,Comments and strings
+006f9160817322927fe7b62a,cpp,text,excluded,Comment text
+006f919b12f9627b53d72f32,cpp,text,excluded,Comment text
+006feab8bc72bfe5d2645b14,cpp,text,excluded,Comment text
+0070637233461425086d6fe6,cpp,text,excluded,Comment text
+00712f0f622ea6d13ac18506,cpp,text,excluded,Comment text
+0071930ab6b10751f94d8be3,cpp,text,excluded,Comment text
+0071db061c06411be1bfe5c7,cpp,text,excluded,Non-code ellipses in prose or literal examples
+007238bd8786a226c2f27b7b,cpp,text,excluded,String literal
+00727c2e3fdc2aff4d1ae559,cpp,text,excluded,String literal
+0072932d294c910452fc6c49,cpp,text,excluded,Comment separators verified in source
+0072daf0275cc9cbcf394e36,cpp,text,excluded,String literal
+0073017e2e35137f52408a39,cpp,text,excluded,Comment text
+007327978d521230975b5400,cpp,text,excluded,Comments and strings
+00734676fd353e8c6c650357,cpp,text,excluded,Comment text
+00736335a261cbcc703c8d03,cpp,text,excluded,String literal
+0073ca3c4b5e31a1fd5d92a3,cpp,text,excluded,Comment text
+0073d328a8e7d40b0949f368,cpp,text,excluded,Comment text
+0073e94f31d3621790bf4b6d,cpp,text,excluded,Comment text
+00747a5f943fc2439c6431ae,cpp,text,excluded,Comment text
+00748471eddfdf60093c2de5,cpp,text,excluded,String literal
+0074ff6a1dc164f5e6a94c2f,cpp,text,excluded,Comment text
+00754a30c2ee758c8942d580,cpp,text,excluded,Comment text
+00757d0bf0d5ab3cab81430f,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0075baec13df95e5a9986fbf,cpp,text,excluded,String literal
+0075de724c427fe723f3e5a4,cpp,text,excluded,Comment text
+0075ff5f001151d5824e35f4,cpp,text,excluded,Comment text
+007654a73f5b23ea181ff879,cpp,text,excluded,String literal
+00765f52947b773e7ee75242,cpp,text,excluded,Comment text
+007676e6c6d3fe112b3aaab2,cpp,text,excluded,Comment text
+0077b802dfef02fb3c656756,cpp,text,excluded,Comment text
+0078bd001b4c6412287f7631,cpp,text,excluded,Comment text
+0078dd9f88f3687f08a6042b,cpp,text,excluded,String literal
+0079ad3b14ddddaa47359036,cpp,text,excluded,Comment text
+007b02d06abef61735d07619,cpp,text,excluded,Comment text
+007b244b305e8d5b079a71c0,cpp,text,excluded,Comment text
+007b4e3878bb34ce7a72592f,cpp,text,excluded,Comment text
+007ba0e1ed6f2d60447affb0,cpp,text,excluded,Comment text
+007c13af7d86edfa8e0b75b9,cpp,text,excluded,Comments and strings
+007c142937914c38c8dfd6ed,cpp,text,excluded,Comment text
+007c843c8b7834f9f5b76c9e,cpp,text,excluded,Comment text
+007cb68d92ab60de37cc9e2a,cpp,text,excluded,Comment text
+007d1241da08998c92345320,cpp,text,excluded,Non-code ellipses in prose or literal examples
+007d132403366750511b123a,cpp,text,excluded,Comment text
+007d71df8bbda5b26a06865b,cpp,text,excluded,Comment text
+007d85201939b477fc3df570,cpp,text,excluded,Comment text
+007d8a63751d35be074315d0,cpp,text,excluded,Comments and strings
+007daffe82e003ad829c883b,cpp,text,excluded,String literal
+007e72fa67f61cfd4e96cc04,cpp,text,excluded,Comment text
+007e9fd61ef253bdc152a13b,cpp,text,excluded,Comment text
+007ed5fa30bfa99474cb72c8,cpp,text,excluded,Comment text
+007f15b95a5e05c528a70ca8,cpp,text,excluded,Non-code ellipses in prose or literal examples
+007f6a75285fe0682e7eb571,cpp,text,excluded,Comment text
+007f7be49dbb9e66c500b909,cpp,text,excluded,Comment text
+007f94189653499d169b9a28,cpp,text,excluded,Comment text
+007fd0cd67b1ccae29461ecf,cpp,text,excluded,Comments and strings
+00801e191a8d533097c52458,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0080986052fb9cb43a6615ec,cpp,text,excluded,Comment text
+0080e30b8e20735830decd90,cpp,text,excluded,String literal
+0080ec21ebbd0cf2e1251fb7,cpp,text,excluded,String literal
+00818411a16a20798e2de82d,cpp,text,excluded,Comment text
+0081c11e6b096558b6f2fb49,cpp,text,excluded,Comment text
+008245d8c8ea6ed292180cf1,cpp,text,excluded,Comment text
+00824fca64223cfe727aa8b5,cpp,text,excluded,Non-code ellipses in prose or literal examples
+008251c359cc306dc6b69c3f,cpp,text,excluded,String literal
+008280036e1e49841e6d6239,cpp,text,excluded,String literal
+0082cdb7d1aa2e3dd785b944,cpp,text,excluded,Comments and strings
+0082e1e0d0e3a8bec1282b47,cpp,text,excluded,Comment text
+0082f92750cf5334a5a7af17,cpp,text,excluded,Comment text
+00830bc9c2ad7ae54faca3c8,cpp,text,excluded,Non-code ellipses in prose or literal examples
+008322c3955dce1513324836,cpp,text,excluded,String literal
+00832ca89334a9286c4f77b6,cpp,text,excluded,Comment text
+00836d83de4067d69483c216,cpp,text,excluded,Comments and strings
+0083ac2cc9b8eafaab617d74,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0084693f84481f88d7160454,cpp,text,excluded,Comment text
+0084974fa4876aa190b81840,cpp,text,excluded,Comment text
+0085312beb244e6e3098ae9c,cpp,text,excluded,Comment text
+00856177ce3c00f6a4c436e3,cpp,text,excluded,Comment text
+00860a8a2c789e4c1e5ae989,cpp,text,excluded,String literal
+0086b742a7edf63b6ca38cff,cpp,text,excluded,String literal
+0086f4381c92585eeffbe7c1,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0086f60376668d5c3d5d0614,cpp,text,excluded,Comments and strings
+008763024fa836073f5a9dec,cpp,text,excluded,String literal
+00876c6a3e18fe5497933499,cpp,text,excluded,Comment text
+008778bc6ca9259e59cd7868,cpp,text,excluded,Comment text
+0087901d71a2d451e00898af,cpp,text,excluded,String literal
+0087cfd225fbac44d663f4b4,cpp,text,excluded,Comment text
+0087e1aea544d6334d49b5cb,cpp,text,excluded,Comment text
+0088227135b7826d0b252c1b,cpp,text,excluded,String literal
+00885cb38a272b36b4611ffa,cpp,text,excluded,String literal
+0088a3a8b49f982f17b3ced4,cpp,text,excluded,Comment text
+0088f562ba4363c362b060e6,cpp,text,excluded,Comment text
+008903abdcf265710f47f06a,cpp,text,excluded,String literal
+0089ceb473a96b98eba9ec89,cpp,text,excluded,Comment text
+008a0394be512ba4f60717cb,cpp,text,excluded,String literal
+008aa2979b28772c27953beb,cpp,text,excluded,Comment text
+008aa3924e0ef57069ebe837,cpp,text,excluded,String literal
+008b2044d7df672341b6f9d8,cpp,text,excluded,String literal
+008b5ed14bcd7fab3cfc6854,cpp,text,excluded,Comment text
+008b88b55945773a867e1f4c,cpp,text,excluded,Comments and strings
+008bf9d8c2458a31bf4e78a1,cpp,text,excluded,Non-code ellipses in prose or literal examples
+008bfba11fea28c4991c3aad,cpp,text,excluded,String literal
+008c456dac1cc861d90d7cba,cpp,text,excluded,Comment text
+008d976dc5acfef7e1d3c06d,cpp,text,excluded,String literal
+008db19b0f62b7e25d69ea75,cpp,text,excluded,String literal
+008dbf72681b5901ddd19e2f,cpp,text,excluded,Comments and strings
+008dc4e41da6d5177685285e,cpp,text,excluded,Comment text
+008dc59c3b49e18baabbf600,cpp,text,excluded,Comment text
+008dc896fc13c45f69d7b4c8,cpp,text,excluded,Comment text
+008de68ecb8d2080d79bcf65,cpp,text,excluded,String literal
+008e8fdd0e686eb083d2723a,cpp,text,excluded,Comment text
+008e94a679e22f29398d5d92,cpp,text,excluded,Comment text
+008f41213e0a196ad322a2d0,cpp,text,excluded,Comment text
+008f5251dc345a887bcb875c,cpp,text,excluded,String literal
+008f64872ad918be3cef2943,cpp,text,excluded,Comment text
+008fb5d5a29a703d87524a49,cpp,text,excluded,Comment text
+008ffc24f1afda9b8252eb13,cpp,text,excluded,String literal
+0090031e4fa7afbbad8400e6,cpp,text,excluded,Comment text
+0090ed0f2a1da5c42cd9ea0b,cpp,text,excluded,String literal
+00913733a2efb08b2001bfaf,cpp,text,excluded,Comment text
+0091712a143b57505e0c62c4,cpp,text,excluded,String literal
+0091983ec5e68ae1aa4e859c,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0091bf3dd5d7552290304a78,cpp,text,excluded,String literal
+0092c45312e48bf6fffb9a81,cpp,text,excluded,Comment text
+0092ddb5cf96ab1dfd8142b2,cpp,text,excluded,String literal
+0092ec04323c67df26fa7664,cpp,text,excluded,String literal
+00938483baea305b00003943,cpp,text,excluded,Comment text
+0094538f8825560e56909462,cpp,text,excluded,String literal
+00949c5d1ce96a0e156ebfde,cpp,text,excluded,Non-code ellipses in prose or literal examples
+0094c537dc8cf0ecf8a59a64,cpp,text,excluded,Comment text
+0094eef25dad839a12ca24ac,cpp,text,excluded,Comment text
+00950194da2f4897a018a832,cpp,text,excluded,Comment text
+009573f8f02dce6b241cd637,cpp,text,excluded,String literal
+0096005c67369bdef774e549,cpp,text,excluded,Comment text
+00960f9023ca12a3f7d047a2,cpp,text,excluded,Comment text
+00961b382820ccb4c51dd3b4,cpp,text,excluded,Comment text
+00965ffd6b16a854b9756482,cpp,text,excluded,Comment text
+00967e660c53578bfd59fc9b,cpp,text,excluded,Comment text
+0001aabb4aced80df6cb33cc,h,direct,excluded,Template packs forwarded as call arguments
+0001ae5a048f204ec6d98a47,h,direct,excluded,GNU named variadic macro parameters
+0002cffdc4bfc40e31a26987,h,direct,excluded,Template packs forwarded as call arguments
+0004fca0c7ef2236a4ca3764,h,direct,excluded,Type packs in result_of and forwarded vector arguments
+000e754ddbbf7403aa4390be,h,direct,excluded,Function pointer types expand template packs
+001076826dda2751c4a1a8d5,h,direct,excluded,Template packs forwarded as call arguments
+0010f53736edb559707c58e6,h,direct,excluded,GNU named variadic macro parameters
+00164d72a4229a47bfa3fc3a,h,direct,excluded,Template packs forwarded as call arguments
+0018311b78e2c1f95339e984,h,direct,excluded,GNU named variadic macro parameters
+0019bcccc4944ccbbd17d53b,h,direct,excluded,Template packs forwarded as call arguments
+0023c9f1afe6a05e956f4ed8,h,direct,excluded,Template pack in unordered_map deduction guide
+00243c70d75cf2de10ee3328,h,direct,excluded,Template packs forwarded as call arguments
+0024b045c05cdeb113a7d948,h,direct,excluded,Template packs forwarded as call arguments
+0025dfeae6cf8474c473598c,h,direct,excluded,Function signatures expand template type packs
+0028772c0c9505a6ce7ce651,h,direct,excluded,Template packs in function signatures
+002b599604b5ad988de4280e,h,direct,excluded,Template packs forwarded as call arguments
+002da5b543ae434983cb86eb,h,direct,excluded,Template pack expansions and ellipsis only overloads in Brigand
+002fdc0cbd24089656469549,h,direct,excluded,GNU named variadic macro parameters
+0031dec6bac5dd51982fe75d,h,direct,excluded,Template packs forwarded as call arguments
+0034808c9733b518e4998df1,h,direct,excluded,Template packs forwarded as call arguments
+0037e9540cf631b02fcd8ee3,h,direct,excluded,GNU named variadic macro parameters
+0038b696eadd26bc0b93a501,h,direct,excluded,GNU named variadic macro parameters
+003a3ed27e4424f380406c1b,h,direct,excluded,Template packs forwarded as call arguments
+003af0aec540c80091a7cd30,h,direct,excluded,GNU named variadic macro parameters
+003e0735f932d8dcd1bec3d0,h,direct,excluded,Template packs forwarded as call arguments
+004102bdcedc77269e6ab483,h,direct,excluded,Template packs forwarded as call arguments
+0043a92a8b337226b0271911,h,direct,excluded,Template packs forwarded as call arguments
+00475dccd51e3b5a4023b35f,h,direct,excluded,Range packs in deduction guides and iterator expressions
+004c51105a29e9b3c7bb07b5,h,direct,excluded,Template packs forwarded as call arguments
+004c8aecfb0e046781e37bd6,h,direct,excluded,Template packs forwarded as call arguments
+004ead8b35054bc65f84ddd5,h,direct,excluded,Template packs forwarded as call arguments
+004f60e5b55c90d53ab319d7,h,direct,excluded,Variant type and argument pack expansions
+0050b8c0c3a077d012e8e97a,h,direct,excluded,Template packs forwarded as call arguments
+0053c2a8f64df725acbf51b5,h,direct,excluded,Template packs forwarded as call arguments
+005600867be898584f2727f2,h,direct,excluded,GNU named variadic macro parameters
+00572404e93ab9466c2eeaa5,h,direct,excluded,Template packs forwarded as call arguments
+0057262e998150569a4424e5,h,direct,excluded,GNU named variadic macro parameters
+0057698adcc54e9bf9c7a60b,h,direct,excluded,GNU named variadic macro parameters
+00577c0fe6a178d1973eddd7,h,direct,observed,_ArgTypes expansion followed by C varargs without a comma in refwrap traits
+00589b882ca44c8c9596e542,h,direct,excluded,Function signatures expand template type packs
+0058eb861e375cf67ad2af60,h,direct,excluded,GNU named variadic macro parameters
+00595511fb61689f8e97f606,h,direct,excluded,Column pack expanded in tuple construction
+005fd40fe4e73139eda3c3b1,h,direct,excluded,Tuple construction expands calls to element traits
+0063444de42da09e191d6fa3,h,direct,excluded,Generic lambda parameter pack and disabled array pack
+0069a0e0dccc32c08f6b2018,h,direct,excluded,Function signatures expand template type packs
+006bf61fcf8d6d1032c1f356,h,direct,excluded,Template packs forwarded as call arguments
+006d336d3f4e637db31b7544,h,direct,excluded,Template packs in function signatures
+006eafcd0a47d3d4f92ce1d6,h,direct,excluded,Template packs forwarded as call arguments
+006fbadf7e63bf309f735a62,h,direct,excluded,Template packs forwarded as call arguments
+00700760a7cf25bee92d1cc6,h,direct,excluded,Template packs forwarded as call arguments
+00708d7eec27ed93e5414393,h,direct,excluded,Template packs forwarded as call arguments
+007267b3a18fe506851fc522,h,direct,excluded,Template packs forwarded as call arguments
+0072a8220f66eaf0d80c26ed,h,direct,excluded,Index pack expanded in tuple construction
+0072e4f5fea16b307eebae69,h,direct,excluded,Template packs forwarded as call arguments
+0074009b9e52742b9c14523e,h,direct,excluded,Template packs forwarded as call arguments
+0075ee5a7e1ef58b7c892973,h,direct,excluded,Template packs forwarded as call arguments
+007785f32ecb5ba54382939c,h,direct,excluded,Template packs forwarded as call arguments
+007b485363e8d7675b16ca60,h,direct,excluded,Function pointer types expand template packs
+007eadecb4a76d4350ce4d43,h,direct,excluded,Template packs forwarded as call arguments
+007f8163b642b4910629246b,h,direct,excluded,Template packs forwarded as call arguments
+0080fc806914605849ae133e,h,direct,excluded,GNU named variadic macro parameters
+0084742e004bb07c42b1325a,h,direct,excluded,GNU named variadic macro parameters
+00882c410bd0b702b435ad25,h,direct,excluded,Function pointer types expand template packs
+008954deb332c4f06b3e7d91,h,direct,excluded,Pack expansions in matcher construction and invocation
+008ae81ff0ab38da3a4c1a8d,h,direct,excluded,GNU named variadic macro parameters
+008e2d6ec1c5c127c9f140bd,h,direct,excluded,GNU named variadic macro parameters
+0095ed1b235625bf8c3c5002,h,direct,excluded,Template packs in function signatures
+009c1d9daa45e0b901aca132,h,direct,excluded,GNU named variadic macro parameters
+009d6b03f332d5ae9892c942,h,direct,excluded,Function signatures expand template type packs
+009fc98211b3308abbcf54af,h,direct,excluded,Template packs forwarded as call arguments
+00a0d74cd3b9a002b408047c,h,direct,excluded,Template packs forwarded as call arguments
+00a11dad1ddde2e5f9062092,h,direct,excluded,Boolean fold and forwarded arguments
+00a324c40933820f7c269b79,h,direct,excluded,Function signatures expand template type packs
+00aa62589c174a3653806511,h,direct,excluded,GNU named variadic macro parameters
+00aa63ddbd7176a7615caec2,h,direct,excluded,Template packs forwarded as call arguments
+00ab1d5b04bda92068dbc728,h,direct,excluded,Function pointer types expand template packs
+00b01db62572eb690fbf98a3,h,direct,excluded,Template packs in function signatures
+00b210c13bd94e2102fee128,h,direct,excluded,Template packs forwarded as call arguments
+00b52ed421164f1c55ab9444,h,direct,excluded,Logical fold over type checks
+00b550c911c675cd744b341e,h,direct,excluded,Template packs forwarded as call arguments
+00b55d59a820c33288a07227,h,direct,excluded,Template packs forwarded as call arguments
+00b77eca6404be883d63bb13,h,direct,excluded,Function signatures expand libcxx template packs
+00bab2a299d4990f25711125,h,direct,excluded,Function signatures expand template type packs
+00bc2d0eb1528720295a9173,h,direct,excluded,Function signatures expand template type packs
+00bef1689c29725137464900,h,direct,excluded,GNU named variadic macro parameters
+00c1a5807ba07205777f957b,h,direct,excluded,Template packs forwarded as call arguments
+00c20e77ec447bc5e88b008d,h,direct,excluded,GNU named variadic macro parameters
+00c3047cbf3b2bebd3bf0c75,h,direct,excluded,Template packs forwarded as call arguments
+00c3647f71852a1ec23ca677,h,direct,excluded,Fold over template arguments
+00c5af8ac0a2ece82791e057,h,direct,excluded,GNU named variadic macro parameters
+00c68b5e04d78a4299d57891,h,direct,excluded,Template packs forwarded as call arguments
+00cd9b2cd19eaa2a111aa9b3,h,direct,excluded,GNU named variadic macro parameters
+00d02c8c55fe71f00feb6ddb,h,direct,excluded,GNU named variadic macro parameters
+00d2946f26efd194f3ef4565,h,direct,excluded,GNU named variadic macro parameters
+00d2e320ff5ccb5f885ddca1,h,direct,excluded,Template packs forwarded as call arguments
+00d55e678202ac5ce1c032e9,h,direct,excluded,Template packs forwarded as call arguments
+00d5f865bb8a26775993fbde,h,direct,excluded,Function signatures expand template type packs
+00d849a823712ea39017b7e1,h,direct,excluded,Template packs forwarded as call arguments
+00e0d7592a44a6c9c3b58c5d,h,direct,excluded,GNU named variadic macro parameters
+00e19ccb1facb70c24de214e,h,direct,excluded,Generator and index pack expansions
+00e7ce1d0687c1c7ea32a375,h,direct,excluded,GNU named variadic macro parameters
+00e9345de4334b104803f7ae,h,direct,excluded,GNU named variadic macro parameters
+00ea1722815887e5f813b133,h,direct,excluded,Template packs forwarded as call arguments
+00eab993ff1ba572abee18b8,h,direct,excluded,Template packs forwarded as call arguments
+00eace8c365b278e3e6f42d1,h,direct,excluded,Template packs forwarded as call arguments
+00ed6fc1d36a79e13dfc44b2,h,direct,excluded,Function pointer types expand template packs
+00eef0346458718e4f401a2b,h,direct,excluded,Template packs forwarded as call arguments
+00ef07f96abed353d06eb1eb,h,direct,excluded,Template packs forwarded as call arguments
+00f04f832f7f4d2105ce2e61,h,direct,excluded,Template packs forwarded as call arguments
+00f1d502bcc9c8db355f4080,h,direct,excluded,Template packs forwarded as call arguments
+00f379dc30874e21bece3f96,h,direct,excluded,Template packs forwarded as call arguments
+00fbec72ba046ec081747f98,h,direct,excluded,Fold over string lengths and insertions
+00fc3ffdd171a1ddd1ab80a8,h,direct,excluded,Logical fold over policy checks
+00fef218a04ef99e62cf22b5,h,direct,excluded,Template packs forwarded as call arguments
+0104236b4d7461812844dfe3,h,direct,excluded,Generator and index pack expansions
+01042e1134cab38f718f52f4,h,direct,excluded,Template packs forwarded as call arguments
+0105e071e9758dcf5cf5141d,h,direct,excluded,Function signatures expand template type packs
+010b4d50f6657a849e32c404,h,direct,excluded,Template packs forwarded as call arguments
+010b7e65e9dc9100fdc81632,h,direct,excluded,GNU named variadic macro parameters
+010c5a378bd3ceac51339aaf,h,direct,excluded,Template packs forwarded as call arguments
+010e1c0e1fc5cd5b7eec4711,h,direct,excluded,GNU named variadic macro parameters
+0117e7d6a0c050b3663e51ea,h,direct,excluded,GNU named variadic macro parameters
+011a9bc6165108bb9ef55faf,h,direct,excluded,GNU named variadic macro parameters
+011af4c000247f1b8b9180bb,h,direct,excluded,GNU named variadic macro parameters
+011ee3398b686731e9bc99da,h,direct,excluded,Template packs in function signatures
+011f4163b882cd66920aa6d9,h,direct,excluded,GNU named variadic macro parameters
+011fbabd3b5067ed474700e7,h,direct,excluded,Fold over template arguments
+01252c8a7d673b914dbfe7d4,h,direct,excluded,GNU named variadic macro parameters
+0126ffb1a86430d0b3557925,h,direct,excluded,GNU named variadic macro parameters
+012e87c04eb2ed3b2a894f45,h,direct,excluded,GNU named variadic macro parameters
+012f298f92f9c2b9a1973aa7,h,direct,excluded,Template packs forwarded as call arguments
+012fc93f1a0b5775a9b2d299,h,direct,excluded,Boolean fold and forwarded arguments
+013096a4aa380adf77feba92,h,direct,excluded,Template packs forwarded as call arguments
+013106461984bdb51fa56160,h,direct,excluded,Template packs forwarded as call arguments
+0131fa1100761d99539752a5,h,direct,excluded,Template packs forwarded as call arguments
+013242cab0c506364b849afe,h,direct,excluded,Template packs forwarded as call arguments
+013712908209e2db8adad7ef,h,direct,excluded,Template packs forwarded as call arguments
+013a65780ac624f44459b4e9,h,direct,excluded,Template packs forwarded as call arguments
+013c9316393b894e68e0cbde,h,direct,excluded,SIMD index packs and forwarded arguments
+01489b4e360e3109831e14ee,h,direct,excluded,Template packs forwarded as call arguments
+0149f7052aec47f7994b02a5,h,direct,excluded,Template packs in function signatures
+014a2be69be981576c8b3b2d,h,direct,excluded,Template packs in function signatures
+014cc43af63c7f397b3f90ed,h,direct,excluded,Function signatures expand template type packs
+014cea777d6fb096eadbc33b,h,direct,excluded,GNU named variadic macro parameters
+01521dbcc78a07be59556813,h,direct,excluded,Template packs forwarded as call arguments
+0154f1b83e32d5c12913b115,h,direct,excluded,Template packs forwarded as call arguments
+0158529e0f3234d2fa0f9c04,h,direct,excluded,Function signatures expand template type packs
+0159ca070753158461ed2d1f,h,direct,excluded,Template packs forwarded as call arguments
+015b5babe47b3535227addee,h,direct,excluded,Function signatures expand template type packs
+015c91d02c0ce8cde9ef2064,h,direct,excluded,GNU named variadic macro parameters
+015cbf9dadf4b9cea37041a2,h,direct,excluded,Template packs forwarded as call arguments
+0161c222876ae36621011c0b,h,direct,excluded,Template packs forwarded as call arguments
+0161e0d487331ecd843bbb92,h,direct,excluded,Template packs in function signatures
+0163d5663ef3465022516fb4,h,direct,excluded,GNU named variadic macro parameters
+0164975532f629524140fa1d,h,direct,excluded,Template packs forwarded as call arguments
+0168644cef98374ca0d19fa9,h,direct,excluded,GNU named variadic macro parameters
+0168d9efc1e2c22a37114261,h,direct,excluded,Template packs forwarded as call arguments
+01699e83bd3950b73a2458cd,h,direct,excluded,Template packs forwarded as call arguments
+016bcb3c7da8e00c4fb8b2f1,h,direct,excluded,Template packs forwarded as call arguments
+016cd29738ca65ad5c9d67e3,h,direct,excluded,Template packs forwarded as call arguments
+01703e4cb686868e017bd917,h,direct,excluded,Template packs forwarded as call arguments
+0171263dac0d3143411c0d28,h,direct,excluded,Template packs forwarded as call arguments
+01718ee320228ecd8e9ed24b,h,direct,excluded,GNU named variadic macro parameters
+01720061ec8364c279386e3c,h,direct,excluded,GNU named variadic macro parameters
+0172fbb46f457d2e48d8c013,h,direct,excluded,Template packs in function signatures
+017772c145933ead11d6696b,h,direct,excluded,Index pack expanded in a call to fillVector
+017d0745c6135952a1fa10bd,h,direct,excluded,Template packs in function signatures
+017f66df2934a7b248503a08,h,direct,excluded,Template packs forwarded as call arguments
+018059c60b9e7c6f4743e806,h,direct,excluded,Template packs forwarded as call arguments
+0180a7798f57239f0bc02919,h,direct,excluded,Function signatures expand template type packs
+0181da17e1def21950f79dcd,h,direct,excluded,Template packs forwarded as call arguments
+0182c91e2774804f8e8fbf43,h,direct,excluded,Template packs forwarded as call arguments
+01845ddbe5565f52f4ddbc1f,h,direct,excluded,Template packs forwarded as call arguments
+0184760f527f0b9bcd8b85ce,h,direct,excluded,Template packs forwarded as call arguments
+018691213b686673b73b45dd,h,direct,excluded,Template packs in function signatures
+018a42dca62f8cfbabb3275d,h,direct,excluded,GNU named variadic macro parameters
+018c28c5c72752933350618a,h,direct,excluded,GNU named variadic macro parameters
+018c4b70b9f7b55286f0d48c,h,direct,excluded,Function signatures expand template type packs
+018c6e006dd8bf8f557a6068,h,direct,excluded,Function pointer types expand template packs
+018e03a311d1b484e1e1a32c,h,direct,excluded,GNU named variadic macro parameters
+018ed981e9eb67793ded4da0,h,direct,excluded,GNU named variadic macro parameters
+0193b784a5ed9f35889d1dce,h,direct,excluded,GNU named variadic macro parameters
+01974c78d18dbd6377b59b90,h,direct,excluded,GNU named variadic macro parameters
+0198cd0eae0fa6c35568a343,h,direct,excluded,GNU named variadic macro parameters
+019cc9428ad1f2e5da65159e,h,direct,excluded,Fold over template arguments
+019e1a30a6c25bea06cd0d49,h,direct,excluded,Template packs forwarded as call arguments
+019f1d0cc3a940a25cc42079,h,direct,excluded,GNU named variadic macro parameters
+01a464c5a04a2155c348a957,h,direct,excluded,Template packs forwarded as call arguments
+01a50fc725c8f4580d31c019,h,direct,excluded,Template packs forwarded as call arguments
+01a55adf4064ca232c7e4af3,h,direct,excluded,Template packs forwarded as call arguments
+01ae34e060ab08f3fb5c2f35,h,direct,excluded,GNU named variadic macro parameters
+01affa12f25d9bc5f9a4eb1d,h,direct,excluded,Template packs forwarded as call arguments
+000049de94cc243d9c9d4e2e,h,other_token,excluded,Variadic macro parameters
+00007b7e1d8cc14a992195e2,h,other_token,excluded,Template parameter pack and comments
+00010fe4ee31eeb10d99fd35,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00019e81d863f22015f12b45,h,other_token,excluded,Variadic macro parameters
+0001a32f05a72ea50ebad985,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00030fc007e1231cf84c2ff1,h,other_token,excluded,Catch all exception handlers
+0005e6de02d10057c2426813,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00069a49e8a783d036480603,h,other_token,excluded,Matcher operands expand a template pack
+0006d874cb232e2ffe70fb7a,h,other_token,excluded,Variadic macro parameters
+00076017861750ca278b53fa,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0008710eb3ca499ac888038d,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00096dad02de1b00e5ea4011,h,other_token,excluded,Comma separated varargs and macro parameters
+0009eb093a162e7a8f85d016,h,other_token,excluded,Catch all handler and diagnostics text
+000be57ac0aeb63c91614914,h,other_token,excluded,Comma separates fixed parameters from C varargs
+000c84336522937e04a83839,h,other_token,excluded,Comma separated varargs and macro parameters
+000cc62d171d7b4164b3114e,h,other_token,excluded,Comma separates fixed parameters from C varargs
+000cdb5914ba0bdc0320c6f4,h,other_token,excluded,Comma separates fixed parameters from C varargs
+000d787733eec43ddc69d854,h,other_token,excluded,Comma separates fixed parameters from C varargs
+000dc06972ab5d269a5a1534,h,other_token,excluded,Variadic macro parameters
+000e5ee9c43b359751d4bc4e,h,other_token,excluded,Variadic macro parameters
+000ed4a597633bc049b5de91,h,other_token,excluded,Comma separates fixed parameters from C varargs
+000f8ecde73ff809780a6659,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0010a4c07ceb84e2b7578c87,h,other_token,excluded,Comma separated varargs and macro parameters
+0010d1394a2a0d235bc02b20,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0011974bda8142b7e5c644f6,h,other_token,excluded,Catch all exception handlers
+0011a273c0f5bc3b0038d2d3,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0012290ee67a1f3176f615f0,h,other_token,excluded,Comma separates fixed parameters from C varargs
+001445b75fce855b0bef744a,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0014dd6131b84fc831c1f0ef,h,other_token,excluded,Variadic macros and comma separated option declarations
+0015db933367b5e5518feb4b,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00168a9c41ae7cf1c0c2e538,h,other_token,excluded,Variadic macro parameters
+0016a00b9c2d50f37ea94e12,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0017e523c2db4bb3fb366afc,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00185d96949d6839f248e058,h,other_token,excluded,Comma separates fixed parameters from C varargs
+001862b1b8a6736268b50742,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0018d8094ac004ac77f061f4,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0018feafbbdcb46847d08336,h,other_token,excluded,Comma separated varargs and macro parameters
+001a384fdc5afe43833dda60,h,other_token,excluded,Comma separates fixed parameters from C varargs
+001b0f84787c0e90311cf391,h,other_token,excluded,Variadic macro parameters
+001f4ca19b6e2133411bbad7,h,other_token,excluded,Comma separates fixed parameters from C varargs
+001fbdcb472f240704f69c95,h,other_token,excluded,Variadic macro parameters
+001fc5508155a6a3cdf4b2dc,h,other_token,excluded,Attribute macro parameters and comments
+00215814ca69091fc8272452,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0021c1defa33c64a3d88cda8,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0022bf28826170e1c56fe1fd,h,other_token,excluded,Variadic macro parameters
+0022f001de9ea4c73ecfe370,h,other_token,excluded,Variadic macro parameters
+0023a3761403ba6701998933,h,other_token,excluded,Integer template pack and index expansions
+0023fc591c458078e761d98b,h,other_token,excluded,Tuple and index packs with comma fold
+00240443e98abd8cc3e6a0c9,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0024a54ece605ef8f9fd5c26,h,other_token,excluded,Catch all exception handlers
+0026272169e43b4601427c9e,h,other_token,excluded,Ellipsis alone in overload fallback
+0026ea63e9a5951967bb8177,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0027b2548eea41b378fa3f12,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0029aa8faa2501242f34f55f,h,other_token,excluded,Variadic macro parameters
+002aa0d941788784b6057ff3,h,other_token,excluded,Catch all exception handlers
+002b919ee1c1df8fffd5a70a,h,other_token,excluded,Variadic macro parameters
+002bd2bf627c13e9f48bf2dc,h,other_token,excluded,Integer template pack and index expansions
+002bd490f41db38d3f28c59e,h,other_token,excluded,Variadic macro parameters
+002cbc67b7df280af869d7ea,h,other_token,excluded,Variadic macro parameters
+002db873461daf4fd576c9b1,h,other_token,excluded,Comma separates fixed parameters from C varargs
+002e50da33d01741328209c8,h,other_token,excluded,Comma separates fixed parameters from C varargs
+002f9137c6e056f555fd10e4,h,other_token,excluded,Variadic macro parameters
+003032afa870ca89eec55a8a,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00322ad42f3953040c589666,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0032f29d33223ee65f5a1f91,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0034d78f30f72147907483d8,h,other_token,excluded,Variadic macros and catch all handlers
+0038233c9d73a3d23c747a49,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0038a6f8bbcfa82fb5c4fa95,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0038af780aaa0e534fc6fe32,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0038d6944945965b86e192ae,h,other_token,excluded,Class template pack
+0039a198bd9fbb7e44877542,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0039ab475a49198d8afe9776,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0039d9230bc12b30dfe7f321,h,other_token,excluded,Variadic macro parameters
+003a79cea1346194084e6128,h,other_token,excluded,Comma separates fixed parameters from C varargs
+003bcf04de79b9e0bc0f12af,h,other_token,excluded,Comma separates fixed parameters from C varargs
+003c776f30a1bc918d66515c,h,other_token,excluded,Comma separated varargs and macro parameters
+003ce90beaf05b9cf6fec48d,h,other_token,excluded,Class template pack
+003e0be9310fa2d0dd3c44f2,h,other_token,excluded,Comma separates fixed parameters from C varargs
+003ef4024a7a0f862c997480,h,other_token,excluded,Variadic macro parameters
+003f21fac405f431a6051b20,h,other_token,excluded,Comma separates fixed parameters from C varargs
+003fe54cc8752ec725f79320,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0040ea29c7384cdee652a132,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0042f918f2eb2699ae84f048,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0044f0d64cad456b74e50587,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0045146e1fa0c75332f5d7a3,h,other_token,excluded,Comma separates fixed parameters from C varargs
+004517290f225148f1adb078,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00455d6428aba83d454cbfd6,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0045dfda8b8eac795c386d96,h,other_token,excluded,Opcode descriptions and registration macro parameters
+0045e2e5cbaa4f6cf5539ba9,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00461278be85a2673e5ae33b,h,other_token,excluded,Comma separates fixed parameters from C varargs
+004650ffcf0dab0a146743c8,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0047c474b7320f857a654dd8,h,other_token,excluded,Variadic macro parameters
+00492914a40bf7b64e5c95b3,h,other_token,excluded,Comma separates fixed parameters from C varargs
+004c3da7b80408b2560d534b,h,other_token,excluded,Comma separates fixed parameters from C varargs
+004cdc829c7cb6662722a374,h,other_token,excluded,Comma separates fixed parameters from C varargs
+004d9ab6865c6b2a18af7053,h,other_token,excluded,Comma separates fixed parameters from C varargs
+004eeb0ef3f21a089a19ddbe,h,other_token,excluded,Comma separates fixed parameters from C varargs
+004fea58d5d4c6321e7a4a79,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0050020e7bb2b5a13f6ef1ad,h,other_token,excluded,Variadic macro parameters
+00503f0aaef4a52528b9c121,h,other_token,excluded,Variadic macro parameters
+0051426374cc8b1e3b20e38f,h,other_token,excluded,Variadic macro parameters
+0054c381247b0a5e6319fbb5,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00571d2b870a7f8160731548,h,other_token,excluded,Variadic macro parameters
+0058a783378c2f0f5934a30e,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0058c3b7c94d92afc0a49e51,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0058f28fcf5dcdee2b4e6b9b,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00596d084b1050fd0554031a,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0059cde64cf0ab7aaf4c4891,h,other_token,excluded,Comma separates fixed parameters from C varargs
+005a8c4b51cd8d81fef08dcb,h,other_token,excluded,Comma separates fixed parameters from C varargs
+005e61d059d8021e6b860cf6,h,other_token,excluded,Catch all exception handlers
+005edc0ca550d1c65d2680bc,h,other_token,excluded,Comma separates fixed parameters from C varargs
+006033685ebc431e044b5535,h,other_token,excluded,Comma separates fixed parameters from C varargs
+006083ef3ddf9404b6b57b5d,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00617d8a2c26bcd96a3049e0,h,other_token,excluded,Variadic macro parameters
+0061ac070c17610a0ea40c57,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0064a4d142f0a6c1f9d60ab2,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00661b16f46ba5e6641e7719,h,other_token,excluded,Comma separated varargs and macro parameters
+00663998506c2845c0adebfa,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00669f9982e4f73507a79f96,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0066af9c1ff2ef8bba84f6ca,h,other_token,excluded,Comma separated C varargs and macro parameters
+00685a564f38ccf367dc9425,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00693611bf899cf8d34eb39f,h,other_token,excluded,Variadic macro parameters
+006a9253f5154aba7cf02d5b,h,other_token,excluded,Variadic macro parameters
+006cc10968a862f718e54daf,h,other_token,excluded,Comma separates fixed parameters from C varargs
+006cc919d54648ef403c348c,h,other_token,excluded,Template arguments expanded in formatter initializer
+006d828df145712ceca48f0e,h,other_token,excluded,Variadic macro parameters
+006e1752d6a7fd74ecb22d7c,h,other_token,excluded,Comma separates fixed parameters from C varargs
+006ef9593aaae95fbca302b6,h,other_token,excluded,Variadic macro parameters
+006f1645e814df59b31314e9,h,other_token,excluded,Comma separates fixed parameters from C varargs
+006fdac01d2d811370288c4d,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00731c79e60a03a5eee21782,h,other_token,excluded,Comma separates fixed parameters from C varargs
+007373c8d128694426c07a2f,h,other_token,excluded,Array range designators
+0073c9cc60d1bcfe674971b5,h,other_token,excluded,Comma separates fixed parameters from C varargs
+007404c7fbd0714b7624399e,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00755094372a345c55489151,h,other_token,excluded,Variadic macro parameters
+00767e07a3276512e86d7a51,h,other_token,excluded,Template packs in tuple and variant types
+0076b4b5811cbd5a0750b686,h,other_token,excluded,Comma separated C varargs and macro parameters
+00774e85de19ac8711d11463,h,other_token,excluded,Variadic macro parameters
+00776d1d9329be8ac85c7415,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0077c9d977d22fc1ddfe5451,h,other_token,excluded,Variadic macro parameters
+0078b3e218759a372d9aa5bb,h,other_token,excluded,Catch all handler
+00791dd24fde05ccd6fa4499,h,other_token,excluded,Variadic macro parameters
+0079ae6755aea0586fdc5c63,h,other_token,excluded,Comma separates fixed parameters from C varargs
+007a6b9e519b1fd7ac2eda46,h,other_token,excluded,Comma separates fixed parameters from C varargs
+007cd93836867029b59e7814,h,other_token,excluded,Variadic macro parameters
+007da2e29dda1bd020abf66a,h,other_token,excluded,Comma separates fixed parameters from C varargs
+007e43d159f265dbb53e6c94,h,other_token,excluded,Comma separates fixed parameters from C varargs
+007ece13ca9e4d1b8c1b6ab5,h,other_token,excluded,Comma separates fixed parameters from C varargs
+007faabeaabe26ac23ac8e6a,h,other_token,excluded,Comma separates fixed parameters from C varargs
+007fb9a6c1d8d61e79662753,h,other_token,excluded,Variadic macro parameters
+0080a3dd964758aa54d81078,h,other_token,excluded,Variadic macro parameters
+0080b98066871e29e091ef27,h,other_token,excluded,Variadic macro parameters
+008167dfa8ba0fb5de65373c,h,other_token,excluded,Comma separates fixed parameters from C varargs
+008186891a3152a84cd3853a,h,other_token,excluded,Variadic macro parameters
+0081b07481693d37d9b640ff,h,other_token,excluded,Variadic macro parameters
+0081ed000fd30e447c966438,h,other_token,excluded,Template parameter pack and comments
+0082101c18f320d8d84305b7,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0082bb5153e5f78b11d28fbc,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0083049feca9f8ef3e144b36,h,other_token,excluded,Variadic macro parameters
+00834a41c58669c032489110,h,other_token,excluded,Template packs and visitor macros
+00849164ac77bf6912664b25,h,other_token,excluded,Ellipsis alone in overload fallback
+00854c6e879c55b767852df8,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0085e946d4b28a76c18d57cd,h,other_token,excluded,Comma separates fixed parameters from C varargs
+008649f43417f9b8d66fba4f,h,other_token,excluded,Variadic macro parameters
+00875a88fc14d1e530e23078,h,other_token,excluded,Objective C methods already use a comma
+0088f33697fa3b8bedaaf75e,h,other_token,excluded,Comma separates fixed parameters from C varargs
+008993855e44057d5e970b17,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0089aa6de961359453f3a127,h,other_token,excluded,Comma separated varargs and macro parameters
+008bb9f44a460fb380dc13a8,h,other_token,excluded,Catch all exception handlers
+008bbae924c0d6b812d94983,h,other_token,excluded,Variadic macro parameters
+008bc2ec2af33c7239f969d8,h,other_token,excluded,Catch all handler
+008e14977741c529f2f4367f,h,other_token,excluded,Comma separates fixed parameters from C varargs
+008f14fb89301cac10512df2,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00931dcdd019f254f5c80a9f,h,other_token,excluded,Overload with only an ellipsis
+0093944ba02477ed331f567b,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0094466b2e4ff04e113cdd93,h,other_token,excluded,Comma separates fixed parameters from C varargs
+0095fe169132662e0981acc1,h,other_token,excluded,Variadic macro parameters
+0096de1e249c196b431765d7,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00982a66f02230ee93b28d5f,h,other_token,excluded,Variadic macro parameters
+0099672b818851327a7925f7,h,other_token,excluded,ARG supplies the comma before DOTS in AAPCS64 test signatures
+0099b37665974b93c68da32d,h,other_token,excluded,Comma separates fixed parameters from C varargs
+009a22fde356a41b3352fdcb,h,other_token,excluded,Comma separates fixed parameters from C varargs
+009a41c73469d4adb63b125d,h,other_token,excluded,Comma separates fixed parameters from C varargs
+009bd329aac2e1a6e2dfe70a,h,other_token,excluded,Hex dumps in comments and comma separated varargs
+009dafde04f5d178f7eeb487,h,other_token,excluded,Template packs in tuple and variant types
+009e6af2d701a1179ea31af9,h,other_token,excluded,Template template parameter lists
+00a04b9174968c2b740d74c9,h,other_token,excluded,Comma separated varargs and macro parameters
+00a161a924a4adb179aa0222,h,other_token,excluded,Variadic macro parameters
+00a219cef4e97366d51d9d1a,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00a23c06db8ae8b07db0a2eb,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00a357f83941d3052bb65422,h,other_token,excluded,Comma separates fixed parameters from C varargs
+00a4779a12fe98c0d7dad2a6,h,other_token,excluded,Variadic macro parameters
+00000253138d4f69de36af71,h,text,excluded,Comment text
+000075f21640fb7a72b5e6f9,h,text,excluded,Comment text
+00008288ae40bf347a4007ae,h,text,excluded,Comment text
+00012a1acda93b620a7d2439,h,text,excluded,Comment text
+0001e19fcc33ebb64dae299c,h,text,excluded,Comment text
+00036e2dd4c4dbb97e7def64,h,text,excluded,Comment text
+0004a85faddadcacb6a7529b,h,text,excluded,Comment text
+00050529dcb66984bc609326,h,text,excluded,Comment text
+0005ae44f03dfce60ed0ae62,h,text,excluded,Comment text
+00063f4df43855930d84eb36,h,text,excluded,Comment text
+00064281f133989c84360f8b,h,text,excluded,Comment text
+00083282db0c5ea9f912c642,h,text,excluded,String literal
+0008a90f95fd7be47648f96d,h,text,excluded,Comment text
+000928e8edfec5c5e28f6898,h,text,excluded,Non-code ellipses in prose or literal examples
+00093230ca67f0140e7f7492,h,text,excluded,Comment text
+00096ab9c2f5005c520f9d78,h,text,excluded,Comment text
+0009b3088aa57c086ee34570,h,text,excluded,String literal
+0009e5c4e921538f7dde0d9e,h,text,excluded,Comment text
+000a63051858227c47bb54bf,h,text,excluded,Comment text
+000aa302733cc2d60235d256,h,text,excluded,Comment text
+000ac27018bb7b466e27c590,h,text,excluded,Comment text
+000b7c114fafa13eebba099d,h,text,excluded,Comment text
+000d17fd693c960d39ae2182,h,text,excluded,Comment text
+000e386fa645f0f8d5e32bfd,h,text,excluded,Non-code ellipses in prose or literal examples
+000e6887b75c4cc3b97f827c,h,text,excluded,Comment text
+000edd250fabe9d1a67b38bd,h,text,excluded,Comment text
+000f5d61d0772168279148f1,h,text,excluded,Comment text
+000f70be2e14e55814bd1332,h,text,excluded,Comment text
+001030e6d4a9f2072fd03ee7,h,text,excluded,Comment text
+00105f23095b0ef8750b0a1e,h,text,excluded,Comment text
+0010fc82ab41df3278b70b1b,h,text,excluded,Comment text
+0011725bde6849ebd3171df3,h,text,excluded,Comment text
+001187f19c5c8ff84d8561a1,h,text,excluded,Non-code ellipses in prose or literal examples
+0011bcdf7ad0f7a53785ce96,h,text,excluded,String literal
+00125e9f16bbdaf0f616c809,h,text,excluded,Comment text
+00132a9b37e4c9c0ceb9ae96,h,text,excluded,Comment text
+001355e13821a403b6a0558c,h,text,excluded,Comment text
+001356a466ddae1a23af484a,h,text,excluded,Comment text
+0013a4d8e0bc2c97ffab0477,h,text,excluded,Comment text
+0013eca1845c54bd412260bd,h,text,excluded,Comment text
+0015327899a8fc4d9f45ab4a,h,text,excluded,Comment text
+00167f4feb34200443ea5a11,h,text,excluded,Comment text
+00175a28dd43dec29e3d88ee,h,text,excluded,Comment text
+00177ea2f3ecc4f43442daab,h,text,excluded,Comment text
+0017cb19164373bc8989044e,h,text,excluded,Comment text
+00186bf8d3b77068ef6ef3ba,h,text,excluded,Comment text
+00197b41ac5ba5c39954fe3d,h,text,excluded,Non-code ellipses in prose or literal examples
+001b26427ae8fc675611b66b,h,text,excluded,Comment text
+001bab6b15d0652d3766339b,h,text,excluded,Comment text
+001c7d0e56f5e1f1722df317,h,text,excluded,Comment text
+001d13d8e6cc0d4f8086416d,h,text,excluded,Comment text
+001df8ae9dc10cf0a6cbdfa8,h,text,excluded,Comment text
+001e3cae77e7506c23fc99f0,h,text,excluded,Comment text
+001e575ed5dcd8f444b0fac2,h,text,excluded,Comment text
+001e948e74062ec444d3df1a,h,text,excluded,Comment text
+001ed46744dd9b7d46e2feca,h,text,excluded,Comment text
+001f2be15b4e1f5bfee72975,h,text,excluded,Comment text
+001fe3a2a3713ddd0104c370,h,text,excluded,Comment text
+001fffa0a185dfedc107464c,h,text,excluded,Comment text
+002058d64f393bb5013f582c,h,text,excluded,Comment text
+0020cdeba908adba27c1b3fe,h,text,excluded,Comment text
+0022520f849e7be11d7ed604,h,text,excluded,Comment text
+0022f3120fd2646c78a94f5c,h,text,excluded,Comment text
+0023fc5607beaaf6efc3d207,h,text,excluded,Comment text
+00250102ab27013c20d91bf2,h,text,excluded,Comment text
+0025906d68ea86965c029a3b,h,text,excluded,Comment text
+0025c6b8a5df19bf8f5689a3,h,text,excluded,Comment text
+00267f903a7a7111531d386f,h,text,excluded,Comment text
+0026b6f9217aa518139aa3ef,h,text,excluded,Comment text
+0026bdc4093ccaf24f150675,h,text,excluded,Comment text
+0026cfabf817dc90926ce773,h,text,excluded,Comment text
+00272b12f6ef83f77840bdd9,h,text,excluded,String literal
+0027d032b7f14ebad8def942,h,text,excluded,Comment text
+0028f02d82f76a58aa374ed1,h,text,excluded,Non-code ellipses in prose or literal examples
+0029585ef46b7a35fb25c3fe,h,text,excluded,Non-code ellipses in prose or literal examples
+00298675730444986ea3b302,h,text,excluded,Comment text
+002a19e2f7e2a047b0208a06,h,text,excluded,Comment text
+002a75eeac2d25e7d5c67fe1,h,text,excluded,Comment text
+002a8c630837091d035782da,h,text,excluded,Non-code ellipses in prose or literal examples
+002acb470c6317bdf322ff78,h,text,excluded,Comment text
+002b24be1f454fefe1d2de2b,h,text,excluded,Comment text
+002b9d7bed4654943dd5212a,h,text,excluded,Comment text
+002bc5bbb9e016cf86cc7ae1,h,text,excluded,String literal
+002cab2cd15b1bf40da42d74,h,text,excluded,Comment text
+002d151d8319c48b4a366b77,h,text,excluded,Non-code ellipses in prose or literal examples
+002fc60b818224ef603e1dfc,h,text,excluded,Comment text
+002fcbc48843330122ab410a,h,text,excluded,Comment text
+0030d32b3fc89ad20539d263,h,text,excluded,Comment text
+00315a2955adfdf0693b63c4,h,text,excluded,Comment text
+0031faed35b772286e57e983,h,text,excluded,Comment text
+00325f68063eb494593fe1a5,h,text,excluded,Comment text
+00329072df1fb2ae59ff7bcf,h,text,excluded,Non-code ellipses in prose or literal examples
+00334426a2c6b34f5b7994a2,h,text,excluded,Comment text
+003350d4130211d457224beb,h,text,excluded,Comment text
+0033681d32b306262a6cb8a9,h,text,excluded,Comment text
+0033f9d745a5a7de77657cf7,h,text,excluded,Non-code ellipses in prose or literal examples
+003466aea94a4fd04deef9aa,h,text,excluded,Comment text
+00347b3c0f241e303cf434ba,h,text,excluded,Comment text
+0034a7162ec81fdcdcfb8879,h,text,excluded,Comment text
+0037f91b0adb7aaaf273a6b8,h,text,excluded,Comment text
+00383ebb0d4acc33ae11ac46,h,text,excluded,Comment text
+00390b6c6db6d42a8c2fff21,h,text,excluded,Comment text
+003980a652e0311b34fc4477,h,text,excluded,Comment text
+003b126b80504b0b0da13ec8,h,text,excluded,Comment text
+003b13b07ecd14bf13416153,h,text,excluded,Comment text
+003b65cb1d5ce5513810375b,h,text,excluded,Comment text
+003bcc64235322a7d0f85ff8,h,text,excluded,Comment text
+003c93fbb4eb66eed3311990,h,text,excluded,Comment text
+003caace6d83d1a0f5158226,h,text,excluded,Comment text
+003cf9c254d6fabcce838ee9,h,text,excluded,Comment text
+003d960c98cda0c448fb10e8,h,text,excluded,Comment text
+003dbbf06d64602242fa911e,h,text,excluded,Comment text
+003dcb3e1e6466b42f30e2c9,h,text,excluded,Comment text
+003de07121cd0b3d66d52d3b,h,text,excluded,Comment text
+003ed3c67b202cdb6b4b5db8,h,text,excluded,Comment text
+00404424f1040bf4a11e07d8,h,text,excluded,Comment text
+0040e18af1903719f7d182b5,h,text,excluded,Comment text
+00412e081e1f1104be4c3fe6,h,text,excluded,Comment text
+00417f6867eb34a94a24e77a,h,text,excluded,Comment text
+004241c89f8b11ba240fa21e,h,text,excluded,Comment text
+00435eaad8e3528b1a9ee861,h,text,excluded,Comment text
+0043c970f171eb867f0fd14c,h,text,excluded,Comment text
+0045308af3bb474d54ea4ae4,h,text,excluded,Comment text
+00453a7188d60402f5275eb2,h,text,excluded,Comment text
+0045e6c72ce8728fd5672afd,h,text,excluded,Non-code ellipses in prose or literal examples
+004600c7ee1e451a26c30757,h,text,excluded,Comment text
+00460afab48c69dc1b31486a,h,text,excluded,Non-code ellipses in prose or literal examples
+0046662fbfce02526434bc6b,h,text,excluded,Comment text
+0047415ebadc60535c433088,h,text,excluded,Non-code ellipses in prose or literal examples
+0047a685f52ede4bd444d500,h,text,excluded,Comments and strings
+0047d2755c9b9805341657dc,h,text,excluded,Comment text
+00480163b428a695266abc32,h,text,excluded,Comment text
+004862eae9204a83abaa648c,h,text,excluded,Comment text
+0048e5757315b5ace9abe87d,h,text,excluded,Comment text
+004916872e5ca16b925c5daf,h,text,excluded,Non-code ellipses in prose or literal examples
+004943d15dc98494bed0f4fb,h,text,excluded,Comment text
+00494c4195646f00057fd2ab,h,text,excluded,Comment text
+004a23c1da0d44d642ebb7c1,h,text,excluded,Non-code ellipses in prose or literal examples
+004a492b9ec5dcc49737d549,h,text,excluded,Non-code ellipses in prose or literal examples
+004b31b44880a28ad7564768,h,text,excluded,Comment text
+004bbe4d142c7d5fd4ed0b97,h,text,excluded,String literal
+004cd7db8c2e9908d7abe1ef,h,text,excluded,Comments and strings
+004d73a36f55cf12652eef4b,h,text,excluded,Comment text
+0050d1af3d17fb9b9dfc4d6a,h,text,excluded,Comment text
+005128d23ff9168af656de27,h,text,excluded,Comment text
+0053897537d682dd9450b250,h,text,excluded,Non-code ellipses in prose or literal examples
+0053bd6b42ec2aac7fc9b27a,h,text,excluded,Comment text
+005443cf2a3f01ee69d0520e,h,text,excluded,Comment text
+00557df85ac8490851097f74,h,text,excluded,Comment text
+005586aa078091ef8ce6c8a8,h,text,excluded,Non-code ellipses in prose or literal examples
+0055afab05af538d2f188924,h,text,excluded,Comment text
+0055e2bee75a77379f8ebafd,h,text,excluded,Non-code ellipses in prose or literal examples
+0055f4735b4072a097f7142a,h,text,excluded,Comment text
+0056079beb9efd7d8ae8d65f,h,text,excluded,Comment text
+0056dad1e5ba95ea5f9e7fe2,h,text,excluded,Comment text
+005701efd8059f41106d9e60,h,text,excluded,Comment text
+00572953c8ba74857a443105,h,text,excluded,Comment text
+00581f0b8a7807e49869480f,h,text,excluded,Comment text
+00591295524b083a8a4ce3a1,h,text,excluded,Comment text
+00592bf8e841275c7aae075c,h,text,excluded,Comment text
+005a15447be7da5da54c98bf,h,text,excluded,String literal
+005a3ae2719b73bf4c7da004,h,text,excluded,Non-code ellipses in prose or literal examples
+005a68244fe933e2767e82f0,h,text,excluded,Comment text
+005b99903e8043634d993b30,h,text,excluded,Comment text
+005dba3809f84fb62d6e948e,h,text,excluded,Comment text
+005e4a2729b6056b96327573,h,text,excluded,Comment text
+005e532bb760ba14af0bc581,h,text,excluded,Comment text
+005e73c97c7c34ea8c428c61,h,text,excluded,Comment text
+005ebab4346e69d86f55f966,h,text,excluded,Comment text
+005ef1cb33ade4b116047cf2,h,text,excluded,Non-code ellipses in prose or literal examples
+00614911b5567c46e9af866b,h,text,excluded,Comment text
+00620d1613d8ea16755d4279,h,text,excluded,Non-code ellipses in prose or literal examples
+0062d368c635e8dbb1af73b8,h,text,excluded,Comment text
+006309937754c6a4fe1283dc,h,text,excluded,Comment text
+006392ccf9cfd23025c8ec22,h,text,excluded,Comment text
+006395d64f2572763bbb7b05,h,text,excluded,Comment text
+0063da772e1d5cfc6cd73249,h,text,excluded,Comment text
+0064d6380a4cd07289d8a28e,h,text,excluded,Non-code ellipses in prose or literal examples
+0064edc8b320cd5d1a1f0949,h,text,excluded,Comment text
+00658adb56a841051eea0d0f,h,text,excluded,Comment text
+0065a80aeb459f7e09be00fe,h,text,excluded,Non-code ellipses in prose or literal examples
+0065accbae6489e56a88391b,h,text,excluded,Comment text
+006763bcff281d63f5053c60,h,text,excluded,Comment text
+0067d7a0c912f510ffc9bf1f,h,text,excluded,Comment text
+006821a5fc211cfe84df60da,h,text,excluded,Comment text
+00683466f62b489e12e4a760,h,text,excluded,Comment text
+00683c132930722190340642,h,text,excluded,Comment text
+00685d2410c993e43b112aef,h,text,excluded,Comment text
+0068a454b54aeeca3da15307,h,text,excluded,Comment text
+006a74a922df556aa0d3176c,h,text,excluded,Comment text
+006a94d2447d3f330b1adf95,h,text,excluded,Comment text
+006b4aef762302a0a1aabe65,h,text,excluded,Comment text
+000440e1d486a69d7bfb0487,bare,direct,excluded,C++ template parameter packs and expansions
+000b1c004619a6d42bab336c,bare,direct,excluded,Documentation or change history
+0015b0f441fae99046af348e,bare,direct,excluded,Autoconf shell script
+00164496144304ba8f795568,bare,direct,excluded,Documentation or change history
+001c41d9598d184035fea595,bare,direct,excluded,Autoconf shell script
+002838c8a2ef1303c64c9e12,bare,direct,excluded,Autoconf shell script
+002900155d6263a995a79acc,bare,direct,excluded,Protocol trace
+002bc1d8d4cbac4598fa3bb1,bare,direct,excluded,Autoconf shell script
+0032cb2aa867e163c92becd2,bare,direct,excluded,"Non-C++ text, script or configuration"
+00355296b8d3fd42d063bc49,bare,direct,excluded,Documentation or change history
+003a0221c649204fbc7ec1cb,bare,direct,excluded,Autoconf shell script
+003c3fb054cd499266397cac,bare,direct,excluded,C++ template parameter packs and expansions
+003e344fa0c921f6fae718ca,bare,direct,excluded,Build or packaging script
+003fc20a3a0a812e64c3fd12,bare,direct,excluded,C++ template parameter packs and expansions
+00438ca7931cff8212f1ad8e,bare,direct,excluded,Autoconf shell script
+0043a803b1c6876274fb72d6,bare,direct,excluded,Test fixture or recorded output
+00463c6c4fcb8ba08609561b,bare,direct,excluded,Autoconf shell script
+0048ce363200f638197bdc99,bare,direct,excluded,Protocol trace
+00509bb6cc1ec821e6cad963,bare,direct,excluded,Autoconf shell script
+0052d0e4f598a245f800242d,bare,direct,excluded,Build or packaging script
+0054a0029e433c95e285a506,bare,direct,excluded,Autoconf shell script
+005780b75188a731a379da34,bare,direct,excluded,Documentation or change history
+005c8d122f5486ad3f10d0f6,bare,direct,excluded,Autoconf shell script
+005cb1b47364a86ba0d00c68,bare,direct,excluded,Autoconf shell script
+0062f39a8c183d5a76dcf8e0,bare,direct,excluded,Documentation or change history
+0066aae57a1ff3b4f3ff35c8,bare,direct,excluded,Autoconf shell script
+006949b1652fc64fdeb596f5,bare,direct,observed,TR1 is_function specializations place C varargs directly after _ArgTypes pack expansions
+006e262a48e6c552163698bb,bare,direct,excluded,C++ template parameter packs and expansions
+006e957713b8db4efc82ace7,bare,direct,excluded,Documentation or change history
+0072b7c9ab3dea7fcb14d4c7,bare,direct,excluded,Non-C++ language documentation or snippet
+007b6f6a5d46d4dd46e7ba5c,bare,direct,excluded,Test fixture or recorded output
+007ce054f5bcebd23a234127,bare,direct,excluded,Autoconf shell script
+007d9f6af62b23bfdbdee700,bare,direct,excluded,Documentation or change history
+007f62f792b2790520c664ea,bare,direct,excluded,Documentation or change history
+008074cbafc4e20b0bdc6319,bare,direct,excluded,C++ template parameter packs and expansions
+0089a93d45208f5de058fc23,bare,direct,excluded,"Non-C++ text, script or configuration"
+0093cfaf11552b0518402e89,bare,direct,excluded,Test fixture or recorded output
+00966fa3b36f1d4714fe4c28,bare,direct,excluded,Documentation or change history
+00aade270a7597ed463e8bcb,bare,direct,excluded,Autoconf shell script
+00ab44031e313cca635981d1,bare,direct,excluded,Autoconf shell script
+00ad7ce0f71a7f6fdb64f91f,bare,direct,excluded,Documentation or change history
+00ae882608a825025cebd24c,bare,direct,excluded,Protocol trace
+00b7135dee25b50f11ac436f,bare,direct,excluded,Autoconf shell script
+00c1a10dc435d09190e6a519,bare,direct,excluded,Documentation or change history
+00c29d7ddad4fa3b1c1afde2,bare,direct,excluded,Autoconf shell script
+00c46f7bb89069b6c1d9e293,bare,direct,excluded,Autoconf shell script
+00c6e17b18f04715c4bad53e,bare,direct,excluded,Documentation or change history
+00cdba606f39fc5f737e93ff,bare,direct,excluded,Autoconf shell script
+00ce6848df7ca3069ea89281,bare,direct,excluded,Documentation or change history
+00d10666e1ba06ce93c60412,bare,direct,excluded,Autoconf shell script
+00d373e33259a2b446f41624,bare,direct,excluded,C++ template parameter packs and expansions
+00d534e887ee61ef57995392,bare,direct,excluded,Autoconf shell script
+00da2be41cc3c5eea819b8fd,bare,direct,excluded,Autoconf shell script
+00dbacb7bb212b0c4a5b37c8,bare,direct,excluded,Documentation or change history
+00e71f5a8e4f2920674fdcf4,bare,direct,excluded,Autoconf shell script
+00f24cc10cbb8159c9c42819,bare,direct,excluded,Build or packaging script
+00f738089ef7b4e7e9fb9975,bare,direct,excluded,Non-C++ language documentation or snippet
+0107d563f5a284b7c34b3439,bare,direct,excluded,Protocol trace
+01096477c483b834bb360f5b,bare,direct,excluded,Documentation or change history
+010cfe9117c1e423291acc9b,bare,direct,excluded,Autoconf shell script
+0111c4ef6520b90afabb9563,bare,direct,excluded,Autoconf shell script
+011531648b7618bb16aaf170,bare,direct,excluded,"Non-C++ text, script or configuration"
+011798a27f0eb17908cd5b31,bare,direct,excluded,Autoconf shell script
+011d47986e9d597dfe9d1333,bare,direct,excluded,"Non-C++ text, script or configuration"
+011d99ef76277100cad8c0ec,bare,direct,excluded,Autoconf shell script
+011e30eb7c04348463eda582,bare,direct,excluded,Documentation or change history
+0125bd0c62af3cce32d9acf4,bare,direct,excluded,Autoconf shell script
+01267acdf1064411547ce5ed,bare,direct,excluded,Autoconf shell script
+012ba11d77bf2b8b21daccbc,bare,direct,excluded,C++ fold expressions and pack expansions
+01310674a0cfd2a2b795c7b4,bare,direct,excluded,Protocol trace
+013283dc1bb096faa82eccd2,bare,direct,excluded,Autoconf shell script
+01419db7f35ee37429cd4b94,bare,direct,excluded,Autoconf shell script
+01447d6b22937115d0ccd944,bare,direct,excluded,"Non-C++ text, script or configuration"
+01463d5361cb2e06312800f9,bare,direct,excluded,Documentation or change history
+014707c184dee4c128c0f4b1,bare,direct,excluded,C++ fold expressions and pack expansions
+01491ba96371920b8a0c9946,bare,direct,excluded,Autoconf shell script
+014b83ea3597fafe68004184,bare,direct,excluded,Build or packaging script
+0151e5eba8b65e6add873bf0,bare,direct,excluded,C++ template parameter packs and expansions
+01576cd5f61b2af67c9ccb8b,bare,direct,excluded,Autoconf shell script
+0162a3f85637c962c1c1fe05,bare,direct,excluded,Autoconf shell script
+0163758464402e5295b615bb,bare,direct,excluded,Autoconf shell script
+0164ed84c39e6e6e6027e2f8,bare,direct,excluded,Protocol trace
+016623328234d1dac4b3194a,bare,direct,excluded,"Non-C++ text, script or configuration"
+0167531bf83487635d09f4be,bare,direct,excluded,Documentation or change history
+016bbc4ce70d15122dc4109f,bare,direct,excluded,"Non-C++ text, script or configuration"
+016c30899180c85792395969,bare,direct,excluded,"Non-C++ text, script or configuration"
+016f0ea718ae9a206865ac80,bare,direct,excluded,Documentation or change history
+0172aa699b2b1d9210bc7344,bare,direct,excluded,Autoconf shell script
+0172d3d1fbbf6ce9b078afc5,bare,direct,excluded,"Non-C++ text, script or configuration"
+017785d13efa6269ab192099,bare,direct,excluded,C++ template parameter packs and expansions
+017d2cc3d253de792a6923ea,bare,direct,excluded,Autoconf shell script
+0187727227f743811e56bffc,bare,direct,excluded,Autoconf shell script
+01897966745ed9da7d6be0f2,bare,direct,excluded,Protocol trace
+019318b1894bc6c03d96507a,bare,direct,excluded,C++ template parameter packs and expansions
+019b8764f2b45a38ffe66089,bare,direct,excluded,Documentation or change history
+01a45342e77b5af4795ec49f,bare,direct,excluded,Test fixture or recorded output
+000013695ceb2d76eafa415e,bare,other_token,excluded,"Non-C++ text, script or configuration"
+000165ec19e996f65fe7875f,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0001e3e0a8f4960f46d531e2,bare,other_token,excluded,Build or packaging script
+00047863b43383ed331112ae,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0005b0efee40964ccd6573e6,bare,other_token,excluded,Build or packaging script
+0005f72f0f7dd75f886de99e,bare,other_token,excluded,Documentation or change history
+0007b8fb1a6df138152614c1,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0008c6c6f649e234fb2a7306,bare,other_token,excluded,Documentation or change history
+000a5b9e439ffd457c97b8ed,bare,other_token,excluded,Protocol trace
+000aa7b38226bf68a8e49df5,bare,other_token,excluded,Autoconf shell script
+000b3687e7c106880404661a,bare,other_token,excluded,Test fixture or recorded output
+000b93cc480872d3fb1f0a81,bare,other_token,excluded,Documentation or change history
+000ca4c4b6a6b4817f0100d6,bare,other_token,excluded,Documentation or change history
+000d226de89a173309071b76,bare,other_token,excluded,Protocol trace
+000f29cfb64a62e7a3f70d49,bare,other_token,excluded,Build or packaging script
+000fa79533bb8ece71d10c4b,bare,other_token,excluded,Test fixture or recorded output
+000ff1bbec2471f019eb65a5,bare,other_token,excluded,Protocol trace
+00115d6e04b68d36763de1d4,bare,other_token,excluded,Build or packaging script
+0011715b63899171adec8e64,bare,other_token,excluded,Build or packaging script
+0011f64352e2d07224d39e02,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0012aeffdd2612588ebd10b9,bare,other_token,excluded,Documentation or change history
+001647d4508f868be6b2fd35,bare,other_token,excluded,Documentation or change history
+001796859f70a42303fc7fd8,bare,other_token,excluded,Build or packaging script
+0017c16800ba7f73949cb523,bare,other_token,excluded,Test fixture or recorded output
+001bdc672250a72f77852593,bare,other_token,excluded,"Non-C++ text, script or configuration"
+001c2bd6036432bb66a6d353,bare,other_token,excluded,"Non-C++ text, script or configuration"
+001cd602cfe8b1289b07853f,bare,other_token,excluded,"Non-C++ text, script or configuration"
+001e8c89db543bb68d8dff55,bare,other_token,excluded,"Non-C++ text, script or configuration"
+001e975863ade987580f3564,bare,other_token,excluded,Non-C++ language documentation or snippet
+001f775615a00d075116e139,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0020dc2da2ba6bc633f3598e,bare,other_token,excluded,Protocol trace
+002134c55098ad8b28730182,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0021cf001321ac07d10987f8,bare,other_token,excluded,"Non-C++ text, script or configuration"
+002342e8f16b2fa8aa084384,bare,other_token,excluded,Documentation or change history
+0023cc5ef2d3b5ff760d3450,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0024398721efbc81abe95b05,bare,other_token,excluded,"Non-C++ text, script or configuration"
+00248e0d220cc17c6cf8d87d,bare,other_token,excluded,"Non-C++ text, script or configuration"
+00251e3fcce62301e4f008ca,bare,other_token,excluded,"Non-C++ text, script or configuration"
+002629ca3ec52fd5830a3fae,bare,other_token,excluded,Documentation or change history
+00267e85279e35396d95be0b,bare,other_token,excluded,"Non-C++ text, script or configuration"
+00285e15567c2735a89ee652,bare,other_token,excluded,Documentation or change history
+0028ca42bc997fb7f0f5880d,bare,other_token,excluded,"Non-C++ text, script or configuration"
+002ab5eedb5641dfce618f23,bare,other_token,excluded,Build or packaging script
+002b1b1f121c6b0f0ce5002b,bare,other_token,excluded,"Non-C++ text, script or configuration"
+002b2b68219eeaee85730a85,bare,other_token,excluded,Documentation or change history
+002caba579e861fe3521692f,bare,other_token,excluded,Build or packaging script
+002e23384efc2edcda0d2449,bare,other_token,excluded,Documentation or change history
+002f21e45df8bc72197397f0,bare,other_token,excluded,"Non-C++ text, script or configuration"
+002f458d2af20909ffd8463e,bare,other_token,excluded,"Non-C++ text, script or configuration"
+00300be95271c2c4ea152038,bare,other_token,excluded,Documentation or change history
+003026a3a8fbcd7606057709,bare,other_token,excluded,Protocol trace
+0031496e41dbb12fd969baee,bare,other_token,excluded,"Non-C++ text, script or configuration"
+003284f7c564f4103781dfa3,bare,other_token,excluded,Documentation or change history
+0032a352331ccb89710c2d8d,bare,other_token,excluded,Documentation or change history
+0034559aec9aca5f4471fc2a,bare,other_token,excluded,Build or packaging script
+0034b408e5b5c59f71007dc8,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0034b7f14ff69ef7a9c47579,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0035e81deb511ef781183f5b,bare,other_token,excluded,Documentation or change history
+0036863caf76cc95af2c9bc3,bare,other_token,excluded,Documentation or change history
+0036a4a3f55a0224d0025419,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0038652b98139c71b774ab89,bare,other_token,excluded,C varargs preceded by comma
+003902a151fabd44c01b2e38,bare,other_token,excluded,"Non-C++ text, script or configuration"
+003b1e404a9b81d4fc32e0fb,bare,other_token,excluded,"Non-C++ text, script or configuration"
+003c462a9b567a4e7d6ab0d2,bare,other_token,excluded,"Non-C++ text, script or configuration"
+003c85b7132b1959fe171246,bare,other_token,excluded,Documentation or change history
+003c8db54aea59a5fe66fa3b,bare,other_token,excluded,"Non-C++ text, script or configuration"
+003cb3ec0a3aa543d6413241,bare,other_token,excluded,Build or packaging script
+003d6c46af429fbb5eeb9999,bare,other_token,excluded,"Non-C++ text, script or configuration"
+003d8dbaadc8eaf88957ffa6,bare,other_token,excluded,Documentation or change history
+0040659a0f27cb7fb2810fa3,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0041c9cc3e4a32d7c37dab72,bare,other_token,excluded,Build or packaging script
+0041f1f185afd220ec886a41,bare,other_token,excluded,"Non-C++ text, script or configuration"
+004aa23e67df421cf1938a33,bare,other_token,excluded,"Non-C++ text, script or configuration"
+004ac962a640e48577aad4cb,bare,other_token,excluded,"Non-C++ text, script or configuration"
+004b84ff57878118838fdb46,bare,other_token,excluded,"Non-C++ text, script or configuration"
+004bce54f55b89e1afc6d712,bare,other_token,excluded,"Non-C++ text, script or configuration"
+004e77fdb79945db239fb206,bare,other_token,excluded,"Non-C++ text, script or configuration"
+004f294bb580a3840f61f8b5,bare,other_token,excluded,"Non-C++ text, script or configuration"
+004f3357276eefd1069ccacf,bare,other_token,excluded,"Non-C++ text, script or configuration"
+00507d640abf06e3b2979eb2,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0050c2628d05260ad8c3fa65,bare,other_token,excluded,"Non-C++ text, script or configuration"
+005143b7169f9777057c9773,bare,other_token,excluded,Documentation or change history
+00519146ccf2e55c3a8a6559,bare,other_token,excluded,"Non-C++ text, script or configuration"
+00527a5eff384eb3c1633ec1,bare,other_token,excluded,Documentation or change history
+0053234aa89f3a2bc4fdaeac,bare,other_token,excluded,Documentation or change history
+0053234aa8e11304ce8a1164,bare,other_token,excluded,"Non-C++ text, script or configuration"
+005399c769c831255ff796b5,bare,other_token,excluded,"Non-C++ text, script or configuration"
+00543635fdd70a8d0a053677,bare,other_token,excluded,Documentation or change history
+00550b364e3792849dd4387d,bare,other_token,excluded,Test fixture or recorded output
+0056c1fcf1dfafc44c3bd09c,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0056e00ae3d8b7fd77d6fec4,bare,other_token,excluded,"Non-C++ text, script or configuration"
+0058dd2ac52a24391a4857c4,bare,other_token,excluded,Protocol trace
+005c8d0163c3febec09b744c,bare,other_token,excluded,"Non-C++ text, script or configuration"
+005cacd483b3e33d06d18bb9,bare,other_token,excluded,"Non-C++ text, script or configuration"
+005d46abfba94066b7cc1a4a,bare,other_token,excluded,Test fixture or recorded output
+005e01b42288d3777d187e30,bare,other_token,excluded,Build or packaging script
+000846f8c164e26b679d1395,bare,text,excluded,"Non-C++ text, script or configuration"
+0009022796d514e9202d6806,bare,text,excluded,"Non-C++ text, script or configuration"
+0009a12148b70f59e7fb1cde,bare,text,excluded,"Non-C++ text, script or configuration"
+000be14a9e5befa16ca64ecb,bare,text,excluded,Build or packaging script
+0012f9f3836a6ee6932d8695,bare,text,excluded,"Non-C++ text, script or configuration"
+0015897fe6ed2328c3e9db41,bare,text,excluded,"Non-C++ text, script or configuration"
+00194b49e4297741f6de499c,bare,text,excluded,Documentation or change history
+001b1f9cca8f9ea7b3724f36,bare,text,excluded,"Non-C++ text, script or configuration"
+001faed0872a5c3c43061092,bare,text,excluded,"Non-C++ text, script or configuration"
+0020cd583a2878063a5c6e52,bare,text,excluded,Build or packaging script
+00229445c1e8ddb6950aaf4b,bare,text,excluded,"Non-C++ text, script or configuration"
+002361be93f551a6c6d70a2a,bare,text,excluded,"Non-C++ text, script or configuration"
+0025ee0bcd70b7d2293f3076,bare,text,excluded,Build or packaging script
+0026a17c0f33dc980601e71e,bare,text,excluded,"Non-C++ text, script or configuration"
+002cf3fe2a819ad906faf3c6,bare,text,excluded,Build or packaging script
+0030ed3559b0afe2258682b1,bare,text,excluded,Build or packaging script
+0032120a25f1e3f5b3dc1f01,bare,text,excluded,Build or packaging script
+0033b6824492849e5ceab9be,bare,text,excluded,"Non-C++ text, script or configuration"
+0033ed78bff1d68ac385a3b7,bare,text,excluded,"Non-C++ text, script or configuration"
+003b61a869020282f9dc08c1,bare,text,excluded,"Non-C++ text, script or configuration"
+0041323ea33a927d2e501f50,bare,text,excluded,Build or packaging script
+004258980702e7c41f9f31a7,bare,text,excluded,Build or packaging script
+00465f1c5ffa7b1235508e5f,bare,text,excluded,"Non-C++ text, script or configuration"
+00468b22a86df6ec4f43d503,bare,text,excluded,Documentation or change history
+0049dd440f9b162f3586c891,bare,text,excluded,"Non-C++ text, script or configuration"
+004bdb87382d5c7ad228f2a6,bare,text,excluded,"Non-C++ text, script or configuration"
+0053c8e1812d55916da5f25c,bare,text,excluded,"Non-C++ text, script or configuration"
+00564bc57d676b54569532b9,bare,text,excluded,"Non-C++ text, script or configuration"
+0057a1b750b73a640a80bf3b,bare,text,excluded,Documentation or change history
+0059701fc1c6b46beae214ee,bare,text,excluded,Build or packaging script
+005acc87e430abfceb6a49da,bare,text,excluded,"Non-C++ text, script or configuration"
+005f4e078138aff5f0e0862d,bare,text,excluded,Autoconf shell script
+005fe2f92abbef0a7471b655,bare,text,excluded,Build or packaging script
+00663d7d430070b1b10965f4,bare,text,excluded,Build or packaging script
+006aa3e5b84422bbbd23d0f5,bare,text,excluded,Build or packaging script
+006b23b80cfa79b014987b04,bare,text,excluded,Build or packaging script
+006e92ea9a4e43d0368a7f5c,bare,text,excluded,"Non-C++ text, script or configuration"
+006fc0d1c60a51251a350cbc,bare,text,excluded,Build or packaging script
+0070a950cc30caa62fbbabd4,bare,text,excluded,Build or packaging script
+00714cabc0d9197631cb46f3,bare,text,excluded,Build or packaging script
+0076a0e407987520b4f55eb3,bare,text,excluded,"Non-C++ text, script or configuration"
+0079dae0e09c0f86f4614692,bare,text,excluded,Header comment text
+007de492bda13ffe359b9214,bare,text,excluded,Documentation or change history
+007f2c857a83a0a7b951df1f,bare,text,excluded,"Non-C++ text, script or configuration"
+007fc0e4e837d587e5d5c4ea,bare,text,excluded,Documentation or change history
+00829697ffe1cca4a803ea72,bare,text,excluded,Build or packaging script
+008488c61b6607578fd2684c,bare,text,excluded,Header comment text
+0088700d35f2bae0bd42245c,bare,text,excluded,"Non-C++ text, script or configuration"
+00890916f911deceaa0bc200,bare,text,excluded,Header comment text
+00893a875cafeeec7028f8b5,bare,text,excluded,Documentation or change history
+008c30eeeb0c55a7d416870f,bare,text,excluded,Build or packaging script
+008ef8c747721069ae7251b4,bare,text,excluded,"Non-C++ text, script or configuration"
+0090167ed86db14c26534829,bare,text,excluded,Header comment text
+0091ae98b71938b368a34df1,bare,text,excluded,Documentation or change history
+0092f8fef64bba70f470c514,bare,text,excluded,"Non-C++ text, script or configuration"
+009743dcc4cbac09461075ba,bare,text,excluded,Documentation or change history
+009b8b63752f1f4bbb012ca3,bare,text,excluded,Autoconf shell script
+009ca93b8f180f5004df3726,bare,text,excluded,Build or packaging script
+00a5ec92e95d4dd2951d6232,bare,text,excluded,Build or packaging script
+00aa37c8b3f60d51923a82e8,bare,text,excluded,Build or packaging script
+00b5a4b68efe69ce8c60f1fe,bare,text,excluded,Build or packaging script
+00b69a10a203127e6f54049f,bare,text,excluded,"Non-C++ text, script or configuration"
+00c07aa650cb916f8f4765be,bare,text,excluded,"Non-C++ text, script or configuration"
+00c3aae9bdae226c4eb3e5ba,bare,text,excluded,"Non-C++ text, script or configuration"
+00c3b313dde22c04c080355c,bare,text,excluded,Build or packaging script
+00c4da09989fd3024c8da3b2,bare,text,excluded,"Non-C++ text, script or configuration"
+00c658eac1938a41159e294d,bare,text,excluded,"Non-C++ text, script or configuration"
+00c71e991ab919f01fe6cadb,bare,text,excluded,Build or packaging script
+00c96ff2970c99000b20ce3d,bare,text,excluded,Build or packaging script
+00cb29d526b57faf73b662b4,bare,text,excluded,Build or packaging script
+00ce90660536f69f237386b4,bare,text,excluded,Build or packaging script
+00d12ed971efe5a76b801d42,bare,text,excluded,"Non-C++ text, script or configuration"
+00d222ee5dbd47bdf05578c1,bare,text,excluded,Header comment text
+00d2bed25ca1188cc30a9151,bare,text,excluded,"Non-C++ text, script or configuration"
+00d44b2c721ba7dab0a08022,bare,text,excluded,"Non-C++ text, script or configuration"
+00d4fc5294f67fa41cd1eaf8,bare,text,excluded,Build or packaging script
+00d6af51fe40796252bbdcc1,bare,text,excluded,Documentation or change history
+00d7555aa59cabb0b9f722ce,bare,text,excluded,"Non-C++ text, script or configuration"
+00e0548849fd05b98d3e34e1,bare,text,excluded,Build or packaging script
+00e0f94fdb779b7b5b71e1e1,bare,text,excluded,Build or packaging script
+00e47ef879f9bf2d99651b7a,bare,text,excluded,Build or packaging script
+00f1a57dc1742d8602a6e82e,bare,text,excluded,Build or packaging script
+00f299c39a9133959c972fa0,bare,text,excluded,"Non-C++ text, script or configuration"
+00f8c3a43f027a3ab2aa1686,bare,text,excluded,Build or packaging script
+00f97b910481217cc03002e0,bare,text,excluded,"Non-C++ text, script or configuration"

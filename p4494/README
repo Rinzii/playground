@@ -1,0 +1,13 @@
+P4494R0 on Debian sid, 2026-12-13
+
+uv run p4494 all     Scan sid, audit, build, test and check repairs
+uv run p4494 study   Repeat the study after scan and audit
+uv run p4494         Print local JSON
+
+Use LLVM 23 development headers, libclang-cpp and llvm-config or LLVM_CONFIG.
+Set P4494_CLANG to the patched fork's clang++. Use bwrap on Linux.
+The scan transfers 155 GB. Audits and builds fetch additional sources.
+Builds run package code in isolated temporary directories.
+
+File rates measure spellings. Project rates use sampled representatives.
+.h and extensionless files are separate. Results live in out/p4494.
