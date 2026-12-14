@@ -6,10 +6,10 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from . import audit, census, diagnostics, direct, observe, study, targets, units
+from . import audit, census, diagnostics, direct, includes, observe, study, targets, units
 
 
-def validate(check, count):
+def validate(check, count, *, local=False):
     if len(check["sites"]) != count:
         raise ValueError("Incomplete candidate file")
 
@@ -33,6 +33,15 @@ def validate(check, count):
         if diagnostics.verdict(check, site)[0] == "unresolved":
             pending.add(str(line))
 
+    if local:
+        return
+
+    if "local" in check:
+        headers = check["local"]
+        validate(headers, count, local=True)
+        if any(a[:3] != b[:3] for a, b in zip(headers["sites"], check["sites"])):
+            raise ValueError("Mismatched package-header positions")
+
     if check["isolated_lines"].keys() != pending:
         raise ValueError("Missing isolated line checks")
 
@@ -42,69 +51,111 @@ def validate(check, count):
 
 
 def examine(job, wanted, command, plugin, directory):
-    path = directory / (units.key(job) + ".json")
-    if path.exists():
+    checkpoint = directory / (units.key(job) + ".json")
+    if checkpoint.exists():
         return
 
     checks = {}
+    gaps = collections.Counter()
+    with tempfile.TemporaryDirectory() as staging:
+        headers = Path(staging) / "src"
+        headers.mkdir()
+        index = None
+        locations = {}
 
-    for _, digest, body, positions in direct.files(job, wanted):
-        check = diagnostics.inspect(command, plugin, body, positions)
-        validate(check, len(positions))
-        checks[digest] = check
+        for path, digest, body, positions in direct.files(job, wanted, headers, gaps, locations):
+            if index is None:
+                index = includes.index(headers)
 
-    units.save(path, checks)
+            local = includes.command(command, headers, index, locations.get(path, path), body)
+            check = diagnostics.inspect(command, plugin, body, positions, local)
+            validate(check, len(positions))
+            checks[path] = {**check, "sha256": digest}
+
+    units.save(checkpoint, {"files": checks, "header_gaps": gaps})
 
 
 def collect(jobs, directory):
     checks = {}
+    gaps = collections.Counter()
 
     for job, wanted in jobs:
         path = directory / (units.key(job) + ".json")
-        entries = units.load(path)
-        expected = dict(wanted.values())
-        if entries.keys() != expected.keys() or checks.keys() & entries.keys():
-            raise ValueError(f"Changed or duplicated contents in {path}")
+        checkpoint = units.load(path)
+        gaps.update(checkpoint["header_gaps"])
+        entries = checkpoint["files"]
+        if entries.keys() != wanted.keys():
+            raise ValueError(f"Changed candidate paths in {path}")
 
-        for digest, check in entries.items():
-            validate(check, expected[digest])
+        for name, check in entries.items():
+            identity = (*job[:2], name)
+            digest, count = wanted[name]
+            if identity in checks or check["sha256"] != digest:
+                raise ValueError(f"Changed or duplicated candidate in {path}")
 
-        checks.update(entries)
+            validate(check, count)
+            checks[identity] = check
 
-    return checks
+    return checks, gaps
 
 
-def summarize(manifest, checks, directory, spec):
+def resolve(check, index):
+    original = diagnostics.verdict(check, check["sites"][index])
+    if "local" not in check:
+        return original, "system", check
+
+    local = check["local"]
+    contextual = diagnostics.verdict(local, local["sites"][index])
+    if original[0] != "unresolved":
+        if contextual[0] not in (original[0], "unresolved"):
+            return ("unresolved", "context_disagreement"), "system", check
+
+        return original, "system", check
+
+    if contextual[0] != "unresolved" or contextual[1] in ("unchanged_other_diagnostics", "matching_ast_with_errors"):
+        return contextual, "package", local
+
+    return original, "system", check
+
+
+def summarize(manifest, checks, directory, spec, gaps):
     coverage = manifest["coverage"]
-    if len(checks) != coverage["distinct_files"] or sum(len(c["sites"]) for c in checks.values()) != coverage["distinct_sites"]:
-        raise ValueError("Incomplete distinct-site coverage")
+    if len(checks) != len(manifest["files"]):
+        raise ValueError("Incomplete file coverage")
 
     totals = collections.Counter(confirmed=0, excluded=0, unresolved=0)
     reasons = collections.Counter()
-    distinct = totals.copy()
+    distinct = collections.defaultdict(set)
+    system = totals.copy()
+    local = totals.copy()
     isolated = collections.Counter()
     scopes = collections.defaultdict(collections.Counter)
     packages = set()
     files = 0
 
-    for check in checks.values():
-        distinct.update(diagnostics.verdict(check, site)[0] for site in check["sites"])
-
     ledger = directory / "sites.jsonl"
     with tempfile.NamedTemporaryFile(dir=directory, delete_on_close=False) as stream:
         for package, version, path, digest, _ in manifest["files"]:
-            check = checks[digest]
+            check = checks[package, version, path]
             scope = census.scope(path)
             probes = {(int(line), site[2]): diagnostics.verdict(probe, site)
                       for line, probe in check["isolated_lines"].items() for site in probe["sites"]}
             found = False
 
-            for site in check["sites"]:
-                offset, line, column, warning, error, kind, proposed = site
-                status, reason = diagnostics.verdict(check, site)
+            for index, site in enumerate(check["sites"]):
+                (status, reason), context, selected = resolve(check, index)
+                offset, line, column, warning, error, kind, proposed = selected["sites"][index]
+                original = diagnostics.verdict(check, site)
+                system[original[0]] += 1
+                distinct[digest, offset].add(status)
                 totals[status] += 1
                 reasons[reason] += 1
                 scopes[scope][status] += 1
+
+                contextual = None
+                if "local" in check:
+                    contextual = diagnostics.verdict(check["local"], check["local"]["sites"][index])
+                    local[contextual[0]] += 1
 
                 if status == "confirmed":
                     found = True
@@ -115,14 +166,18 @@ def summarize(manifest, checks, directory, spec):
 
                 row = {"package": package, "version": version, "path": path, "sha256": digest,
                        "offset": offset, "line": line, "column": column, "status": status, "reason": reason,
-                       "baseline": check["baseline"], "proposed": check["proposed"], "repair": check["repair"],
+                       "context": context, "system": original, "package_headers": contextual,
+                       "baseline": selected["baseline"], "proposed": selected["proposed"], "repair": selected["repair"],
                        "warning": warning, "error": error, "baseline_ast": kind, "proposed_ast": proposed,
-                       "isolated_line": probe}
+                       "isolated_line": probe, "other_diagnostics": selected["other_diagnostics"]}
                 stream.write(targets.encode(row) + b"\n")
 
             if found:
                 packages.add(package)
                 files += 1
+
+        if len(distinct) != coverage["distinct_sites"]:
+            raise ValueError("Incomplete distinct-site coverage")
 
         if any(scopes[key].total() != values["sites"] for key, values in coverage["scopes"].items()):
             raise ValueError("Incomplete path-weighted coverage")
@@ -135,16 +190,19 @@ def summarize(manifest, checks, directory, spec):
         else:
             os.link(stream.name, ledger)
 
+    verdicts = collections.Counter(next(iter(v)) if len(v) == 1 else "mixed" for v in distinct.values())
+
     return {
         "paper": "P4494R0", "snapshot": manifest["snapshot"], "experiment": spec, "coverage": coverage,
         "unit": "raw direct ellipsis by source package, version, path and byte offset",
-        "context": "standalone C++ with compiler and system includes, one pass per unique file digest in both modes",
+        "context": "each source path in both modes with system includes, retry with inferred package includes",
+        "system_only": system, "package_header_rechecks": local, "header_gaps": gaps,
         "confirmed": "accepted C++26, warning and proposed error at the same site, file accepted in both modes after comma insertions",
         "excluded": "matching evidence of another construct in both modes with an accepted C++26 file",
         "scope_limits": ["unseen macro expansions", "inactive branches", "generated code", "package build configurations"],
         "positions": "zero-based byte offset, one-based physical line and byte column",
         "sites_sha256": checksum, "occurrences": totals.total(), "verdicts": totals, "reasons": reasons,
-        "distinct_site_verdicts": distinct, "scopes": scopes, "confirmed_files": files, "confirmed_packages": len(packages),
+        "distinct_site_verdicts": verdicts, "scopes": scopes, "confirmed_files": files, "confirmed_packages": len(packages),
         "isolated_line_checks_on_unresolved": isolated, "isolated_checks_included_in_confirmed": False,
         "all_candidates_resolved": not totals["unresolved"],
         "source_gaps": coverage["gap_versions"],
@@ -167,7 +225,7 @@ def run(compiler, shard=None, merge=False):
                     targets=manifest["files_sha256"], modes=list(units.MODES),
                     driver=study.digest(Path(__file__)),
                     sources={module.__name__: study.digest(Path(module.__file__))
-                             for module in (direct, diagnostics, targets)})
+                             for module in (direct, diagnostics, includes, targets)})
         directory = targets.BASE / units.key(spec)
         directory.mkdir(exist_ok=True)
         diagnostics.preflight(command, plugin)
@@ -186,12 +244,12 @@ def run(compiler, shard=None, merge=False):
     if study.digest(Path(driver)) != spec["compiler_sha256"] or study.digest(plugin) != spec["classifier"]:
         raise ValueError("Changed Clang or classifier")
 
-    checks = collect(jobs, directory)
+    checks, gaps = collect(jobs, directory)
     if shard is not None:
         return {"shard": shard, "directory": directory.name, "files": len(checks),
                 "sites": sum(len(c["sites"]) for c in checks.values())}
 
-    summary = summarize(manifest, checks, directory, spec)
+    summary = summarize(manifest, checks, directory, spec, gaps)
     audit.save(directory / "summary.json", json.dumps(summary, indent=2, sort_keys=True).encode())
 
     return summary

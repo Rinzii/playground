@@ -1,3 +1,4 @@
+import hashlib
 import itertools
 import json
 import resource
@@ -56,10 +57,10 @@ def parse(command, mode, body, plugin=None):
             proc = subprocess.run([*args, "-"], input=body, env=env, preexec_fn=limits,
                                   stdout=subprocess.DEVNULL, stderr=stderr, timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
-            return "timeout", {}, {}
+            return "timeout", {}, {}, None
 
         if proc.returncode not in (0, 1):
-            return "compiler_failure", {}, {}
+            return "compiler_failure", {}, {}, None
 
         packs = {}
 
@@ -75,20 +76,24 @@ def parse(command, mode, body, plugin=None):
         stderr.seek(0)
         messages = {}
         status = "failed" if proc.returncode else "accepted"
+        unrelated = hashlib.sha256()
 
         for line in stderr:
             if match := diagnostic(line):
                 location, kind = match
                 messages[location] = kind
-            elif proc.returncode and b"fatal error:" in line and b"file not found" in line:
+                continue
+
+            unrelated.update(line)
+            if proc.returncode and b"fatal error:" in line and b"file not found" in line:
                 status = "missing_include"
 
-    return status, messages, packs
+    return status, messages, packs, unrelated.hexdigest()
 
 
 def classify(command, plugin, body, positions):
-    old, warnings, packs = parse(command, units.MODES[0], body, plugin)
-    new, errors, proposed_packs = parse(command, units.MODES[1], body, plugin)
+    old, warnings, packs, before = parse(command, units.MODES[0], body, plugin)
+    new, errors, proposed_packs, after = parse(command, units.MODES[1], body, plugin)
     records = []
     edits = []
 
@@ -105,6 +110,7 @@ def classify(command, plugin, body, positions):
         records.append([offset, line, column, warning, error, kind, proposed])
 
     repair = []
+    logs = [before, after]
 
     if edits and old in ("accepted", "failed", "missing_include") and new in ("failed", "missing_include"):
         fixed = bytearray(body)
@@ -113,10 +119,12 @@ def classify(command, plugin, body, positions):
             fixed[offset:offset] = b", "
 
         for mode in units.MODES:
-            status, messages, _ = parse(command, mode, fixed)
+            status, messages, _, digest = parse(command, mode, fixed, plugin)
             repair.append(status if not messages else "diagnostic")
+            logs.append(digest)
 
-    return {"baseline": old, "proposed": new, "repair": repair, "sites": records}
+    return {"baseline": old, "proposed": new, "repair": repair, "sites": records,
+            "other_diagnostics": logs if repair else []}
 
 
 def verdict(check, site):
@@ -128,6 +136,10 @@ def verdict(check, site):
 
     if old != "accepted" or new in ("timeout", "compiler_failure"):
         if warning and error:
+            if (old == new and check["repair"] == [old, old]
+                    and len(set(check["other_diagnostics"])) == 1):
+                return "unresolved", "unchanged_other_diagnostics"
+
             return "unresolved", "diagnostics_with_errors"
 
         if kind and kind == proposed:
@@ -150,8 +162,11 @@ def verdict(check, site):
     return "unresolved", "no_site_evidence"
 
 
-def inspect(command, plugin, body, positions):
+def inspect(command, plugin, body, positions, local):
     check = classify(command, plugin, body, positions)
+    if local != command and any(verdict(check, site)[0] == "unresolved" for site in check["sites"]):
+        check["local"] = classify(local, plugin, body, positions)
+
     probes = {}
 
     for line, group in itertools.groupby(check["sites"], key=lambda site: site[1]):

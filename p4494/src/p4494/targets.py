@@ -7,13 +7,13 @@ from . import audit, census, direct, study
 
 
 BASE = study.ROOT / "confirm"
-PATH = BASE / "targets.json"
+PATH = BASE / "paths.json"
 FILES_SHA256 = "d0957d22717e18351189050888484cfa84a9051c5a2eae83a4e294051847a6b7"
 COVERAGE = {
     "versions": 44231, "hit_versions": 6599, "gap_versions": 105, "issues": 86, "errors": 27,
     "scopes": {"cpp": {"files": 32212, "sites": 120278}, "h": {"files": 28634, "sites": 134566},
                "bare": {"files": 14188, "sites": 46328}},
-    "distinct_files": 36940, "distinct_sites": 146537, "selected_versions": 6352, "archive_bytes": 73058699042,
+    "distinct_files": 36940, "distinct_sites": 146537, "selected_versions": 6599, "archive_bytes": 77852570532,
 }
 
 
@@ -59,7 +59,7 @@ def create():
             files.append([job[0], job[1], path, digest, count])
 
     unique = representatives(files)
-    selected = {(row[0], row[1]) for row in unique}
+    selected = {(row[0], row[1]) for row in files}
     coverage = {
         "versions": len(work), "hit_versions": hits, "gap_versions": gaps, "issues": issues, "errors": errors,
         "scopes": scopes, "distinct_files": len(unique), "distinct_sites": sum(row[-1] for row in unique),
@@ -87,16 +87,19 @@ def jobs(manifest, shard=None):
         raise ValueError("Expected a zero-based shard index and positive shard count")
 
     wanted = collections.defaultdict(dict)
-    for package, version, path, digest, sites in representatives(manifest["files"]):
+    for package, version, path, digest, sites in manifest["files"]:
         wanted[package, version][path] = digest, sites
 
     by_version = {job[:2]: job for job in census.schedule()}
+    total_files = len(manifest["files"])
+    total_sites = sum(scope["sites"] for scope in COVERAGE["scopes"].values())
     weights = {}
+
     for key, files in wanted.items():
         size = sum(f[2] for f in by_version[key][2])
         sites = sum(n for _, n in files.values())
-        weights[key] = (size + COVERAGE["archive_bytes"] * len(files) // COVERAGE["distinct_files"]
-                        + COVERAGE["archive_bytes"] * sites // COVERAGE["distinct_sites"])
+        weights[key] = (size + COVERAGE["archive_bytes"] * len(files) // total_files
+                        + COVERAGE["archive_bytes"] * sites // total_sites)
 
     loads = [(0, worker) for worker in range(count)]
     selected = []
