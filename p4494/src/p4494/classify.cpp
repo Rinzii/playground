@@ -2,6 +2,7 @@
 #include <clang/AST/DynamicRecursiveASTVisitor.h>
 #include <clang/AST/ExprCXX.h>
 #include <clang/AST/TypeLoc.h>
+#include <clang/Basic/DiagnosticLex.h>
 #include <clang/Frontend/CompilerInstance.h>
 #include <clang/Frontend/FrontendPluginRegistry.h>
 #include <clang/Lex/Preprocessor.h>
@@ -64,32 +65,54 @@ public:
     Classifier(CompilerInstance &compiler, const char *output) :
         compiler(compiler), sources(compiler.getSourceManager()), lang(compiler.getLangOpts()), output(output)
     {
+        compiler.getDiagnostics().setSeverity(diag::err_pp_file_not_found, diag::Severity::Error, {});
         compiler.getPreprocessor().addPPCallbacks(std::make_unique<Macros>(*this));
     }
 
-    bool TraverseDecl(Decl *decl) override { return (decl && decl->isInvalidDecl()) || DynamicRecursiveASTVisitor::TraverseDecl(decl); }
+    bool TraverseDecl(Decl *decl) override
+    {
+        if (!decl || decl->isInvalidDecl())
+            return true;
+
+        if (auto *value = dyn_cast<ValueDecl>(decl))
+            if (value->getType().isNull() || value->getType()->containsErrors())
+                return true;
+
+        return DynamicRecursiveASTVisitor::TraverseDecl(decl);
+    }
+
+    bool TraverseTypeLoc(TypeLoc loc, bool qualifier = true) override
+    {
+        return !loc || loc.getType()->containsErrors() || DynamicRecursiveASTVisitor::TraverseTypeLoc(loc, qualifier);
+    }
 
     bool dataTraverseStmtPre(Stmt *stmt) override
     {
         auto *expr = dyn_cast<Expr>(stmt);
-        return !expr || !expr->containsErrors();
+        return !expr || (!isa<RecoveryExpr>(expr) && !expr->containsErrors() && !expr->getType().isNull() && !expr->getType()->containsErrors());
     }
 
-    bool VisitPackExpansionExpr(PackExpansionExpr *expr) override { return record(expr->getEllipsisLoc(), "expression_pack_expansion"); }
+    bool VisitPackExpansionExpr(PackExpansionExpr *expr) override
+    {
+        return !expr->getPattern()->containsUnexpandedParameterPack() || record(expr->getEllipsisLoc(), "expression_pack_expansion");
+    }
 
     bool VisitPackExpansionTypeLoc(PackExpansionTypeLoc loc) override
     {
-        return loc.getType()->containsErrors() || record(loc.getEllipsisLoc(), "type_pack_expansion");
+        return !loc.getTypePtr()->getPattern()->containsUnexpandedParameterPack() || record(loc.getEllipsisLoc(), "type_pack_expansion");
     }
 
     bool VisitCXXFoldExpr(CXXFoldExpr *expr) override { return record(expr->getEllipsisLoc(), "fold_expression"); }
 
     bool VisitPackIndexingExpr(PackIndexingExpr *expr) override { return record(expr->getEllipsisLoc(), "pack_index"); }
 
-    bool VisitPackIndexingTypeLoc(PackIndexingTypeLoc loc) override { return loc.getType()->containsErrors() || record(loc.getEllipsisLoc(), "pack_index"); }
+    bool VisitPackIndexingTypeLoc(PackIndexingTypeLoc loc) override { return record(loc.getEllipsisLoc(), "pack_index"); }
 
     bool TraverseTemplateArgumentLoc(const TemplateArgumentLoc &arg) override
     {
+        if (arg.getArgument().isNull() || (arg.getArgument().getDependence() & TemplateArgumentDependence::Error))
+            return true;
+
         record(arg.getTemplateEllipsisLoc(), "template_pack_expansion");
         return DynamicRecursiveASTVisitor::TraverseTemplateArgumentLoc(arg);
     }

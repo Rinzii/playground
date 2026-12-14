@@ -100,6 +100,20 @@ jobs:
             p4494/out/p4494/*Sources.xz
           retention-days: 1
           if-no-files-found: error
+      - if: inputs.confirm && inputs.reanalyze == ''
+        name: Verify development package and header indexes
+        run: python -c 'from p4494 import headers; headers.indices()'
+      - if: inputs.confirm && inputs.reanalyze == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: header-indexes
+          path: |
+            p4494/out/p4494/Packages.xz
+            p4494/out/p4494/Contents-amd64.gz
+            p4494/out/p4494/Contents-all.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
 
   scan:
     if: inputs.reanalyze == ''
@@ -360,6 +374,10 @@ jobs:
         with:
           name: targets
           path: p4494/out/p4494/confirm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: header-indexes
+          path: p4494/out/p4494
       - name: Check every assigned site
         env:
           SHARD: ${{ matrix.shard }}
@@ -399,8 +417,9 @@ jobs:
           P4494_CLASSIFIER: ${{ github.workspace }}/p4494/out/classify.so
         run: |
           export LD_LIBRARY_PATH="$PWD/out/lexer${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-          for part in parts/sites-*.tar; do tar -xf "$part" -C out/p4494/confirm; done
-          python -m p4494 confirm --merge
+          parts=(parts/sites-*.tar)
+          for part in "${parts[@]}"; do tar -xf "$part" -C out/p4494/confirm; done
+          P4494_SHARDS="${#parts[@]}" python -m p4494 confirm --merge
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: p4494-confirm

@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import direct, units
+from . import direct, macro, units
 
 
 TIMEOUT = 15
@@ -57,10 +57,10 @@ def parse(command, mode, body, plugin=None):
             proc = subprocess.run([*args, "-"], input=body, env=env, preexec_fn=limits,
                                   stdout=subprocess.DEVNULL, stderr=stderr, timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
-            return "timeout", {}, {}, None
+            return "timeout", {}, {}, None, set(), []
 
         if proc.returncode not in (0, 1):
-            return "compiler_failure", {}, {}, None
+            return "compiler_failure", {}, {}, None, set(), []
 
         packs = {}
 
@@ -75,6 +75,8 @@ def parse(command, mode, body, plugin=None):
 
         stderr.seek(0)
         messages = {}
+        errors = set()
+        missing = {}
         status = "failed" if proc.returncode else "accepted"
         unrelated = hashlib.sha256()
 
@@ -82,13 +84,27 @@ def parse(command, mode, body, plugin=None):
             if match := diagnostic(line):
                 location, kind = match
                 messages[location] = kind
+                if kind != "deprecated":
+                    errors.add(location[0])
+
                 continue
 
             unrelated.update(line)
-            if proc.returncode and b"fatal error:" in line and b"file not found" in line:
-                status = "missing_include"
+            if not proc.returncode or b"error:" not in line:
+                continue
 
-    return status, messages, packs, unrelated.hexdigest()
+            parts = line.split(b":", 4)
+            if (len(parts) == 5 and parts[0] == b"<stdin>" and parts[1].isdigit()
+                    and parts[3].strip() in (b"error", b"fatal error")):
+                errors.add(int(parts[1]))
+
+            if b"error: '" in line and b"' file not found" in line:
+                status = "missing_include"
+                name = line.partition(b"error: '")[2].partition(b"' file not found")[0]
+                if name and len(missing) < 16:
+                    missing[name[:256].decode("utf-8", "replace")] = None
+
+    return status, messages, packs, unrelated.hexdigest(), errors, list(missing)
 
 
 def single_omissions(command, plugin, fixed, edits):
@@ -107,7 +123,7 @@ def single_omissions(command, plugin, fixed, edits):
         variant = fixed[:pos] + fixed[pos + 2:]
         trial = {"offset": pos, "column": col, "status": [], "diagnostics": [], "other_diagnostics": []}
         for mode in units.MODES:
-            status, messages, packs, digest = parse(command, mode, variant, plugin)
+            status, messages, packs, digest, _, _ = parse(command, mode, variant, plugin)
             only = messages.get((line, col)) if len(messages) == 1 and pos not in packs else None
             trial["status"].append(status)
             trial["diagnostics"].append(only)
@@ -119,8 +135,8 @@ def single_omissions(command, plugin, fixed, edits):
 
 
 def classify(command, plugin, body, positions):
-    old, warnings, packs, before = parse(command, units.MODES[0], body, plugin)
-    new, errors, proposed_packs, after = parse(command, units.MODES[1], body, plugin)
+    old, warnings, packs, before, old_lines, missing = parse(command, units.MODES[0], body, plugin)
+    new, errors, proposed_packs, after, new_lines, _ = parse(command, units.MODES[1], body, plugin)
     records = []
     edits = []
 
@@ -147,7 +163,7 @@ def classify(command, plugin, body, positions):
             fixed[offset:offset] = b", "
 
         for mode in units.MODES:
-            status, messages, _, digest = parse(command, mode, fixed, plugin)
+            status, messages, _, digest, _, _ = parse(command, mode, fixed, plugin)
             repair.append(status if not messages else "diagnostic")
             logs.append(digest)
 
@@ -155,6 +171,8 @@ def classify(command, plugin, body, positions):
             trials = single_omissions(command, plugin, fixed, edits)
 
     return {"baseline": old, "proposed": new, "repair": repair, "sites": records,
+            "error_lines": sorted((old_lines | new_lines).intersection(line for _, line, _ in positions)),
+            "missing": missing,
             "other_diagnostics": logs if repair else [], "single_omissions": trials}
 
 
@@ -224,7 +242,7 @@ def inspect(command, plugin, body, positions, local):
         locations = [(offset - start, 1, column) for offset, _, column, *_ in sites]
         probes[str(line)] = classify(command, plugin, fragment, locations)
 
-    return {**check, "isolated_lines": probes}
+    return {**check, "isolated_lines": probes, "macro_parameters": sorted(macro.parameters(body, positions))}
 
 
 def preflight(command, plugin):
@@ -234,3 +252,12 @@ def preflight(command, plugin):
 
     if outcomes != ["excluded", "confirmed", "confirmed"] or check["sites"][0][5:] != ["type_pack_expansion"] * 2:
         raise ValueError(f"Failed Clang site preflight: {check}")
+
+    body = (b'#include "p4494_absent_header.h"\n'
+            b'template<class... T> void p(T...);\nvoid f(int...);\n'
+            b'template<class... U> void g(U...); MissingType v;\n')
+    check = classify(command, plugin, body, direct.sites(body))
+    if (check["baseline"] != "missing_include" or check["missing"] != ["p4494_absent_header.h"]
+            or check["error_lines"] != [3, 4] or check["sites"][0][5:] != ["type_pack_expansion"] * 2
+            or check["sites"][1][3:5] != [True, "not_a_pack"]):
+        raise ValueError(f"Failed Clang missing-header preflight: {check}")

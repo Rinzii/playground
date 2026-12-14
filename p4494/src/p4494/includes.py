@@ -1,7 +1,10 @@
 import collections
+import functools
 import io
+import itertools
 import json
 import os
+import posixpath
 import tempfile
 from pathlib import Path, PurePosixPath
 
@@ -13,7 +16,7 @@ def index(folder):
     if not folder.is_absolute() or folder.is_symlink():
         raise ValueError("Expected a private package directory")
 
-    headers = collections.defaultdict(list)
+    headers = collections.defaultdict(set)
     directories = collections.defaultdict(list)
     pending = [""]
     while pending:
@@ -25,11 +28,16 @@ def index(folder):
                     directories[entry.name].append(name)
                     pending.append(name + "/")
                 elif entry.is_file(follow_symlinks=False):
-                    headers[entry.name].append(name)
+                    headers[entry.name].add(name)
                 else:
                     raise ValueError("Unexpected package link or special file")
 
-    return headers, directories, {}
+    @functools.lru_cache(maxsize=1024)
+    def nested(path):
+        with (folder / path).open("rb") as stream:
+            return tuple(itertools.islice(names(stream.read(128 << 10)), 128))
+
+    return headers, directories, {}, nested
 
 
 def unique(paths, name):
@@ -54,11 +62,68 @@ def names(body):
         if spelling.startswith((b'<', b'"')):
             name, end, _ = spelling[1:].partition(b">" if spelling.startswith(b"<") else b'"')
             if end and name:
-                yield os.fsdecode(name).removeprefix("./")
+                yield os.fsdecode(name).removeprefix("./"), spelling.startswith(b'"')
+
+
+def resolve(headers, parent, name, quoted, added):
+    candidates = headers.get(name.rpartition("/")[2])
+    if not candidates or name.startswith("/"):
+        return None, None
+
+    if quoted:
+        relative = posixpath.normpath(posixpath.join(parent, name))
+        if relative in candidates:
+            prefix = relative[:-len(name)] if len(candidates) == 1 and relative.endswith(name) else None
+            return relative, prefix
+
+    if ".." in name.split("/"):
+        return None, None
+
+    found = unique(headers, name)
+    if found:
+        return found, found[:-len(name)]
+
+    for prefix in added:
+        if prefix + name in candidates:
+            return prefix + name, None
+
+    while parent:
+        for prefix in (parent + "/", parent + "/include/"):
+            if prefix + name in candidates:
+                return prefix + name, prefix
+
+        parent = parent.rpartition("/")[0]
+
+    return None, None
+
+
+def roots(headers, nested, parent, body):
+    pending = collections.deque([(parent, names(body))])
+    seen = set()
+    added = {}
+    remaining = 32768
+    while pending:
+        directory, directives = pending.popleft()
+        for name, quoted in directives:
+            found, prefix = resolve(headers, directory, name, quoted, added)
+            if found is None:
+                continue
+
+            if prefix is not None and prefix not in added:
+                remaining -= len(os.fsencode(ROOT + prefix)) + 12
+                if remaining < 0:
+                    return
+
+                added[prefix] = None
+                yield ROOT + prefix
+
+            if len(seen) < 64 and found not in seen:
+                seen.add(found)
+                pending.append((found.rpartition("/")[0], nested(found)))
 
 
 def command(original, folder, index, path, body):
-    headers, directories, overlays = index
+    headers, directories, overlays, nested = index
     candidate = PurePosixPath(path)
     if candidate.is_absolute() or ".." in candidate.parts:
         raise ValueError("Invalid candidate path")
@@ -83,22 +148,7 @@ def command(original, folder, index, path, body):
         parent = unique(directories, parent) or parent
 
     command.extend(["-iquote", ROOT + parent])
-    added = set()
-    remaining = 32768
-    for name in names(body):
-        found = unique(headers, name)
-        if not found:
-            continue
-
-        directory = ROOT + found[:-len(name)]
-        if directory in added:
-            continue
-
-        remaining -= len(os.fsencode(directory)) + 12
-        if remaining < 0:
-            break
-
+    for directory in roots(headers, nested, parent, body):
         command.extend(["-idirafter", directory])
-        added.add(directory)
 
     return command
