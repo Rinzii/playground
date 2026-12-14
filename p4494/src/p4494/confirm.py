@@ -17,6 +17,10 @@ def validate(check, count, *, local=False):
     last = (0, 0)
     fallback = collections.defaultdict(list)
     pending = set()
+    trials = check["single_omissions"]
+    required = check["repair"] == [check["baseline"]] * 2 and len(set(check["other_diagnostics"])) == 1
+    on_line = collections.Counter()
+    edits = 0
 
     for site in check["sites"]:
         offset, line, column, warning, error, kind, proposed = site
@@ -30,8 +34,20 @@ def validate(check, count, *, local=False):
         previous, last = offset, (line, column)
         fallback[str(line)].append([column - 1, 1, column])
 
+        if required and warning and error and not (kind or proposed):
+            trial = trials.get(str(offset))
+            if (not trial or trial["offset"] != offset + 2 * edits
+                    or trial["column"] != column + 2 * on_line[line]):
+                raise ValueError("Missing or misplaced single-omission trial")
+
+            on_line[line] += 1
+            edits += 1
+
         if diagnostics.verdict(check, site)[0] == "unresolved":
             pending.add(str(line))
+
+    if edits != len(trials):
+        raise ValueError("Unexpected single-omission trial")
 
     if local:
         return
@@ -46,6 +62,7 @@ def validate(check, count, *, local=False):
         raise ValueError("Missing isolated line checks")
 
     for key, probe in check["isolated_lines"].items():
+        validate(probe, len(fallback[key]), local=True)
         if [site[:3] for site in probe["sites"]] != fallback[key]:
             raise ValueError("Mismatched line positions")
 
@@ -115,6 +132,10 @@ def resolve(check, index):
     if contextual[0] != "unresolved" or contextual[1] in ("unchanged_other_diagnostics", "matching_ast_with_errors"):
         return contextual, "package", local
 
+    if original[1] == "baseline_missing_include" and contextual[1] not in (
+            "baseline_missing_include", "baseline_timeout", "baseline_compiler_failure"):
+        return contextual, "package", local
+
     return original, "system", check
 
 
@@ -169,6 +190,7 @@ def summarize(manifest, checks, directory, spec, gaps):
                        "context": context, "system": original, "package_headers": contextual,
                        "baseline": selected["baseline"], "proposed": selected["proposed"], "repair": selected["repair"],
                        "warning": warning, "error": error, "baseline_ast": kind, "proposed_ast": proposed,
+                       "single_omission": selected["single_omissions"].get(str(offset)),
                        "isolated_line": probe, "other_diagnostics": selected["other_diagnostics"]}
                 stream.write(targets.encode(row) + b"\n")
 
@@ -197,7 +219,8 @@ def summarize(manifest, checks, directory, spec, gaps):
         "unit": "raw direct ellipsis by source package, version, path and byte offset",
         "context": "each source path in both modes with system includes, retry with inferred package includes",
         "system_only": system, "package_header_rechecks": local, "header_gaps": gaps,
-        "confirmed": "accepted C++26, warning and proposed error at the same site, file accepted in both modes after comma insertions",
+        "confirmed": "accepted C++26, warning and proposed error at the site, both repairs accepted, reproduced with only this comma missing",
+        "single_omission": "remove one inserted comma and space, require the sole target diagnostic in each mode and identical other diagnostics across six parses",
         "excluded": "matching evidence of another construct in both modes with an accepted C++26 file",
         "scope_limits": ["unseen macro expansions", "inactive branches", "generated code", "package build configurations"],
         "positions": "zero-based byte offset, one-based physical line and byte column",

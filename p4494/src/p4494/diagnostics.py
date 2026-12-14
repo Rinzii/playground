@@ -91,6 +91,33 @@ def parse(command, mode, body, plugin=None):
     return status, messages, packs, unrelated.hexdigest()
 
 
+def single_omissions(command, plugin, fixed, edits):
+    trials = {}
+    previous = 0
+    start = 0
+    for n, (offset, line, column) in enumerate(edits):
+        if line != previous:
+            previous, start = line, n
+
+        pos = offset + 2 * n
+        col = column + 2 * (n - start)
+        if fixed[pos:pos + 2] != b", ":
+            raise ValueError("Missing repair at the trial offset")
+
+        variant = fixed[:pos] + fixed[pos + 2:]
+        trial = {"offset": pos, "column": col, "status": [], "diagnostics": [], "other_diagnostics": []}
+        for mode in units.MODES:
+            status, messages, packs, digest = parse(command, mode, variant, plugin)
+            only = messages.get((line, col)) if len(messages) == 1 and pos not in packs else None
+            trial["status"].append(status)
+            trial["diagnostics"].append(only)
+            trial["other_diagnostics"].append(digest)
+
+        trials[str(offset)] = trial
+
+    return trials
+
+
 def classify(command, plugin, body, positions):
     old, warnings, packs, before = parse(command, units.MODES[0], body, plugin)
     new, errors, proposed_packs, after = parse(command, units.MODES[1], body, plugin)
@@ -105,17 +132,18 @@ def classify(command, plugin, body, positions):
         proposed = proposed_packs.get(offset)
 
         if warning and error in ("missing_comma", "not_a_pack") and not (kind or proposed):
-            edits.append(offset)
+            edits.append((offset, line, column))
 
         records.append([offset, line, column, warning, error, kind, proposed])
 
     repair = []
     logs = [before, after]
+    trials = {}
 
     if edits and old in ("accepted", "failed", "missing_include") and new in ("failed", "missing_include"):
         fixed = bytearray(body)
 
-        for offset in reversed(edits):
+        for offset, _, _ in reversed(edits):
             fixed[offset:offset] = b", "
 
         for mode in units.MODES:
@@ -123,12 +151,25 @@ def classify(command, plugin, body, positions):
             repair.append(status if not messages else "diagnostic")
             logs.append(digest)
 
+        if repair == [old, old] and len(set(logs)) == 1:
+            trials = single_omissions(command, plugin, fixed, edits)
+
     return {"baseline": old, "proposed": new, "repair": repair, "sites": records,
-            "other_diagnostics": logs if repair else []}
+            "other_diagnostics": logs if repair else [], "single_omissions": trials}
+
+
+def reproduced(check, offset, error):
+    trial = check["single_omissions"].get(str(offset))
+    if not trial or trial["diagnostics"] != ["deprecated", error]:
+        return False
+
+    logs = check["other_diagnostics"] + trial["other_diagnostics"]
+    return (trial["status"] == [check["baseline"], check["proposed"]]
+            and len(logs) == 6 and None not in logs and len(set(logs)) == 1)
 
 
 def verdict(check, site):
-    _, _, _, warning, error, kind, proposed = site
+    offset, _, _, warning, error, kind, proposed = site
     old, new = check["baseline"], check["proposed"]
 
     if (kind or proposed) and (warning or error or kind != proposed):
@@ -136,8 +177,7 @@ def verdict(check, site):
 
     if old != "accepted" or new in ("timeout", "compiler_failure"):
         if warning and error:
-            if (old == new and check["repair"] == [old, old]
-                    and len(set(check["other_diagnostics"])) == 1):
+            if old == new and check["repair"] == [old, old] and reproduced(check, offset, error):
                 return "unresolved", "unchanged_other_diagnostics"
 
             return "unresolved", "diagnostics_with_errors"
@@ -152,6 +192,9 @@ def verdict(check, site):
 
     if warning and error in ("missing_comma", "not_a_pack") and new == "failed":
         if check["repair"] == ["accepted", "accepted"]:
+            if not reproduced(check, offset, error):
+                return "unresolved", "single_omission_unverified"
+
             return "confirmed", error
 
         return "unresolved", "repair_failed"
